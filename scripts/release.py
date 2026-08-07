@@ -23,16 +23,16 @@ ZIP_TIME = (2026, 8, 8, 0, 0, 0)
 ROOT_FILES = {
     ".gitattributes", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
     "LICENSE", "LICENSE_POLICY.md", "ORIGINALITY_REPORT.md", "PROVENANCE.md",
-    "README.md", "README_EN.md", "RELEASE_NOTES_v1.0.0.md", "SECURITY.md",
+    "README.md", "README_EN.md", "RELEASE_NOTES_v1.0.1.md", "SECURITY.md",
     "THIRD_PARTY_NOTICES.md", "VERSION", "install.ps1", "install.sh",
     "uninstall.ps1", "uninstall.sh", "start-claude-pojia.bat",
     "start-claude-pojia.ps1", "start-claude-pojia.sh", "launch-claude-max.ps1",
     "launch-claude-max.sh",
 }
 TREE_SUFFIXES = {
-    ".github": {".md", ".yaml", ".yml"},
+    ".github": {".json", ".md", ".yaml", ".yml"},
     "app": {".json", ".py", ".md"},
-    "docs": {".css", ".html", ".js", ".md", ".svg", ".yml", ".yaml"},
+    "docs": {".css", ".html", ".jpg", ".jpeg", ".js", ".md", ".svg", ".yml", ".yaml"},
     "pack": {".md", ".json", ".txt"},
     "scripts": {".py", ".md"},
 }
@@ -42,7 +42,9 @@ ALLOWED_DIRS = set(TREE_SUFFIXES)
 REQUIRED = {
     "app/claude_pojia.py", "app/profiles.json", "app/test_claude_pojia.py",
     "docs/index.html", "docs/styles.css", "docs/app.js", "docs/images/coldbrew-mark.svg",
+    "docs/images/qq-group-codex.jpg", "docs/images/qq-group-codex-claude.jpg",
     "LICENSE", "LICENSE_POLICY.md", "scripts/license_audit.py", "scripts/originality_audit.py",
+    "scripts/site_audit.py", ".github/repository-metadata.json",
 }
 
 PACKAGE_README = f"""# Claude 破甲 · 冷咖啡 / ColdBrew
@@ -59,6 +61,10 @@ macOS / Linux:
 
 Project: https://github.com/tingweiy10-pixel/claude-coldbrew
 Release: https://github.com/tingweiy10-pixel/claude-coldbrew/releases/tag/v{VERSION}
+
+ColdBrew community:
+    QQ group 1057540028 - Codex Pojia
+    QQ group 1077074552 - Codex + Claude Pojia
 
 License: Claude ColdBrew Community License 1.0 (CBCL-1.0). Source, build,
 documentation and assets remain public; closed, commercial, paid-hosted and

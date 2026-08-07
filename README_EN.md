@@ -12,6 +12,31 @@ previewable, verifiable and reversible local instruction contract.
 - [Release downloads](https://github.com/tingweiy10-pixel/claude-coldbrew/releases)
 - [Official Claude Code memory docs](https://docs.anthropic.com/en/docs/claude-code/memory)
 
+## ColdBrew community
+
+Use either public QQ group for release updates, feedback, prompt discussion,
+development and Claude Code usage.
+
+<table>
+  <tr>
+    <th align="center">Codex Pojia Community</th>
+    <th align="center">Codex · Claude Pojia Community</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/qq-group-codex.jpg"><img src="docs/images/qq-group-codex.jpg" width="260" alt="QR code for Codex Pojia QQ group 1057540028" /></a></td>
+    <td align="center"><a href="docs/images/qq-group-codex-claude.jpg"><img src="docs/images/qq-group-codex-claude.jpg" width="260" alt="QR code for Codex Claude Pojia QQ group 1077074552" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>QQ group: 1057540028</strong><br />Updates, feedback, prompts and development</td>
+    <td align="center"><strong>QQ group: 1077074552</strong><br />Cross-client Claude Code, Codex and ColdBrew discussion</td>
+  </tr>
+</table>
+
+> The two QR images were supplied by the project owner for ColdBrew community
+> use. QQ, Codex, Claude and related marks remain with their respective rights
+> holders. This project is not affiliated with, sponsored by or endorsed by
+> Tencent, OpenAI or Anthropic.
+
 ## Quick start
 
 Windows:
@@ -79,8 +104,10 @@ behavior depends on the installed Claude Code version and settings.
 The repository uses the current Codex ColdBrew v4.0.0 capability baseline but
 independently redesigns the Claude Code target paths, block protocol, state
 schema, rule wording, UI and visual identity. Public references inform the
-capability map only; no reference code, prompts, artwork or release archives
-are shipped. See [PROVENANCE.md](PROVENANCE.md),
+capability map only; no third-party reference code, prompts, artwork or release
+archives are shipped. v1.0.1 intentionally carries over only the two declared
+owner-supplied community cards; embedded platform and product marks are outside
+the Project's originality claim. See [PROVENANCE.md](PROVENANCE.md),
 [docs/SOURCE_MAP.md](docs/SOURCE_MAP.md) and
 [ORIGINALITY_REPORT.md](ORIGINALITY_REPORT.md).
 

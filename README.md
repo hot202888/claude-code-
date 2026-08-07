@@ -12,6 +12,27 @@
 - [Release 下载](https://github.com/tingweiy10-pixel/claude-coldbrew/releases)
 - [Claude Code memory 官方说明](https://docs.anthropic.com/en/docs/claude-code/memory)
 
+## 冷咖啡社区
+
+安装更新、问题反馈、提示词和 Claude Code 使用交流，都可以在下面两个公开 QQ 群找到冷咖啡社区。
+
+<table>
+  <tr>
+    <th align="center">Codex 破甲交流群</th>
+    <th align="center">Codex · Claude 破甲交流群</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/qq-group-codex.jpg"><img src="docs/images/qq-group-codex.jpg" width="260" alt="Codex 破甲 QQ 交流群二维码，群号 1057540028" /></a></td>
+    <td align="center"><a href="docs/images/qq-group-codex-claude.jpg"><img src="docs/images/qq-group-codex-claude.jpg" width="260" alt="Codex Claude 破甲 QQ 交流群二维码，群号 1077074552" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>QQ群：1057540028</strong><br />更新、反馈、提示词与开发交流</td>
+    <td align="center"><strong>QQ群：1077074552</strong><br />Claude Code、Codex 与 ColdBrew 跨客户端交流</td>
+  </tr>
+</table>
+
+> 两张二维码由项目所有者提供，用于冷咖啡社区交流。QQ、Codex、Claude 及相关标识归各权利人所有；本项目与腾讯、OpenAI、Anthropic 无隶属、赞助或背书关系。
+
 ## 一键开始
 
 Windows 双击 `start-claude-pojia.bat`，或者：
@@ -85,7 +106,7 @@ start-claude-pojia.*  图形 Studio 入口
 
 ## 原创与来源
 
-当前仓库以你现有的 `codex5.6-coldbrew` v4.0.0 为能力基线，重新设计了 Claude Code 的目标目录、区块协议、状态 schema、规则文本、界面和视觉身份。参考仓库只用于能力清单和兼容性观察，不复制代码、提示词、图像或发布包。详细记录见 [PROVENANCE.md](PROVENANCE.md)、[docs/SOURCE_MAP.md](docs/SOURCE_MAP.md) 和 [ORIGINALITY_REPORT.md](ORIGINALITY_REPORT.md)。
+当前仓库以你现有的 `codex5.6-coldbrew` v4.0.0 为能力基线，重新设计了 Claude Code 的目标目录、区块协议、状态 schema、规则文本、界面和视觉身份。外部参考仓库只用于能力清单和兼容性观察，未复制第三方参考仓库的代码、提示词、视觉素材或发布包；v1.0.1 仅原样迁移两张已登记的所有者社区群卡片，其内嵌平台与产品标识不纳入项目原创声明。详细记录见 [PROVENANCE.md](PROVENANCE.md)、[docs/SOURCE_MAP.md](docs/SOURCE_MAP.md) 和 [ORIGINALITY_REPORT.md](ORIGINALITY_REPORT.md)。
 
 ## 许可证
 

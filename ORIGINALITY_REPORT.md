@@ -1,4 +1,4 @@
-# Originality Audit — Claude 破甲 v1.0.0
+# Originality Audit — Claude 破甲 v1.0.1
 
 ## Rewrite boundary
 
@@ -9,6 +9,9 @@
 - `pack/` is a hand-curated manual import pack with its own concise contract.
 - `docs/` is a new product presentation with the Claude 破甲 title and the
   ColdBrew visual mark.
+- `docs/images/qq-group-*.jpg` are two declared owner-supplied community cards
+  intentionally carried over byte-for-byte. Their embedded platform marks are
+  outside the Project's originality claim.
 - No source archive or reference checkout is included in the release.
 
 ## Bound inputs
@@ -26,9 +29,11 @@
 
 ## Result
 
-The rewrite is structurally independent: different application name, paths,
+The text rewrite is structurally independent: different application name, paths,
 state keys, block markers, rule files, profile wording, test fixtures, GUI
-layout, CSS and visual asset. The audit command used for the release is:
+layout, CSS and authored visual system. The text audit does not scan binary
+JPEG files; the two intentional binary matches are separately fixed by SHA-256
+in `PROVENANCE.md` and `scripts/site_audit.py`. The audit command used for the release is:
 
 ```powershell
 python scripts/originality_audit.py --candidate . --reference ..\references --json
@@ -37,7 +42,7 @@ python scripts/originality_audit.py --candidate . --reference ..\references --js
 The current pre-release audit result is:
 
 ```text
-candidate_files=41
+candidate_files=43
 reference_files=914
 identical_files=0
 max_normalized_line_overlap_percent=0.0

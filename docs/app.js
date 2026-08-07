@@ -43,8 +43,8 @@
   }
 
   async function copyText(value) {
-    try { await navigator.clipboard.writeText(value); showToast(`${value} 已复制到剪贴板`); }
-    catch { showToast(`命令：${value}`); }
+    try { await navigator.clipboard.writeText(value); showToast(`${value} 已复制`); }
+    catch { showToast(`请复制：${value}`); }
   }
 
   function setProfile(key) {

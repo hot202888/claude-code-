@@ -16,6 +16,21 @@ official Claude Code memory and rules surfaces. The block protocol, state
 schema, profile wording, file layout, GUI and pages design were authored for
 this repository.
 
+## Owner-supplied community cards
+
+Version 1.0.1 intentionally carries over two owner-supplied ColdBrew community
+cards byte-for-byte from owner repository commit
+`65873ba3a5c0bd02fe6dab01dc56d8ae4921cc4d`:
+
+| File | SHA-256 |
+| --- | --- |
+| `docs/images/qq-group-codex.jpg` | `D08B1436045644E6FC5FC95248CD9C2F93755CB448EF8F82C69E9B39CB453C4E` |
+| `docs/images/qq-group-codex-claude.jpg` | `3EF0AF1DECF0A3075C2ADC16AC369E5EDB0884C8DEB82D111188C50486C82746` |
+
+These two declared binary assets advertise owner-controlled community groups.
+Their embedded QQ, Codex/OpenAI and Claude/Anthropic names, marks and generated
+QR presentation are outside this repository's originality claim.
+
 ## Capability absorption
 
 The implementation absorbs capability ideas rather than source text: preview
@@ -27,9 +42,10 @@ release archive.
 ## Public references reviewed
 
 Exact commits and feature mapping are recorded in [`docs/SOURCE_MAP.md`](docs/SOURCE_MAP.md).
-The review separated public facts, design decisions and open assumptions. The
-reference material was not copied into implementation files, prompts, artwork
-or packages.
+The review separated public facts, design decisions and open assumptions. No
+third-party research artwork was copied. The two declared owner-supplied
+ColdBrew community cards are intentional verbatim carry-over assets; their
+embedded third-party marks are outside the Project's originality claim.
 
 ## Audit method
 

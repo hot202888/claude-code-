@@ -3,4 +3,6 @@
 *.bat text eol=crlf
 *.zip binary
 *.png binary
+*.jpg binary
+*.jpeg binary
 *.webp binary
