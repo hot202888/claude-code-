@@ -1,0 +1,11 @@
+.claude-pojia/
+.verify-sandbox/
+dist/
+release/
+work/
+__pycache__/
+*.py[cod]
+*.receipt
+*.tmp
+Thumbs.db
+.DS_Store

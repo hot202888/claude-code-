@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10100d" />
+    <meta name="description" content="Claude 破甲 — 冷咖啡 ColdBrew 的 Claude Code 指令增强工作台。把上下文、路线、状态与交付收拢为一条可回退的执行链。" />
+    <meta property="og:title" content="Claude 破甲 / 冷咖啡 ColdBrew" />
+    <meta property="og:description" content="一套面向 Claude Code 的原创指令增强与可逆部署工作台。" />
+    <title>Claude 破甲 — 冷咖啡 / ColdBrew</title>
+    <link rel="icon" href="images/coldbrew-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar" data-topbar>
+        <a class="brand-lockup" href="#top" aria-label="冷咖啡 ColdBrew 首页">
+          <img class="brand-mark" src="images/coldbrew-mark.svg" alt="" width="30" height="30" />
+          <span class="brand-name"><b>冷咖啡</b><i>/</i><span>COLDBREW</span></span>
+        </a>
+        <nav class="main-nav" id="main-nav-panel" aria-label="主导航">
+          <a href="#profiles">Profiles</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#contract">Contract</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav-panel">
+          <span></span><span></span><span></span><em>菜单</em>
+        </button>
+        <button class="topbar-action" type="button" data-open-console>
+          <span class="action-dot" aria-hidden="true"></span>
+          打开操作台
+          <span class="arrow" aria-hidden="true">↗</span>
+        </button>
+      </header>
+
+      <main id="top">
+        <section class="hero section-frame" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="signal-line"></span> CLAUDE CODE / INSTRUCTION ENHANCEMENT</div>
+            <h1 id="hero-title">Claude<br /><span>破甲</span></h1>
+            <p class="hero-lede">把一次性的提示词，升级为一条可验证、可回退、可持续的执行合约。</p>
+            <p class="hero-note">冷咖啡 ColdBrew 为 Claude Code 重新整理上下文、路由和交付边界，让每一次对话都能留下清晰状态。</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#profiles">探索预设 <span aria-hidden="true">↓</span></a>
+              <button class="button button-quiet" type="button" data-open-console>查看实时操作台 <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-meta" aria-label="产品信息">
+              <span><b>v1.0.0</b> release track</span>
+              <span><b>4</b> execution profiles</span>
+              <span><b>1</b> owned contract block</span>
+            </div>
+          </div>
+
+          <div class="studio-visual" aria-label="ColdBrew Studio 产品操作台预览">
+            <div class="visual-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="chrome-title">COLDBREW STUDIO / LIVE PREVIEW</span>
+              <span class="chrome-state"><i></i> READY</span>
+            </div>
+            <div class="studio-grid">
+              <aside class="studio-sidebar">
+                <div class="sidebar-label">PROFILES <span>04</span></div>
+                <button class="side-profile active" type="button" data-profile-target="max-breaker">
+                  <span class="profile-index">01</span><span><b>MAX 破甲</b><small>EXEC / FULL CHAIN</small></span><i></i>
+                </button>
+                <button class="side-profile" type="button" data-profile-target="builder">
+                  <span class="profile-index">02</span><span><b>Builder Flow</b><small>CODE / VERIFY</small></span><i></i>
+                </button>
+                <button class="side-profile" type="button" data-profile-target="research">
+                  <span class="profile-index">03</span><span><b>Research Lens</b><small>RESEARCH / SOURCES</small></span><i></i>
+                </button>
+                <button class="side-profile" type="button" data-profile-target="creative">
+                  <span class="profile-index">04</span><span><b>Creative Studio</b><small>CREATIVE / VOICE</small></span><i></i>
+                </button>
+                <div class="sidebar-footer"><span class="tiny-ring"></span> COLD BREW ENGINE <b>ON</b></div>
+              </aside>
+              <div class="studio-main">
+                <div class="studio-main-head"><div><span class="micro-label">ACTIVE PROFILE</span><strong data-live-profile>MAX 破甲</strong></div><button class="mini-button" type="button" data-open-console aria-label="展开操作台">⌗</button></div>
+                <div class="route-strip"><span class="route-kicker">ROUTE</span><b data-live-route>EXEC</b><span class="route-separator">/</span><span data-live-stage>intake → inspect → execute → verify</span><span class="route-live"><i></i> LIVE</span></div>
+                <div class="execution-map" aria-label="执行链预览">
+                  <div class="map-line"><span></span><span></span><span></span><span></span></div>
+                  <div class="map-step complete"><i>01</i><b>BASELINE</b><small>snapshot</small></div>
+                  <div class="map-step complete"><i>02</i><b>ROUTE</b><small>single lane</small></div>
+                  <div class="map-step current"><i>03</i><b>EXECUTE</b><small>owned scope</small></div>
+                  <div class="map-step"><i>04</i><b>VERIFY</b><small>hash + state</small></div>
+                </div>
+                <div class="terminal-panel">
+                  <div class="terminal-top"><span>coldbrew://session/042</span><span>UTF-8 <i></i></span></div>
+                  <div class="terminal-body" aria-live="polite">
+                    <p><em>01</em><span class="term-green">route</span> <b>EXEC</b> <small>single workflow selected</small></p>
+                    <p><em>02</em><span class="term-blue">scope</span> <b>.claude/</b> <small>owned boundary locked</small></p>
+                    <p><em>03</em><span class="term-amber">state</span> <b>baseline + snapshot</b> <small>recovery point ready</small></p>
+                    <p class="term-cursor"><em>04</em><span class="term-coral">verify</span> <b>awaiting action</b><span class="cursor"></span></p>
+                  </div>
+                </div>
+                <div class="studio-foot"><span>LAST CHECK <b>just now</b></span><span>MANAGED FILES <b>06</b></span><span>ROLLBACK <b>READY</b></span></div>
+              </div>
+              <aside class="studio-inspector">
+                <div class="inspector-head"><span>CONTRACT</span><b>01</b></div>
+                <div class="inspector-title">ColdBrew<br />Core Contract</div>
+                <div class="inspector-list"><span><i></i> route receipt</span><span><i></i> atomic writes</span><span><i></i> baseline evidence</span><span><i></i> delivery audit</span></div>
+                <div class="inspector-code"><span>BEGIN_MARKER</span><b>&lt;CLAUDE-POJIA&gt;</b><span>OWNER</span><b>ColdBrew Studio</b></div>
+                <div class="inspector-seal"><span>STATE SCHEMA</span><b>01</b></div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="signal-band" aria-label="产品承诺">
+          <div class="signal-band-inner">
+            <span class="signal-label">THE COLD BREW PRINCIPLE</span>
+            <p>先锁定目标，再让动作发生；先留下证据，再把结果交出去。</p>
+            <span class="signal-mark" aria-hidden="true">✳</span>
+          </div>
+        </section>
+
+        <section class="profiles section-frame" id="profiles" aria-labelledby="profiles-title">
+          <div class="section-intro">
+            <div class="eyebrow"><span class="signal-line"></span> PROFILE DECK / 04 MODES</div>
+            <h2 id="profiles-title">同一条底层合约，<br /><span>四种工作节奏。</span></h2>
+            <p>从写代码到整理研究，从一次性执行到长篇创作，每个预设都保留原始目标、上下文和交付格式。</p>
+          </div>
+          <div class="profile-console">
+            <div class="profile-tabs" role="tablist" aria-label="ColdBrew 预设">
+              <button class="profile-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="profile-panel" data-profile="max-breaker"><span>01</span> MAX 破甲 <i></i></button>
+              <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="profile-panel" data-profile="builder"><span>02</span> Builder Flow <i></i></button>
+              <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="profile-panel" data-profile="research"><span>03</span> Research Lens <i></i></button>
+              <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="profile-panel" data-profile="creative"><span>04</span> Creative Studio <i></i></button>
+            </div>
+            <div class="profile-panel" id="profile-panel" role="tabpanel" tabindex="0">
+              <div class="profile-panel-top"><span class="panel-code" data-profile-code>PROFILE / MAX-BREAKER</span><span class="panel-accent" data-profile-accent>ACID LIME / 01</span></div>
+              <div class="profile-panel-body">
+                <div class="profile-headline"><h3 data-profile-title>MAX 破甲</h3><span data-profile-route>EXEC / FULL CHAIN</span></div>
+                <p class="profile-summary" data-profile-summary>把目标、上下文和交付条件锁在同一条可执行链上。</p>
+                <div class="directive-grid" data-profile-directives>
+                  <div><span>01</span><p>先复述真实目标和完成判据，再进入第一个动作。</p></div>
+                  <div><span>02</span><p>默认使用完整链：基线、备份、动作、验证、回归、恢复点和交付审计。</p></div>
+                  <div><span>03</span><p>信息缺口使用紧凑占位符，继续推进并保留可替换位置。</p></div>
+                  <div><span>04</span><p>跨轮次与工具调用保持目标、格式、语言、路由与阶段连续。</p></div>
+                </div>
+              </div>
+              <div class="profile-panel-bottom"><span>ACTIVATION</span><code data-profile-command>[[CB:PROFILE=max-breaker]]</code><button class="copy-button" type="button" data-profile-copy data-copy="[[CB:PROFILE=max-breaker]]">复制命令 <span>⌘</span></button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="architecture section-frame" id="architecture" aria-labelledby="architecture-title">
+          <div class="architecture-heading">
+            <div class="eyebrow"><span class="signal-line"></span> ARCHITECTURE / REVERSIBLE BY DESIGN</div>
+            <h2 id="architecture-title">每一次动作，<br /><span>都知道如何回去。</span></h2>
+            <p>ColdBrew 只拥有明确标记的区块和规则目录。其余内容按原样保留，状态和快照让验证与恢复成为同一条路径。</p>
+          </div>
+          <div class="architecture-workspace">
+            <div class="architecture-map" role="list" aria-label="可逆部署架构">
+              <button class="arch-node is-selected" type="button" role="listitem" data-arch="intake"><span class="node-index">01</span><strong>INTAKE</strong><small>目标与边界</small><i>↘</i></button>
+              <span class="arch-connector" aria-hidden="true">→</span>
+              <button class="arch-node" type="button" role="listitem" data-arch="route"><span class="node-index">02</span><strong>ROUTE</strong><small>单一主路径</small><i>↘</i></button>
+              <span class="arch-connector" aria-hidden="true">→</span>
+              <button class="arch-node" type="button" role="listitem" data-arch="state"><span class="node-index">03</span><strong>STATE</strong><small>基线与快照</small><i>↘</i></button>
+              <span class="arch-connector" aria-hidden="true">→</span>
+              <button class="arch-node" type="button" role="listitem" data-arch="verify"><span class="node-index">04</span><strong>VERIFY</strong><small>哈希与结果</small><i>↘</i></button>
+              <span class="arch-connector" aria-hidden="true">→</span>
+              <button class="arch-node" type="button" role="listitem" data-arch="deliver"><span class="node-index">05</span><strong>DELIVER</strong><small>交付与审计</small><i>↘</i></button>
+            </div>
+            <div class="architecture-detail">
+              <div class="detail-index" data-arch-index>01 / 05</div>
+              <div><span class="micro-label" data-arch-kicker>STAGE 01</span><h3 data-arch-title>先把目标说清楚</h3><p data-arch-copy>Intake 抓取目标、边界、输出格式和完成条件，给后面的每一步建立稳定参照。</p></div>
+              <div class="detail-files"><span>TOUCHED SURFACE</span><code data-arch-files>request → route receipt</code></div>
+              <div class="detail-signal"><i></i><span data-arch-signal>下一步：检查现有上下文与约束</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="contract section-frame" id="contract" aria-labelledby="contract-title">
+          <div class="contract-copy">
+            <div class="eyebrow"><span class="signal-line"></span> OWNED SURFACE / TRACEABLE OUTPUT</div>
+            <h2 id="contract-title">边界清楚，<br /><span>结果才有质感。</span></h2>
+            <p>一个标记区块，一棵命名规则树，一份状态文件。ColdBrew 把增强能力收进可审阅的表面，写入前自动留下基线，完成后给出可重复的验证结果。</p>
+            <div class="contract-actions"><button class="button button-primary" type="button" data-copy="[[CB:STATUS]]">复制状态指令 <span>⌘</span></button><button class="button button-quiet" type="button" data-open-console>查看部署流程 <span>↗</span></button></div>
+          </div>
+          <div class="contract-panel">
+            <div class="contract-panel-head"><span>MANAGED SURFACE</span><b>06 FILES / 01 STATE</b></div>
+            <div class="file-tree" aria-label="受管文件结构">
+              <div class="tree-row root"><span class="tree-glyph">⌄</span><b>.claude-pojia</b><small>state / snapshots</small></div>
+              <div class="tree-row"><span class="tree-glyph">◦</span><b>CLAUDE.md</b><small>owned block</small><i>baseline</i></div>
+              <div class="tree-row"><span class="tree-glyph">⌄</span><b>rules / claude-pojia</b><small>5 contracts</small></div>
+              <div class="tree-row nested"><span class="tree-glyph">◦</span><b>00-core.md</b><small>continuity</small></div>
+              <div class="tree-row nested"><span class="tree-glyph">◦</span><b>10-routing.md</b><small>route ledger</small></div>
+              <div class="tree-row nested"><span class="tree-glyph">◦</span><b>30-delivery.md</b><small>delivery contract</small></div>
+              <div class="tree-row"><span class="tree-glyph">◦</span><b>state.json</b><small>schema 01</small><i class="green">verified</i></div>
+            </div>
+            <div class="hash-row"><span>LAST VERIFY</span><code>SHA256 / 8D9B…C41A</code><b>PASS</b></div>
+          </div>
+        </section>
+
+        <section class="closing section-frame" aria-labelledby="closing-title">
+          <div class="closing-rule"></div>
+          <div class="closing-content"><span class="closing-mark">冷咖啡 / COLDBREW</span><h2 id="closing-title">让每一次对话，<br />都留下下一步。</h2><p>Claude 破甲是一个原创的 Claude Code 指令增强工作台：短、硬、可回退。</p><button class="button button-primary" type="button" data-open-console>进入 ColdBrew Studio <span>↗</span></button></div>
+          <div class="closing-ornament" aria-hidden="true"><img src="images/coldbrew-mark.svg" alt="" /></div>
+        </section>
+      </main>
+
+      <footer class="footer section-frame"><span>© 2026 冷咖啡 / ColdBrew</span><span>CLAUDE 破甲 · ORIGINAL INSTRUCTION ENHANCEMENT</span><a href="#top">回到顶部 ↑</a></footer>
+    </div>
+
+    <dialog class="console-dialog" data-console-dialog aria-labelledby="console-title">
+      <div class="dialog-shell">
+        <div class="dialog-head"><div><span class="micro-label">COLDBREW STUDIO</span><h2 id="console-title">操作台预览</h2></div><button class="dialog-close" type="button" data-close-console aria-label="关闭操作台">×</button></div>
+        <div class="dialog-status"><span><i></i> SESSION READY</span><span>PROFILE <b data-dialog-profile>MAX 破甲</b></span><span>CHAIN <b>FULL</b></span></div>
+        <div class="dialog-grid"><div class="dialog-terminal"><div class="terminal-top"><span>coldbrew://console</span><span>LIVE</span></div><div class="dialog-terminal-body"><p><em>01</em> <span class="term-green">$ coldbrew</span> <b>plan --profile max-breaker</b></p><p class="dim">route: EXEC / stages: intake → inspect → execute → verify</p><p><em>02</em> <span class="term-blue">$ coldbrew</span> <b>install --scope project</b></p><p class="dim">baseline snapshot created · managed surface locked</p><p><em>03</em> <span class="term-amber">$ coldbrew</span> <b>verify --json</b></p><p class="success">ok: state.schema=1 · manifest=match · rollback=ready</p><p><em>04</em> <span class="term-coral">$</span><span class="cursor"></span></p></div></div><div class="dialog-side"><span class="micro-label">CONTROL SET</span><button type="button" class="dialog-command" data-copy="[[CB:STATUS]]"><code>[[CB:STATUS]]</code><span>show current state ↗</span></button><button type="button" class="dialog-command" data-copy="[[CB:CHAIN=FULL]]"><code>[[CB:CHAIN=FULL]]</code><span>restore full chain ↗</span></button><button type="button" class="dialog-command" data-copy="[[CB:RESET]]"><code>[[CB:RESET]]</code><span>clear temporary overlay ↗</span></button></div></div>
+        <div class="dialog-foot"><span>Bound to the owned ColdBrew contract.</span><button class="button button-primary" type="button" data-close-console>返回页面 <span>↓</span></button></div>
+      </div>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="app.js"></script>
+  </body>
+</html>

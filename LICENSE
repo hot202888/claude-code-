@@ -1,0 +1,61 @@
+Claude ColdBrew Community License 1.0 (CBCL-1.0)
+
+Copyright (c) 2026 tingweiy10-pixel and contributors
+
+This is a custom source-available, public-source, non-commercial community
+license for the Claude 破甲 project, branded 冷咖啡 / ColdBrew. Project-authored
+source code, instruction contracts, documentation, tests, artwork, build
+recipes and release scripts must remain available to every recipient.
+Third-Party Material remains under its own notice and license.
+
+1. Permission
+
+Permission is granted, free of charge, to use, study, run, copy, modify,
+merge, publish and redistribute project-authored material for personal,
+research, educational and community purposes, subject to these conditions.
+
+2. Public source and attribution
+
+Every redistribution, modified version, packaged build, plugin or hosted
+adaptation must:
+
+* include this license in full;
+* retain the copyright notice, project name, ColdBrew brand, provenance map,
+  contributor credits and modification record;
+* publish the complete corresponding source, including build and packaging
+  scripts, in a public location accessible without payment or registration;
+* keep the same license for project-authored derivatives;
+* identify the build as modified when it is not an official release; and
+* avoid implying endorsement by Anthropic, Claude, OpenAI or another vendor.
+
+3. No closed or commercial distribution
+
+The project and project-authored derivatives must not be sold, placed on sale,
+resold, sublicensed or otherwise made subject to sublicensing; leased, bundled
+into a paid product, placed behind a paid access gate, monetized through paid
+hosting, or distributed as a closed-source distribution or closed-source
+binary. No license fee, access fee, hosting fee, paid hosting fee, support fee,
+distribution fee, fee gate, fee gates or other direct or indirect payment may
+be charged for the work or a derivative. Distribution must be free of charge
+and the complete corresponding source must be available at the same time.
+
+4. Brand and name
+
+“Claude 破甲”, “Claude ColdBrew”, “冷咖啡” and related marks identify this
+community project. A modified build may describe its relationship to the
+project, but must state that it is modified and must not present itself as an
+official Anthropic or ColdBrew release.
+
+5. No warranty
+
+THE WORK IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.
+
+6. License identity
+
+This project-specific license preserves public source and share-alike
+publication while prohibiting closed and commercial distribution. It is not an OSI-approved open source license. This license is not made, sponsored, endorsed by Anthropic, Claude, OpenAI or another vendor. It grants
+no permission to relicense Third-Party Material or remove project
+Attribution, provenance or modification notices.
