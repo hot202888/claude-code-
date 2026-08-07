@@ -163,7 +163,17 @@ def iter_failures(findings: Iterable[dict[str, str]]) -> Iterable[dict[str, str]
     return (item for item in findings if item["status"] == "FAIL")
 
 
+def configure_stdio() -> None:
+    """Keep human-readable audit output stable on Windows runners."""
+
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    configure_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--json", action="store_true", help="emit stable JSON")
