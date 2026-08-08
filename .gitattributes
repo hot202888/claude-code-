@@ -6,3 +6,5 @@
 *.jpg binary
 *.jpeg binary
 *.webp binary
+*.ico binary
+*.exe binary

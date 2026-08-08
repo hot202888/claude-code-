@@ -1,6 +1,20 @@
 # Claude 破甲 · ColdBrew Studio
 
-> Original Claude Code instruction enhancement with one-click deployment
+> Enter `冷咖啡` to open the complete Claude Code task workspace
+
+<p align="center">
+  <a href="https://tingweiy10-pixel.github.io/claude-coldbrew/">
+    <img src="docs/images/claude-coldbrew-active.png" width="1120" alt="Real Claude ColdBrew Studio window after activation" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tingweiy10-pixel/claude-coldbrew/releases/download/v2.0.0/Claude-ColdBrew-Studio-v2.0.0-Windows.exe"><strong>Download Windows app</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><strong>Product page</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#coldbrew-community"><strong>Community</strong></a>
+</p>
 
 **Claude 破甲** is the Claude Code edition of your ColdBrew brand. It turns
 objective continuity, routing, tool execution and delivery auditing into a
@@ -11,6 +25,29 @@ previewable, verifiable and reversible local instruction contract.
 - [Product page / Studio showcase](https://tingweiy10-pixel.github.io/claude-coldbrew/)
 - [Release downloads](https://github.com/tingweiy10-pixel/claude-coldbrew/releases)
 - [Official Claude Code memory docs](https://docs.anthropic.com/en/docs/claude-code/memory)
+
+## Real product views
+
+Both images below are captured from the running `v2.0.0` Windows application.
+
+<table>
+  <tr>
+    <th align="center">Waiting for the ColdBrew trigger</th>
+    <th align="center">Complete mode active</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/images/claude-coldbrew-start.png"><img src="docs/images/claude-coldbrew-start.png" width="520" alt="Claude ColdBrew Studio standby view" /></a></td>
+    <td align="center"><a href="docs/images/claude-coldbrew-active.png"><img src="docs/images/claude-coldbrew-active.png" width="520" alt="Claude ColdBrew complete workspace after entering the trigger" /></a></td>
+  </tr>
+</table>
+
+## Fixed activation contract
+
+The desktop app and deployed Claude rules read the same owner-supplied Chinese
+activation contract. Its fixed SHA-256 is
+`EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`.
+The complete text is preserved in [the Chinese README](README.md#冷咖啡启动合同),
+`app/coldbrew_activation.py` and `pack/rules/05-activation.md`.
 
 ## ColdBrew community
 
@@ -39,7 +76,11 @@ development and Claude Code usage.
 
 ## Quick start
 
-Windows:
+Download and run the standalone Windows application:
+
+[`Claude-ColdBrew-Studio-v2.0.0-Windows.exe`](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/download/v2.0.0/Claude-ColdBrew-Studio-v2.0.0-Windows.exe)
+
+To run from source on Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -103,11 +144,12 @@ behavior depends on the installed Claude Code version and settings.
 
 The repository uses the current Codex ColdBrew v4.0.0 capability baseline but
 independently redesigns the Claude Code target paths, block protocol, state
-schema, rule wording, UI and visual identity. Public references inform the
-capability map only; no third-party reference code, prompts, artwork or release
-archives are shipped. v1.0.1 intentionally carries over only the two declared
-owner-supplied community cards; embedded platform and product marks are outside
-the Project's originality claim. See [PROVENANCE.md](PROVENANCE.md),
+schema, rule wording, desktop workspace and visual identity. Public references
+inform only the capability map, desktop workflow and compatibility review; no
+third-party reference code, prompts, artwork or release archives are shipped.
+The two declared owner-supplied community cards remain intentional carry-over
+assets; embedded platform and product marks are outside the Project's
+originality claim. See [PROVENANCE.md](PROVENANCE.md),
 [docs/SOURCE_MAP.md](docs/SOURCE_MAP.md) and
 [ORIGINALITY_REPORT.md](ORIGINALITY_REPORT.md).
 

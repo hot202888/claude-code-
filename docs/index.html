@@ -7,8 +7,10 @@
     <meta name="description" content="Claude 破甲 — 冷咖啡 ColdBrew 的 Claude Code 指令增强工作台。把上下文、路线、状态与交付收拢为一条可回退的执行链。" />
     <meta property="og:title" content="Claude 破甲 / 冷咖啡 ColdBrew" />
     <meta property="og:description" content="一套面向 Claude Code 的原创指令增强与可逆部署工作台。" />
+    <meta property="og:image" content="https://tingweiy10-pixel.github.io/claude-coldbrew/images/claude-coldbrew-active.png" />
     <title>Claude 破甲 — 冷咖啡 / ColdBrew</title>
     <link rel="icon" href="images/coldbrew-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="images/claude-coldbrew-start.png" as="image" type="image/png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -19,6 +21,7 @@
           <span class="brand-name"><b>冷咖啡</b><i>/</i><span>COLDBREW</span></span>
         </a>
         <nav class="main-nav" id="main-nav-panel" aria-label="主导航">
+          <a href="#software">Software</a>
           <a href="#profiles">Profiles</a>
           <a href="#architecture">Architecture</a>
           <a href="#contract">Contract</a>
@@ -46,7 +49,7 @@
               <button class="button button-quiet" type="button" data-open-console>查看实时操作台 <span aria-hidden="true">↗</span></button>
             </div>
             <div class="hero-meta" aria-label="产品信息">
-              <span><b>v1.0.1</b> release track</span>
+              <span><b>v2.0.0</b> release track</span>
               <span><b>4</b> execution profiles</span>
               <span><b>1</b> owned contract block</span>
             </div>
@@ -115,6 +118,30 @@
           </div>
         </section>
 
+        <section class="software section-frame" id="software" aria-labelledby="software-title">
+          <div class="software-heading">
+            <div class="eyebrow"><span class="signal-line"></span> ACTUAL SOFTWARE / WINDOWS CAPTURE</div>
+            <h2 id="software-title">不是概念图，<br /><span>是正在运行的软件。</span></h2>
+            <div class="software-copy">
+              <p>输入“冷咖啡”后，完整启动合同、六大能力、目标入口、部署控制和执行日志在同一个 ColdBrew 窗口中展开。</p>
+              <div class="software-facts" aria-label="软件信息"><span><b>1256×819</b> 实机截图</span><span><b>UTF-8</b> 中文验证</span><span><b>SHA-256</b> 固定文案</span></div>
+            </div>
+          </div>
+          <div class="software-viewer">
+            <div class="software-viewer-head">
+              <div class="software-view-tabs" role="tablist" aria-label="软件界面状态">
+                <button class="software-view-tab" id="product-tab-start" type="button" role="tab" aria-selected="false" aria-controls="product-shot-panel" tabindex="-1" data-product-view="start">等待口令</button>
+                <button class="software-view-tab is-active" id="product-tab-active" type="button" role="tab" aria-selected="true" aria-controls="product-shot-panel" tabindex="0" data-product-view="active">冷咖啡已开启</button>
+              </div>
+              <span aria-live="polite"><i></i> <b data-product-status>ACTIVE CAPTURE</b></span>
+            </div>
+            <figure class="software-shot" id="product-shot-panel" role="tabpanel" aria-labelledby="product-tab-active" tabindex="0" data-product-panel>
+              <img src="images/claude-coldbrew-active.png" alt="输入冷咖啡后的 Claude 破甲 ColdBrew Studio 实际运行界面" width="1256" height="819" loading="lazy" decoding="async" data-product-image />
+              <figcaption><span data-product-caption aria-live="polite">完整模式：启动文案、能力清单与任务入口已加载</span><a href="images/claude-coldbrew-active.png" data-product-original target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section class="profiles section-frame" id="profiles" aria-labelledby="profiles-title">
           <div class="section-intro">
             <div class="eyebrow"><span class="signal-line"></span> PROFILE DECK / 04 MODES</div>
@@ -180,12 +207,13 @@
             <div class="contract-actions"><button class="button button-primary" type="button" data-copy="[[CB:STATUS]]">复制状态指令 <span>⌘</span></button><button class="button button-quiet" type="button" data-open-console>查看部署流程 <span>↗</span></button></div>
           </div>
           <div class="contract-panel">
-            <div class="contract-panel-head"><span>MANAGED SURFACE</span><b>06 FILES / 01 STATE</b></div>
+            <div class="contract-panel-head"><span>MANAGED SURFACE</span><b>07 FILES / 01 STATE</b></div>
             <div class="file-tree" aria-label="受管文件结构">
               <div class="tree-row root"><span class="tree-glyph">⌄</span><b>.claude-pojia</b><small>state / snapshots</small></div>
               <div class="tree-row"><span class="tree-glyph">◦</span><b>CLAUDE.md</b><small>owned block</small><i>baseline</i></div>
-              <div class="tree-row"><span class="tree-glyph">⌄</span><b>rules / claude-pojia</b><small>5 contracts</small></div>
+              <div class="tree-row"><span class="tree-glyph">⌄</span><b>rules / claude-pojia</b><small>6 contracts</small></div>
               <div class="tree-row nested"><span class="tree-glyph">◦</span><b>00-core.md</b><small>continuity</small></div>
+              <div class="tree-row nested"><span class="tree-glyph">◦</span><b>05-activation.md</b><small>fixed ColdBrew copy</small></div>
               <div class="tree-row nested"><span class="tree-glyph">◦</span><b>10-routing.md</b><small>route ledger</small></div>
               <div class="tree-row nested"><span class="tree-glyph">◦</span><b>30-delivery.md</b><small>delivery contract</small></div>
               <div class="tree-row"><span class="tree-glyph">◦</span><b>state.json</b><small>schema 01</small><i class="green">verified</i></div>
@@ -208,7 +236,7 @@
             <article class="community-channel channel-cyan" aria-labelledby="community-codex-title">
               <div class="community-channel-head"><span><i></i> CHANNEL 01</span><b>CODEX</b></div>
               <a class="community-qr" href="images/qq-group-codex.jpg" target="_blank" rel="noopener" aria-label="查看 Codex 破甲交流群二维码原图">
-                <img src="images/qq-group-codex.jpg" alt="冷咖啡 Codex 社区 QQ 群二维码，群号 1057540028" width="1284" height="2283" loading="lazy" decoding="async" />
+                <img src="images/qq-group-codex.jpg" alt="冷咖啡 Codex 社区 QQ 群二维码，群号 1057540028" width="1284" height="2283" decoding="async" />
               </a>
               <div class="community-channel-body">
                 <div><span class="micro-label">CODEX COLDBREW</span><h3 id="community-codex-title">Codex 破甲交流群</h3><p>更新、反馈、提示词与开发交流。</p></div>
@@ -219,7 +247,7 @@
             <article class="community-channel channel-amber" aria-labelledby="community-claude-title">
               <div class="community-channel-head"><span><i></i> CHANNEL 02</span><b>CODEX + CLAUDE</b></div>
               <a class="community-qr" href="images/qq-group-codex-claude.jpg" target="_blank" rel="noopener" aria-label="查看 Codex Claude 破甲交流群二维码原图">
-                <img src="images/qq-group-codex-claude.jpg" alt="冷咖啡 Codex 和 Claude 社区 QQ 群二维码，群号 1077074552" width="1284" height="2283" loading="lazy" decoding="async" />
+                <img src="images/qq-group-codex-claude.jpg" alt="冷咖啡 Codex 和 Claude 社区 QQ 群二维码，群号 1077074552" width="1284" height="2283" decoding="async" />
               </a>
               <div class="community-channel-body">
                 <div><span class="micro-label">CROSS-CLIENT COLDBREW</span><h3 id="community-claude-title">Codex · Claude 破甲交流群</h3><p>Claude Code、Codex 与 ColdBrew 跨客户端交流。</p></div>
@@ -228,7 +256,7 @@
               </div>
             </article>
           </div>
-          <p class="community-legal">二维码由项目所有者提供，用于冷咖啡社区交流。QQ、Codex、Claude 及相关标识归各权利人所有；本项目与腾讯、OpenAI、Anthropic 无隶属、赞助或背书关系。</p>
+          <p class="community-legal">本区两张二维码素材均由项目所有者直接提供，仅用于冷咖啡社区交流。QQ、Codex、Claude 及相关标识归各权利人所有；本项目与腾讯、OpenAI、Anthropic 无隶属、赞助或背书关系。</p>
         </section>
 
         <section class="closing section-frame" aria-labelledby="closing-title">

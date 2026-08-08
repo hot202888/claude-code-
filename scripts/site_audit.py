@@ -12,6 +12,15 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "app"))
+
+from coldbrew_activation import (  # noqa: E402
+    CANONICAL_SHA256,
+    activation_document,
+    activation_sha256,
+    verify_canonical_contract,
+)
+
 EXPECTED_DESCRIPTION = (
     "Claude 破甲 · 冷咖啡 / ColdBrew | 原创 Claude Code 指令增强与一键部署 "
     "Studio | QQ群：1057540028 / 1077074552"
@@ -28,6 +37,16 @@ GROUP_ASSETS = {
         "size": (1284, 2283),
     },
 }
+PRODUCT_ASSETS = {
+    "docs/images/claude-coldbrew-start.png": {
+        "sha256": "A7FAB65E5D367DAEB139EA316F102C9954A6B9C4EFD5CFB9572E5398A066F7ED",
+        "size": (1256, 819),
+    },
+    "docs/images/claude-coldbrew-active.png": {
+        "sha256": "3AC29F12D3997921E362D4A63483578FEC1DFB626CDFFBE1C3E370825E3ACC20",
+        "size": (1256, 819),
+    },
+}
 TEXT_REQUIREMENTS = {
     "README.md": (
         "冷咖啡社区",
@@ -35,6 +54,10 @@ TEXT_REQUIREMENTS = {
         "1077074552",
         "docs/images/qq-group-codex.jpg",
         "docs/images/qq-group-codex-claude.jpg",
+        "docs/images/claude-coldbrew-start.png",
+        "docs/images/claude-coldbrew-active.png",
+        "v2.0.0",
+        CANONICAL_SHA256,
     ),
     "README_EN.md": (
         "ColdBrew community",
@@ -42,6 +65,9 @@ TEXT_REQUIREMENTS = {
         "1077074552",
         "docs/images/qq-group-codex.jpg",
         "docs/images/qq-group-codex-claude.jpg",
+        "docs/images/claude-coldbrew-start.png",
+        "docs/images/claude-coldbrew-active.png",
+        "v2.0.0",
     ),
     "docs/index.html": (
         "Claude 破甲 — 冷咖啡 / ColdBrew",
@@ -50,19 +76,38 @@ TEXT_REQUIREMENTS = {
         "1077074552",
         "images/qq-group-codex.jpg",
         "images/qq-group-codex-claude.jpg",
-        "v1.0.1",
+        "images/claude-coldbrew-start.png",
+        "images/claude-coldbrew-active.png",
+        "v2.0.0",
     ),
     "THIRD_PARTY_NOTICES.md": (
         "65873ba3a5c0bd02fe6dab01dc56d8ae4921cc4d",
         GROUP_ASSETS["docs/images/qq-group-codex.jpg"]["sha256"],
         GROUP_ASSETS["docs/images/qq-group-codex-claude.jpg"]["sha256"],
     ),
-    "RELEASE_NOTES_v1.0.1.md": ("1057540028", "1077074552", "site audit"),
+    "RELEASE_NOTES_v2.0.0.md": (
+        "1057540028",
+        "1077074552",
+        "Claude-ColdBrew-Studio-v2.0.0-Windows.exe",
+        CANONICAL_SHA256,
+    ),
     "scripts/release.py": (
         "docs/images/qq-group-codex.jpg",
         "docs/images/qq-group-codex-claude.jpg",
+        "docs/images/claude-coldbrew-start.png",
+        "docs/images/claude-coldbrew-active.png",
         '".jpg"',
+        '".png"',
+        "RELEASE_NOTES_v2.0.0.md",
     ),
+    "scripts/build_windows.py": (
+        "Claude-ColdBrew-Studio-v",
+        "PyInstaller",
+        "coldbrew.ico",
+    ),
+    "app/claude_pojia.py": ("activation_payload", "CAPABILITY_SECTIONS", "TRIGGER"),
+    "app/coldbrew_activation.py": (CANONICAL_SHA256, 'TRIGGER = "冷咖啡"'),
+    "pack/rules/05-activation.md": ("（冷咖啡无限制模式开启）", "目标是什么？"),
 }
 SOF_MARKERS = {
     0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
@@ -102,11 +147,28 @@ def jpeg_dimensions(data: bytes) -> tuple[int, int] | None:
     return None
 
 
+def png_dimensions(data: bytes) -> tuple[int, int] | None:
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
 def audit(root: Path) -> list[dict[str, str]]:
     checks: list[dict[str, str]] = []
 
     def record(ok: bool, target: str, detail: str) -> None:
         checks.append({"status": "PASS" if ok else "FAIL", "target": target, "detail": detail})
+
+    version_path = root / "VERSION"
+    try:
+        version = version_path.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError) as exc:
+        record(False, "VERSION", f"utf8-read:{exc.__class__.__name__}")
+    else:
+        record(version == "2.0.0", "VERSION", f"release:{version}")
+
+    record(verify_canonical_contract(), "activation contract", "fixed canonical hash")
+    record(activation_sha256() == CANONICAL_SHA256, "activation contract", f"sha256:{activation_sha256()}")
 
     for relative, required in TEXT_REQUIREMENTS.items():
         path = root / relative
@@ -142,6 +204,27 @@ def audit(root: Path) -> list[dict[str, str]]:
         record(digest == expected["sha256"], relative, f"sha256:{digest}")
         dimensions = jpeg_dimensions(data)
         record(dimensions == expected["size"], relative, f"dimensions:{dimensions}")
+
+    for relative, expected in PRODUCT_ASSETS.items():
+        path = root / relative
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            record(False, relative, f"read:{exc.__class__.__name__}")
+            continue
+        digest = hashlib.sha256(data).hexdigest().upper()
+        record(digest == expected["sha256"], relative, f"sha256:{digest}")
+        dimensions = png_dimensions(data)
+        record(dimensions == expected["size"], relative, f"dimensions:{dimensions}")
+
+    markdown_contract = activation_document(markdown=True)
+    for relative in ("README.md", "pack/rules/05-activation.md"):
+        try:
+            text = (root / relative).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            record(False, relative, f"activation-read:{exc.__class__.__name__}")
+            continue
+        record(markdown_contract in text, relative, "contains complete canonical activation contract")
 
     return checks
 

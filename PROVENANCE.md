@@ -1,5 +1,21 @@
 # Provenance and Originality Record
 
+## v2.0.0 rewrite baseline
+
+The desktop rewrite started from this repository's published `v1.0.1`, commit
+`6b14706db796af51eb8118a85ee709ca3b66b97e`. Before any v2 edit, an immutable
+Git bundle was created and verified:
+
+```text
+backups/claude-coldbrew-v1.0.1.bundle
+SHA-256: 2A7ED627695C1D91F9A4431819945DCCBF1108CE6EA3630E5A77028F477A858F
+```
+
+Version 2 independently adds the desktop activation workspace, canonical
+activation module, real product captures, Windows packaging and release
+automation. It does not vendor a reference checkout or reuse a reference
+project's source, prompt, visual asset, page structure or release artifact.
+
 ## Owner baseline
 
 The starting capability baseline is the owner's published Codex ColdBrew
@@ -46,6 +62,21 @@ The review separated public facts, design decisions and open assumptions. No
 third-party research artwork was copied. The two declared owner-supplied
 ColdBrew community cards are intentional verbatim carry-over assets; their
 embedded third-party marks are outside the Project's originality claim.
+
+The v2 desktop research set also records `winfunc/opcode`,
+`farion1231/cc-switch`, `siteboon/claudecodeui`, `affaan-m/ECC` and
+`Calrton/jailbreak-prompts` at immutable commits. Only session organization,
+client discovery, project navigation, instruction-contract and capability-map
+concepts were observed. The resulting Tkinter application, state model, event
+flow, copy, screenshots and release scripts were authored in this repository.
+
+A second cross-check covered `iOfficeAI/AionUi`, `smtg-ai/claude-squad`,
+`zed-industries/claude-code-acp`, `musistudio/claude-code-router`, `cline/cline`,
+`anomalyco/opencode` and `twpayne/chezmoi` at the commits recorded in the source
+map. The review considered public product behavior and license text only. No
+checkout, release artifact, implementation, prompt, schema, preset, test,
+image, icon, page layout or prose from those repositories was imported.
+AGPL projects remained strictly at an abstraction-only observation boundary.
 
 ## Audit method
 

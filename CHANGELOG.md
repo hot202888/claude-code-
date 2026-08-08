@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0 - 2026-08-08
+
+- Rebuilt the desktop entry as a full `1240×780` Claude ColdBrew workspace.
+- Added the exact `冷咖啡` activation contract as one canonical UTF-8 module,
+  deployed rule and tested SHA-256 snapshot.
+- Added standby and activated views, project/file intake, Claude CLI detection,
+  background launch, deployment controls and an activity ledger.
+- Added two real `1256×819` captures of the running Windows software to README
+  and Pages, including an accessible state switcher.
+- Added a pinned PyInstaller build that produces a one-file Windows application,
+  a separate deterministic source archive and tag-driven release automation.
+- Retained both ColdBrew QQ communities and owner-supplied community cards on
+  the application, README and Pages discovery surfaces.
+- Expanded source mapping, originality auditing and third-party boundaries for
+  the desktop-workspace research set.
+
 ## 1.0.1 - 2026-08-08
 
 - Restored the GitHub repository description with an explicit UTF-8 metadata source.

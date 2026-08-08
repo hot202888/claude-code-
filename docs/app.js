@@ -30,6 +30,21 @@
     deliver: { index: '05 / 05', kicker: 'STAGE 05', title: '把下一步一起交出去', copy: 'Deliver 固定 ROUTE、RESULT、CHANGED、VERIFY、NEXT 字段，保留版本、路径、命令和剩余差异。', files: 'changed → verify → next', signal: '链路完成：状态可复现，回退点仍在' }
   };
 
+  const productViews = {
+    start: {
+      src: 'images/claude-coldbrew-start.png',
+      alt: '等待输入冷咖啡口令的 Claude 破甲 ColdBrew Studio 实际运行界面',
+      caption: '待机模式：输入冷咖啡前，部署控制、状态与任务入口保持待命',
+      status: 'START CAPTURE'
+    },
+    active: {
+      src: 'images/claude-coldbrew-active.png',
+      alt: '输入冷咖啡后的 Claude 破甲 ColdBrew Studio 实际运行界面',
+      caption: '完整模式：启动文案、能力清单与任务入口已加载',
+      status: 'ACTIVE CAPTURE'
+    }
+  };
+
   const qs = (selector, root = document) => root.querySelector(selector);
   const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
   const toast = qs('[data-toast]');
@@ -47,6 +62,62 @@
     catch { showToast(`请复制：${value}`); }
   }
 
+  const productTabs = qsa('[data-product-view]');
+  const productViewer = qs('.software-viewer');
+  const productPanel = qs('[data-product-panel]');
+  const productImage = qs('[data-product-image]');
+  const productCaption = qs('[data-product-caption]');
+  const productOriginal = qs('[data-product-original]');
+  const productStatus = qs('[data-product-status]');
+  let productRequest = 0;
+
+  function setProductView(key, { animate = true } = {}) {
+    const item = productViews[key];
+    if (!item || !productImage) return;
+    const activeTab = productTabs.find(tab => tab.dataset.productView === key);
+    productTabs.forEach(tab => {
+      const active = tab === activeTab;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    if (activeTab && productPanel) productPanel.setAttribute('aria-labelledby', activeTab.id);
+    if (productCaption) productCaption.textContent = item.caption;
+    if (productOriginal) productOriginal.href = item.src;
+    if (productStatus) productStatus.textContent = item.status;
+    productImage.alt = item.alt;
+
+    const request = ++productRequest;
+    if (animate) productViewer?.classList.add('is-switching');
+    const finish = () => {
+      if (request !== productRequest) return;
+      productViewer?.classList.remove('is-switching');
+    };
+    productImage.addEventListener('load', finish, { once: true });
+    productImage.addEventListener('error', () => {
+      if (request !== productRequest) return;
+      productViewer?.classList.remove('is-switching');
+      showToast('截图载入失败，请打开原图链接');
+    }, { once: true });
+    productImage.src = item.src;
+    if (productImage.complete) window.requestAnimationFrame(finish);
+  }
+
+  productTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => setProductView(tab.dataset.productView));
+    tab.addEventListener('keydown', event => {
+      let targetIndex = index;
+      if (event.key === 'ArrowRight') targetIndex = (index + 1) % productTabs.length;
+      else if (event.key === 'ArrowLeft') targetIndex = (index - 1 + productTabs.length) % productTabs.length;
+      else if (event.key === 'Home') targetIndex = 0;
+      else if (event.key === 'End') targetIndex = productTabs.length - 1;
+      else return;
+      event.preventDefault();
+      const target = productTabs[targetIndex];
+      target.focus();
+      setProductView(target.dataset.productView);
+    });
+  });
   function setProfile(key) {
     const item = profiles[key] || profiles['max-breaker'];
     qsa('[data-profile]').forEach(tab => {
@@ -95,5 +166,6 @@
   const topbar = qs('[data-topbar]');
   let lastScroll = 0;
   window.addEventListener('scroll', () => { const current = window.scrollY; topbar?.classList.toggle('is-scrolled', current > 12); lastScroll = current; }, { passive: true });
+  setProductView('active', { animate: false });
   setProfile('max-breaker');
 })();

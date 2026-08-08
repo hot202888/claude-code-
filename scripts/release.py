@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and verify a deterministic Claude 破甲 release archive."""
+"""Build and verify a deterministic Claude ColdBrew source release archive."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 if not re.fullmatch(r"\d+\.\d+\.\d+", VERSION):
     raise RuntimeError(f"Invalid VERSION: {VERSION!r}")
-ARCHIVE_NAME = f"Claude-Pojia-ColdBrew-v{VERSION}.zip"
+ARCHIVE_NAME = f"Claude-ColdBrew-Studio-v{VERSION}-Source.zip"
 ARCHIVE_PATH = ROOT / ARCHIVE_NAME
 MANIFEST_PATH = ROOT / "SHA256SUMS.txt"
 ZIP_TIME = (2026, 8, 8, 0, 0, 0)
@@ -23,7 +23,8 @@ ZIP_TIME = (2026, 8, 8, 0, 0, 0)
 ROOT_FILES = {
     ".gitattributes", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
     "LICENSE", "LICENSE_POLICY.md", "ORIGINALITY_REPORT.md", "PROVENANCE.md",
-    "README.md", "README_EN.md", "RELEASE_NOTES_v1.0.1.md", "SECURITY.md",
+    "README.md", "README_EN.md", "RELEASE_NOTES_v1.0.1.md",
+    "RELEASE_NOTES_v2.0.0.md", "SECURITY.md", "requirements-build.txt",
     "THIRD_PARTY_NOTICES.md", "VERSION", "install.ps1", "install.sh",
     "uninstall.ps1", "uninstall.sh", "start-claude-pojia.bat",
     "start-claude-pojia.ps1", "start-claude-pojia.sh", "launch-claude-max.ps1",
@@ -32,24 +33,33 @@ ROOT_FILES = {
 TREE_SUFFIXES = {
     ".github": {".json", ".md", ".yaml", ".yml"},
     "app": {".json", ".py", ".md"},
-    "docs": {".css", ".html", ".jpg", ".jpeg", ".js", ".md", ".svg", ".yml", ".yaml"},
+    "assets": {".ico"},
+    "docs": {".css", ".html", ".jpg", ".jpeg", ".js", ".md", ".png", ".svg", ".yml", ".yaml"},
     "pack": {".md", ".json", ".txt"},
     "scripts": {".py", ".md"},
 }
 TREE_NAMES = {"docs/.nojekyll"}
-IGNORED_PARTS = {".git", ".verify-sandbox", "__pycache__", "dist", "release", "work"}
+IGNORED_PARTS = {".git", ".verify-sandbox", "__pycache__", "build", "dist", "release", "work"}
+HISTORICAL_ARCHIVES = {"Claude-Pojia-ColdBrew-v1.0.1.zip"}
 ALLOWED_DIRS = set(TREE_SUFFIXES)
 REQUIRED = {
-    "app/claude_pojia.py", "app/profiles.json", "app/test_claude_pojia.py",
+    "app/claude_pojia.py", "app/coldbrew_activation.py", "app/profiles.json",
+    "app/test_claude_pojia.py", "assets/coldbrew.ico",
     "docs/index.html", "docs/styles.css", "docs/app.js", "docs/images/coldbrew-mark.svg",
+    "docs/images/claude-coldbrew-start.png", "docs/images/claude-coldbrew-active.png",
     "docs/images/qq-group-codex.jpg", "docs/images/qq-group-codex-claude.jpg",
     "LICENSE", "LICENSE_POLICY.md", "scripts/license_audit.py", "scripts/originality_audit.py",
-    "scripts/site_audit.py", ".github/repository-metadata.json",
+    "scripts/site_audit.py", "scripts/build_windows.py", "requirements-build.txt",
+    "RELEASE_NOTES_v2.0.0.md", ".github/repository-metadata.json",
 }
 
-PACKAGE_README = f"""# Claude 破甲 · 冷咖啡 / ColdBrew
+PACKAGE_README = f"""# Claude 破甲 · 冷咖啡 / ColdBrew Studio v{VERSION}
 
-Claude Code instruction enhancement and reversible one-click deployment.
+This archive contains the complete public source, build configuration,
+documentation, tests and visual assets for the independent Claude product.
+
+Ready-to-run Windows application:
+    Claude-ColdBrew-Studio-v{VERSION}-Windows.exe
 
 Windows:
     powershell -ExecutionPolicy Bypass -File .\\install.ps1
@@ -63,8 +73,8 @@ Project: https://github.com/tingweiy10-pixel/claude-coldbrew
 Release: https://github.com/tingweiy10-pixel/claude-coldbrew/releases/tag/v{VERSION}
 
 ColdBrew community:
-    QQ group 1057540028 - Codex Pojia
-    QQ group 1077074552 - Codex + Claude Pojia
+    QQ group 1057540028
+    QQ group 1077074552
 
 License: Claude ColdBrew Community License 1.0 (CBCL-1.0). Source, build,
 documentation and assets remain public; closed, commercial, paid-hosted and
@@ -89,7 +99,11 @@ def discover_files() -> list[Path]:
     found: list[Path] = []
     for entry in ROOT.iterdir():
         relative = entry.relative_to(ROOT).as_posix()
-        if entry.name in IGNORED_PARTS or relative in {ARCHIVE_NAME, "SHA256SUMS.txt"}:
+        if (
+            entry.name in IGNORED_PARTS
+            or entry.name in HISTORICAL_ARCHIVES
+            or relative in {ARCHIVE_NAME, "SHA256SUMS.txt"}
+        ):
             continue
         if entry.is_symlink():
             raise RuntimeError(f"Symbolic links are not publishable: {relative}")

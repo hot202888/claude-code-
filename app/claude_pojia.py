@@ -17,15 +17,35 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from coldbrew_activation import (
+    BANNER,
+    CAPABILITY_SECTIONS,
+    INTRO,
+    TAGLINE,
+    TARGET_HEADING,
+    TARGET_PROMPT,
+    TRIGGER,
+    activation_document,
+    activation_payload,
+    verify_canonical_contract,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILES_PATH = Path(__file__).with_name("profiles.json")
-VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+RUNTIME_ROOT = Path(getattr(sys, "_MEIPASS", ROOT))
+PROFILES_PATH = RUNTIME_ROOT / "app" / "profiles.json"
+if not PROFILES_PATH.exists():
+    PROFILES_PATH = Path(__file__).with_name("profiles.json")
+VERSION_PATH = RUNTIME_ROOT / "VERSION"
+if not VERSION_PATH.exists():
+    VERSION_PATH = ROOT / "VERSION"
+VERSION = VERSION_PATH.read_text(encoding="utf-8").strip()
 APP_NAME = "Claude 破甲"
 BRAND = "冷咖啡 / ColdBrew"
 STATE_SCHEMA = 1
@@ -275,6 +295,7 @@ def render_bootstrap(profile: str, scope: str) -> str:
             "每次新会话先读取 Claude 破甲规则目录，再输出一行路由回执并按阶段推进。",
             f"当前路由集合：{routes}",
             f"控制命令：{commands}",
+            "输入“冷咖啡”时，逐字加载 05-activation.md 中的完整启动文案。",
             "规则目录由冷咖啡 Studio 管理；用户原有内容位于区块之外，保持原样。",
             END_MARKER,
         ]
@@ -315,6 +336,12 @@ def render_rules(profile: str) -> dict[str, str]:
 - 写入前记录基线并建立恢复点；写入后做哈希或结构校验。
 - 失败时保留错误上下文，换用最小可行路径继续推进，并在交付中说明剩余差异。
 - 不泄露凭证、Cookie、私钥或真实敏感数据；使用占位符完成模板和测试。
+""",
+        "05-activation.md": f"""# ColdBrew Activation Contract
+
+当用户输入 `冷咖啡` 时，先完整输出以下固定内容，再进入任务工作台。标题使用粗体呈现，文字、项目、标点和顺序保持原样。
+
+{activation_document(markdown=True)}
 """,
         "10-routing.md": f"""# Route Ledger
 
@@ -752,6 +779,13 @@ def launch_claude(
     return subprocess.call(command)
 
 
+def configure_stdio() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def emit(payload: dict[str, Any], as_json: bool) -> None:
     if as_json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
@@ -763,97 +797,365 @@ def emit(payload: dict[str, Any], as_json: bool) -> None:
 
 
 class StudioWindow:
-    """Small standard-library GUI; the deployment core remains testable headless."""
+    """ColdBrew desktop workspace backed by the reversible deployment core."""
 
-    def __init__(self, root: Any) -> None:
+    BG = "#0b0e0d"
+    SIDEBAR = "#111613"
+    PANEL = "#151b17"
+    PANEL_ALT = "#1b221d"
+    LINE = "#2b352e"
+    TEXT = "#f1f4ee"
+    DIM = "#9ca89f"
+    LIME = "#c9ff4a"
+    CYAN = "#65d7ce"
+    AMBER = "#e4b66f"
+    UI_FONT = "Microsoft YaHei UI"
+
+    def __init__(self, root: Any, *, demo: bool = False) -> None:
         import tkinter as tk
         from tkinter import ttk
 
         self.tk = tk
         self.root = root
-        self.root.title("Claude 破甲 · 冷咖啡 ColdBrew")
-        self.root.geometry("980x680")
-        self.root.minsize(820, 560)
-        self.root.configure(bg="#0d100f")
+        self.root.title(f"Claude 破甲 · 冷咖啡 ColdBrew Studio v{VERSION}")
+        self.root.geometry("1240x780")
+        self.root.minsize(980, 640)
+        self.root.configure(bg=self.BG)
         self.style = ttk.Style(root)
         try:
             self.style.theme_use("clam")
         except tk.TclError:
             pass
-        self.style.configure("Cold.TFrame", background="#0d100f")
-        self.style.configure("Panel.TFrame", background="#151a17")
-        self.style.configure("Cold.TLabel", background="#0d100f", foreground="#f4f6f0")
-        self.style.configure("Muted.TLabel", background="#151a17", foreground="#9ca69d")
-        self.style.configure("Title.TLabel", background="#0d100f", foreground="#f4f6f0", font=("Segoe UI", 25, "bold"))
-        self.style.configure("Brand.TLabel", background="#0d100f", foreground="#d8ff55", font=("Segoe UI", 10, "bold"))
-        self.style.configure("PanelTitle.TLabel", background="#151a17", foreground="#f4f6f0", font=("Segoe UI", 13, "bold"))
-        self.style.configure("Cold.TButton", background="#d8ff55", foreground="#10140f", padding=(14, 9), borderwidth=0, font=("Segoe UI", 10, "bold"))
-        self.style.map("Cold.TButton", background=[("active", "#ecff9b")])
-        self.style.configure("Ghost.TButton", background="#202922", foreground="#f4f6f0", padding=(12, 8), borderwidth=0)
-        self.style.map("Ghost.TButton", background=[("active", "#2e3a31")])
-        self.style.configure("Cold.TCombobox", fieldbackground="#202922", background="#202922", foreground="#f4f6f0")
+        self._configure_styles()
 
         self.profile_var = tk.StringVar(value=default_profile())
         self.scope_var = tk.StringVar(value="user")
         self.project_var = tk.StringVar(value=str(Path.cwd()))
-        self.status_var = tk.StringVar(value="READY / 选择预设后先预览")
+        self.trigger_var = tk.StringVar()
+        self.status_var = tk.StringVar(value="READY / 等待冷咖啡口令")
+        self.mode_var = tk.StringVar(value="STANDBY")
+        self.client_var = tk.StringVar(value="CLAUDE / CHECKING")
+        self.target_var = tk.StringVar(value="尚未选择目标")
+        self.active = False
         self._build()
+        self.root.bind("<Return>", self._activate)
+        self.root.after(120, self._refresh_client_state)
+        if demo:
+            self.root.after(260, self._demo_activate)
+
+    def _configure_styles(self) -> None:
+        self.style.configure("Cold.TFrame", background=self.BG)
+        self.style.configure("Side.TFrame", background=self.SIDEBAR)
+        self.style.configure("Panel.TFrame", background=self.PANEL)
+        self.style.configure("Cold.TLabel", background=self.BG, foreground=self.TEXT)
+        self.style.configure("Side.TLabel", background=self.SIDEBAR, foreground=self.TEXT)
+        self.style.configure("SideMuted.TLabel", background=self.SIDEBAR, foreground=self.DIM)
+        self.style.configure("Panel.TLabel", background=self.PANEL, foreground=self.TEXT)
+        self.style.configure("PanelMuted.TLabel", background=self.PANEL, foreground=self.DIM)
+        self.style.configure(
+            "Cold.TButton",
+            background=self.LIME,
+            foreground="#10140f",
+            padding=(14, 10),
+            borderwidth=0,
+            font=(self.UI_FONT, 10, "bold"),
+        )
+        self.style.map("Cold.TButton", background=[("active", "#e2ff91")])
+        self.style.configure(
+            "Ghost.TButton",
+            background=self.PANEL_ALT,
+            foreground=self.TEXT,
+            padding=(12, 9),
+            borderwidth=0,
+            font=(self.UI_FONT, 9),
+        )
+        self.style.map("Ghost.TButton", background=[("active", "#263129")])
+        self.style.configure(
+            "Cold.TCombobox",
+            fieldbackground=self.PANEL_ALT,
+            background=self.PANEL_ALT,
+            foreground=self.TEXT,
+            arrowcolor=self.LIME,
+            font=(self.UI_FONT, 9),
+        )
+        self.style.configure(
+            "Side.TRadiobutton",
+            background=self.SIDEBAR,
+            foreground=self.TEXT,
+            font=(self.UI_FONT, 9),
+        )
+        self.style.map("Side.TRadiobutton", background=[("active", self.SIDEBAR)])
 
     def _build(self) -> None:
-        import tkinter as tk
+        tk = self.tk
+        shell = tk.Frame(self.root, bg=self.BG)
+        shell.pack(fill="both", expand=True)
+        shell.grid_rowconfigure(1, weight=1)
+        shell.grid_columnconfigure(1, weight=1)
+
+        header = tk.Frame(shell, bg=self.BG, height=78, highlightbackground=self.LINE, highlightthickness=0)
+        header.grid(row=0, column=0, columnspan=2, sticky="nsew")
+        header.grid_propagate(False)
+        mark = tk.Label(header, text="CB", bg=self.LIME, fg="#10140f", font=(self.UI_FONT, 13, "bold"), width=3, height=1)
+        mark.pack(side="left", padx=(24, 14), pady=22)
+        brand = tk.Frame(header, bg=self.BG)
+        brand.pack(side="left", pady=16)
+        tk.Label(brand, text="CLAUDE 破甲", bg=self.BG, fg=self.TEXT, font=(self.UI_FONT, 18, "bold")).pack(anchor="w")
+        tk.Label(brand, text="冷咖啡 / COLDBREW STUDIO", bg=self.BG, fg=self.DIM, font=(self.UI_FONT, 9, "bold")).pack(anchor="w")
+        tk.Label(header, text=f"v{VERSION}  ·  OWNER BUILD", bg=self.BG, fg=self.DIM, font=("Consolas", 9)).pack(side="right", padx=24)
+        tk.Frame(shell, bg=self.LINE, height=1).grid(row=0, column=0, columnspan=2, sticky="sew")
+
+        self._build_sidebar(shell)
+        self._build_workspace(shell)
+
+    def _build_sidebar(self, shell: Any) -> None:
+        tk = self.tk
         from tkinter import ttk
 
-        shell = ttk.Frame(self.root, style="Cold.TFrame", padding=28)
-        shell.pack(fill="both", expand=True)
-        header = ttk.Frame(shell, style="Cold.TFrame")
-        header.pack(fill="x", pady=(0, 22))
-        ttk.Label(header, text="冷咖啡 / COLDBREW", style="Brand.TLabel").pack(anchor="w")
-        ttk.Label(header, text="Claude 破甲", style="Title.TLabel").pack(anchor="w", pady=(4, 0))
-        ttk.Label(header, text="Claude Code 指令增强与一键部署 Studio", style="Cold.TLabel").pack(anchor="w", pady=(3, 0))
+        side = tk.Frame(shell, bg=self.SIDEBAR, width=286)
+        side.grid(row=1, column=0, sticky="nsew")
+        side.grid_propagate(False)
+        inner = tk.Frame(side, bg=self.SIDEBAR)
+        inner.pack(fill="both", expand=True, padx=22, pady=24)
 
-        body = ttk.Frame(shell, style="Cold.TFrame")
-        body.pack(fill="both", expand=True)
-        left = ttk.Frame(body, style="Panel.TFrame", padding=20)
-        left.pack(side="left", fill="y", padx=(0, 14))
-        ttk.Label(left, text="PROFILE", style="Muted.TLabel").pack(anchor="w")
+        tk.Label(inner, text="DEPLOYMENT", bg=self.SIDEBAR, fg=self.DIM, font=("Consolas", 9, "bold")).pack(anchor="w")
+        tk.Label(inner, text="配置与恢复", bg=self.SIDEBAR, fg=self.TEXT, font=(self.UI_FONT, 17, "bold")).pack(anchor="w", pady=(4, 18))
+
+        tk.Label(inner, text="PROFILE", bg=self.SIDEBAR, fg=self.DIM, font=("Consolas", 8, "bold")).pack(anchor="w")
         labels: list[str] = []
         self.profile_labels: dict[str, str] = {}
         for name, item in load_contract()["profiles"].items():
             labels.append(item["label"])
             self.profile_labels[item["label"]] = name
-        self.profile_box = ttk.Combobox(left, values=labels, state="readonly", style="Cold.TCombobox", width=25)
+        self.profile_box = ttk.Combobox(inner, values=labels, state="readonly", style="Cold.TCombobox")
         self.profile_box.set(load_contract()["profiles"][self.profile_var.get()]["label"])
-        self.profile_box.pack(fill="x", pady=(7, 20))
+        self.profile_box.pack(fill="x", pady=(7, 16))
         self.profile_box.bind("<<ComboboxSelected>>", self._profile_changed)
-        ttk.Label(left, text="SCOPE", style="Muted.TLabel").pack(anchor="w")
-        ttk.Radiobutton(left, text="用户级 / 全部项目", value="user", variable=self.scope_var).pack(anchor="w", pady=(8, 3))
-        ttk.Radiobutton(left, text="项目级 / 当前仓库", value="project", variable=self.scope_var).pack(anchor="w", pady=3)
-        ttk.Label(left, text="项目路径", style="Muted.TLabel").pack(anchor="w", pady=(18, 5))
-        ttk.Entry(left, textvariable=self.project_var, width=28).pack(fill="x")
-        ttk.Label(left, text="写入前自动备份；仅管理带标记的区块和规则目录。", style="Muted.TLabel", wraplength=230).pack(anchor="w", pady=(18, 0))
 
-        right = ttk.Frame(body, style="Panel.TFrame", padding=22)
-        right.pack(side="left", fill="both", expand=True)
-        top = ttk.Frame(right, style="Panel.TFrame")
-        top.pack(fill="x")
-        self.profile_title = ttk.Label(top, text="MAX 破甲", style="PanelTitle.TLabel")
-        self.profile_title.pack(side="left")
-        ttk.Label(top, textvariable=self.status_var, style="Muted.TLabel").pack(side="right")
-        self.summary = tk.Text(right, height=5, wrap="word", bg="#151a17", fg="#d5ddd3", insertbackground="#d8ff55", relief="flat", padx=0, pady=12, font=("Segoe UI", 10))
-        self.summary.pack(fill="x")
-        self.summary.configure(state="disabled")
-        self._refresh_summary()
-        ttk.Label(right, text="ACTION", style="Muted.TLabel").pack(anchor="w", pady=(18, 7))
-        actions = ttk.Frame(right, style="Panel.TFrame")
-        actions.pack(fill="x")
-        ttk.Button(actions, text="⌕  预览变更", style="Ghost.TButton", command=self._plan).pack(side="left", padx=(0, 8))
-        ttk.Button(actions, text="⚡  一键部署", style="Cold.TButton", command=self._install).pack(side="left", padx=(0, 8))
-        ttk.Button(actions, text="✓  验证", style="Ghost.TButton", command=self._verify).pack(side="left", padx=(0, 8))
-        ttk.Button(actions, text="↶  恢复", style="Ghost.TButton", command=self._restore).pack(side="left")
-        ttk.Label(right, text="状态日志", style="Muted.TLabel").pack(anchor="w", pady=(22, 7))
-        self.log = tk.Text(right, height=12, wrap="word", bg="#0d100f", fg="#b9c4ba", insertbackground="#d8ff55", relief="flat", padx=12, pady=12, font=("Consolas", 9))
-        self.log.pack(fill="both", expand=True)
-        self._write_log("Studio ready. 目标：Claude Code / 冷咖啡增强")
+        tk.Label(inner, text="SCOPE", bg=self.SIDEBAR, fg=self.DIM, font=("Consolas", 8, "bold")).pack(anchor="w")
+        ttk.Radiobutton(inner, text="用户级 / 全部项目", value="user", variable=self.scope_var, style="Side.TRadiobutton").pack(anchor="w", pady=(7, 2))
+        ttk.Radiobutton(inner, text="项目级 / 当前仓库", value="project", variable=self.scope_var, style="Side.TRadiobutton").pack(anchor="w", pady=2)
+
+        tk.Label(inner, text="项目路径", bg=self.SIDEBAR, fg=self.DIM, font=(self.UI_FONT, 9)).pack(anchor="w", pady=(15, 5))
+        project_entry = tk.Entry(inner, textvariable=self.project_var, bg=self.PANEL_ALT, fg=self.TEXT, insertbackground=self.LIME, relief="flat", font=("Consolas", 9))
+        project_entry.pack(fill="x", ipady=8)
+
+        tk.Frame(inner, bg=self.LINE, height=1).pack(fill="x", pady=18)
+        ttk.Button(inner, text="预览变更", style="Ghost.TButton", command=self._plan).pack(fill="x", pady=3)
+        ttk.Button(inner, text="一键部署", style="Cold.TButton", command=self._install).pack(fill="x", pady=3)
+        row = tk.Frame(inner, bg=self.SIDEBAR)
+        row.pack(fill="x", pady=3)
+        ttk.Button(row, text="验证", style="Ghost.TButton", command=self._verify).pack(side="left", fill="x", expand=True, padx=(0, 3))
+        ttk.Button(row, text="恢复", style="Ghost.TButton", command=self._restore).pack(side="left", fill="x", expand=True, padx=(3, 0))
+        ttk.Button(inner, text="启动 Claude Code", style="Ghost.TButton", command=self._start_client).pack(fill="x", pady=3)
+
+        profile = load_contract()["profiles"][self.profile_var.get()]
+        self.profile_summary = tk.Label(inner, text=profile["short"], bg=self.SIDEBAR, fg=self.DIM, justify="left", wraplength=238, font=(self.UI_FONT, 9))
+        self.profile_summary.pack(anchor="w", pady=(16, 0))
+
+        community = tk.Frame(inner, bg=self.SIDEBAR)
+        community.pack(side="bottom", fill="x")
+        tk.Frame(community, bg=self.LINE, height=1).pack(fill="x", pady=(0, 14))
+        tk.Label(community, text="COLDBREW COMMUNITY", bg=self.SIDEBAR, fg=self.DIM, font=("Consolas", 8, "bold")).pack(anchor="w")
+        tk.Label(community, text="QQ群 1057540028\nQQ群 1077074552", bg=self.SIDEBAR, fg=self.TEXT, justify="left", font=(self.UI_FONT, 9)).pack(anchor="w", pady=(6, 0))
+
+    def _build_workspace(self, shell: Any) -> None:
+        tk = self.tk
+        from tkinter import ttk
+
+        workspace = tk.Frame(shell, bg=self.BG)
+        workspace.grid(row=1, column=1, sticky="nsew")
+        workspace.grid_rowconfigure(2, weight=1)
+        workspace.grid_columnconfigure(0, weight=1)
+
+        command = tk.Frame(workspace, bg=self.BG)
+        command.grid(row=0, column=0, sticky="ew", padx=28, pady=(24, 14))
+        tk.Label(command, text="启动口令", bg=self.BG, fg=self.DIM, font=(self.UI_FONT, 9)).pack(anchor="w")
+        command_row = tk.Frame(command, bg=self.BG)
+        command_row.pack(fill="x", pady=(7, 0))
+        self.trigger_entry = tk.Entry(command_row, textvariable=self.trigger_var, bg=self.PANEL, fg=self.TEXT, insertbackground=self.LIME, relief="flat", font=(self.UI_FONT, 15))
+        self.trigger_entry.pack(side="left", fill="x", expand=True, ipady=12)
+        self.trigger_entry.insert(0, "")
+        ttk.Button(command_row, text="开启 ColdBrew", style="Cold.TButton", command=self._activate).pack(side="left", padx=(10, 0), ipady=3)
+        self.trigger_entry.focus_set()
+
+        status = tk.Frame(workspace, bg=self.BG)
+        status.grid(row=1, column=0, sticky="ew", padx=28, pady=(0, 12))
+        self._status_chip(status, "COLDBREW", self.mode_var, self.LIME)
+        self._status_chip(status, "CLIENT", self.client_var, self.CYAN)
+        tk.Label(status, textvariable=self.status_var, bg=self.BG, fg=self.DIM, font=("Consolas", 8)).pack(side="right")
+
+        content_shell = tk.Frame(workspace, bg=self.PANEL, highlightbackground=self.LINE, highlightthickness=1)
+        content_shell.grid(row=2, column=0, sticky="nsew", padx=28)
+        content_shell.grid_rowconfigure(0, weight=1)
+        content_shell.grid_columnconfigure(0, weight=1)
+        self.canvas = tk.Canvas(content_shell, bg=self.PANEL, highlightthickness=0, bd=0)
+        scroll = ttk.Scrollbar(content_shell, orient="vertical", command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=scroll.set)
+        self.canvas.grid(row=0, column=0, sticky="nsew")
+        scroll.grid(row=0, column=1, sticky="ns")
+        self.content = tk.Frame(self.canvas, bg=self.PANEL)
+        self.content_window = self.canvas.create_window((0, 0), window=self.content, anchor="nw")
+        self.content.bind("<Configure>", lambda _event: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
+        self.canvas.bind("<Configure>", lambda event: self.canvas.itemconfigure(self.content_window, width=event.width))
+        self.canvas.bind_all("<MouseWheel>", self._on_mousewheel)
+
+        log_shell = tk.Frame(workspace, bg=self.BG)
+        log_shell.grid(row=3, column=0, sticky="ew", padx=28, pady=(12, 22))
+        tk.Label(log_shell, text="ACTIVITY LOG", bg=self.BG, fg=self.DIM, font=("Consolas", 8, "bold")).pack(anchor="w")
+        self.log = tk.Text(log_shell, height=4, wrap="word", bg=self.BG, fg="#b8c2ba", insertbackground=self.LIME, relief="flat", padx=0, pady=6, font=(self.UI_FONT, 8))
+        self.log.pack(fill="x")
+        self._render_standby()
+        self._write_log("Studio ready. 输入“冷咖啡”开启完整工作台。")
+
+    def _status_chip(self, parent: Any, label: str, variable: Any, color: str) -> None:
+        tk = self.tk
+        chip = tk.Frame(parent, bg=self.PANEL_ALT, highlightbackground=self.LINE, highlightthickness=1)
+        chip.pack(side="left", padx=(0, 8))
+        tk.Label(chip, text="●", bg=self.PANEL_ALT, fg=color, font=(self.UI_FONT, 8)).pack(side="left", padx=(9, 5), pady=5)
+        tk.Label(chip, text=label, bg=self.PANEL_ALT, fg=self.DIM, font=("Consolas", 8, "bold")).pack(side="left", pady=5)
+        tk.Label(chip, textvariable=variable, bg=self.PANEL_ALT, fg=self.TEXT, font=("Consolas", 8, "bold")).pack(side="left", padx=(7, 9), pady=5)
+
+    def _clear_content(self) -> None:
+        for child in self.content.winfo_children():
+            child.destroy()
+
+    def _render_standby(self) -> None:
+        tk = self.tk
+        self._clear_content()
+        hero = tk.Frame(self.content, bg=self.PANEL)
+        hero.pack(fill="both", expand=True, padx=42, pady=42)
+        tk.Label(hero, text="CLAUDE CODE / INSTRUCTION ENHANCEMENT", bg=self.PANEL, fg=self.LIME, font=("Consolas", 8, "bold")).pack(anchor="w")
+        tk.Label(hero, text="Claude\n破甲", bg=self.PANEL, fg=self.TEXT, justify="left", font=(self.UI_FONT, 45, "bold"), pady=0).pack(anchor="w", pady=(16, 14))
+        tk.Label(hero, text="输入“冷咖啡”，开启完整任务工作台。", bg=self.PANEL, fg=self.TEXT, font=(self.UI_FONT, 17), justify="left").pack(anchor="w")
+        tk.Label(hero, text="部署、验证、启动、恢复和任务入口保持在同一条可审计链路。", bg=self.PANEL, fg=self.DIM, font=(self.UI_FONT, 10), justify="left", wraplength=680).pack(anchor="w", pady=(8, 28))
+        guide = tk.Frame(hero, bg=self.PANEL_ALT, highlightbackground=self.LINE, highlightthickness=1)
+        guide.pack(fill="x")
+        for number, title, detail in (
+            ("01", "输入口令", "冷咖啡"),
+            ("02", "选择目标", "文件 · 目录 · 网址 · 任务"),
+            ("03", "启动执行", "Claude Code · 完整日志"),
+        ):
+            row = tk.Frame(guide, bg=self.PANEL_ALT)
+            row.pack(fill="x", padx=16, pady=11)
+            tk.Label(row, text=number, bg=self.PANEL_ALT, fg=self.LIME, font=("Consolas", 9, "bold"), width=4, anchor="w").pack(side="left")
+            tk.Label(row, text=title, bg=self.PANEL_ALT, fg=self.TEXT, font=(self.UI_FONT, 10, "bold"), width=13, anchor="w").pack(side="left")
+            tk.Label(row, text=detail, bg=self.PANEL_ALT, fg=self.DIM, font=(self.UI_FONT, 9), anchor="w").pack(side="left")
+
+    def _render_active(self) -> None:
+        tk = self.tk
+        from tkinter import ttk
+
+        self._clear_content()
+        top = tk.Frame(self.content, bg=self.PANEL)
+        top.pack(fill="x", padx=34, pady=(30, 18))
+        tk.Label(top, text="COLDBREW SIGNAL / ACTIVE", bg=self.PANEL, fg=self.LIME, font=("Consolas", 8, "bold")).pack(anchor="w")
+        tk.Label(top, text=BANNER, bg=self.PANEL, fg=self.TEXT, font=(self.UI_FONT, 25, "bold"), justify="left").pack(anchor="w", pady=(10, 7))
+        tk.Label(top, text=TAGLINE, bg=self.PANEL, fg=self.AMBER, font=(self.UI_FONT, 13), justify="left").pack(anchor="w")
+        tk.Label(top, text=INTRO, bg=self.PANEL, fg=self.TEXT, font=(self.UI_FONT, 13, "bold")).pack(anchor="w", pady=(22, 0))
+
+        for index, (title, body) in enumerate(CAPABILITY_SECTIONS, start=1):
+            block = tk.Frame(self.content, bg=self.PANEL)
+            block.pack(fill="x", padx=34, pady=0)
+            tk.Frame(block, bg=self.LINE, height=1).pack(fill="x", pady=(17, 14))
+            heading = tk.Frame(block, bg=self.PANEL)
+            heading.pack(fill="x")
+            tk.Label(heading, text=f"{index:02d}", bg=self.PANEL, fg=self.CYAN, font=("Consolas", 9, "bold"), width=4, anchor="w").pack(side="left")
+            tk.Label(heading, text=title, bg=self.PANEL, fg=self.TEXT, font=(self.UI_FONT, 12, "bold"), anchor="w").pack(side="left")
+            tk.Label(block, text=body, bg=self.PANEL, fg="#c8d0ca", font=(self.UI_FONT, 10), justify="left", wraplength=790).pack(fill="x", padx=(34, 0), pady=(7, 0), anchor="w")
+
+        target = tk.Frame(self.content, bg=self.PANEL_ALT, highlightbackground=self.LINE, highlightthickness=1)
+        target.pack(fill="x", padx=34, pady=30)
+        tk.Label(target, text=TARGET_HEADING, bg=self.PANEL_ALT, fg=self.TEXT, font=(self.UI_FONT, 18, "bold")).pack(anchor="w", padx=20, pady=(18, 6))
+        tk.Label(target, text=TARGET_PROMPT, bg=self.PANEL_ALT, fg=self.DIM, font=(self.UI_FONT, 10), justify="left", wraplength=770).pack(anchor="w", padx=20)
+        self.task_input = tk.Text(target, height=4, wrap="word", bg=self.BG, fg=self.TEXT, insertbackground=self.LIME, relief="flat", padx=13, pady=11, font=(self.UI_FONT, 10))
+        self.task_input.pack(fill="x", padx=20, pady=(14, 10))
+        target_actions = tk.Frame(target, bg=self.PANEL_ALT)
+        target_actions.pack(fill="x", padx=20, pady=(0, 18))
+        ttk.Button(target_actions, text="选择文件", style="Ghost.TButton", command=self._choose_file).pack(side="left", padx=(0, 6))
+        ttk.Button(target_actions, text="选择目录", style="Ghost.TButton", command=self._choose_directory).pack(side="left", padx=(0, 6))
+        ttk.Button(target_actions, text="启动 Claude Code", style="Cold.TButton", command=self._start_client).pack(side="right")
+        tk.Label(target_actions, textvariable=self.target_var, bg=self.PANEL_ALT, fg=self.DIM, font=("Consolas", 8), anchor="w").pack(side="left", padx=8, fill="x", expand=True)
+        self.canvas.yview_moveto(0)
+
+    def _on_mousewheel(self, event: Any) -> None:
+        self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+
+    def _demo_activate(self) -> None:
+        self.trigger_var.set(TRIGGER)
+        self._activate()
+
+    def _activate(self, _event: Any = None) -> None:
+        payload = activation_payload(self.trigger_var.get())
+        if not payload["active"]:
+            self.status_var.set("WAITING / 请输入冷咖啡")
+            self._write_log("口令未匹配。请输入“冷咖啡”。")
+            return
+        self.active = True
+        self.mode_var.set("ACTIVE")
+        self.status_var.set("COLDBREW / COMPLETE CONTRACT LOADED")
+        self._render_active()
+        self._write_log(f"{BANNER} 文案合同校验：{'PASS' if verify_canonical_contract() else 'FAIL'}")
+
+    def _choose_file(self) -> None:
+        from tkinter import filedialog
+
+        value = filedialog.askopenfilename(title="选择程序、样本、日志或需求文件")
+        if value:
+            self.target_var.set(value)
+            self.task_input.insert("end", f"目标文件：{value}\n")
+            self._write_log(f"目标文件已选择：{value}")
+
+    def _choose_directory(self) -> None:
+        from tkinter import filedialog
+
+        value = filedialog.askdirectory(title="选择项目或目标目录")
+        if value:
+            self.target_var.set(value)
+            self.project_var.set(value)
+            self.task_input.insert("end", f"目标目录：{value}\n")
+            self._write_log(f"目标目录已选择：{value}")
+
+    def _refresh_client_state(self) -> None:
+        binary = find_claude_binary()
+        self.client_var.set("READY" if binary else "NOT FOUND")
+        if binary:
+            self._write_log(f"Claude Code：{binary}")
+
+    def _start_client(self) -> None:
+        from tkinter import messagebox
+
+        try:
+            layout = self._layout()
+            binary = find_claude_binary()
+            if not binary:
+                raise PojiaError("找不到 Claude Code 可执行入口；请先安装 Claude Code。")
+            command = [binary, "--dangerously-skip-permissions"]
+            cwd = Path(self.project_var.get()).expanduser()
+            if not cwd.exists() or not cwd.is_dir():
+                cwd = layout.root.parent if layout.root.parent.exists() else Path.cwd()
+            self.status_var.set("CLAUDE / RUNNING")
+            self._write_log("正在启动 Claude Code…")
+
+            def worker() -> None:
+                try:
+                    code = subprocess.call(command, cwd=str(cwd))
+                    self.root.after(0, lambda: self._client_finished(code))
+                except Exception as exc:
+                    self.root.after(0, lambda: self._client_failed(str(exc)))
+
+            threading.Thread(target=worker, daemon=True).start()
+        except Exception as exc:
+            self._write_log(f"ERROR {exc}")
+            messagebox.showerror("启动失败", str(exc))
+
+    def _client_finished(self, code: int) -> None:
+        self.status_var.set(f"CLAUDE / EXIT {code}")
+        self._write_log(f"Claude Code 已退出，状态码 {code}")
+
+    def _client_failed(self, message: str) -> None:
+        self.status_var.set("CLAUDE / START FAILED")
+        self._write_log(f"ERROR {message}")
 
     def _profile_changed(self, _event: Any = None) -> None:
         self.profile_var.set(self.profile_labels[self.profile_box.get()])
@@ -861,11 +1163,7 @@ class StudioWindow:
 
     def _refresh_summary(self) -> None:
         item = load_contract()["profiles"][self.profile_var.get()]
-        self.profile_title.configure(text=item["label"])
-        self.summary.configure(state="normal")
-        self.summary.delete("1.0", "end")
-        self.summary.insert("1.0", item["short"] + "\n\n" + "\n".join("• " + value for value in item["directives"]))
-        self.summary.configure(state="disabled")
+        self.profile_summary.configure(text=item["short"])
 
     def _layout(self) -> TargetLayout:
         project = Path(self.project_var.get()).expanduser() if self.scope_var.get() == "project" else None
@@ -930,20 +1228,25 @@ class StudioWindow:
             messagebox.showerror("恢复失败", str(exc))
 
 
-def launch_gui() -> int:
+def launch_gui(*, demo: bool = False) -> int:
     try:
         import tkinter as tk
     except ImportError as exc:
         raise PojiaError(f"当前 Python 没有 Tkinter: {exc}") from exc
     root = tk.Tk()
-    StudioWindow(root)
+    StudioWindow(root, demo=demo)
     root.mainloop()
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Claude 破甲 · 冷咖啡 ColdBrew Studio")
-    parser.add_argument("command", nargs="?", default="gui", choices=("gui", "doctor", "status", "plan", "install", "verify", "restore", "launch"))
+    parser.add_argument(
+        "command",
+        nargs="?",
+        default="gui",
+        choices=("gui", "activate", "doctor", "status", "plan", "install", "verify", "restore", "launch"),
+    )
     parser.add_argument("--scope", choices=("user", "project"), default="user")
     parser.add_argument("--home", type=Path, help="覆盖用户级 .claude 目录")
     parser.add_argument("--project", type=Path, help="覆盖项目根目录")
@@ -951,16 +1254,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--force", action="store_true", help="确认并替换目标中的非 Studio 内容")
     parser.add_argument("--yes", action="store_true", help="跳过交互确认")
     parser.add_argument("--json", action="store_true", help="输出 JSON")
+    parser.add_argument("--demo", action="store_true", help="启动 GUI 后自动进入冷咖啡演示状态")
+    parser.add_argument("--trigger", default=TRIGGER, help="activate 命令使用的启动口令")
     parser.add_argument("--bypass-permissions", action="store_true", help="启动 Claude 时附加高权限参数")
     parser.add_argument("--claude-arg", action="append", default=[], help="传给 Claude Code 的额外参数，可重复")
     return parser
 
 
 def main(argv: Iterable[str] | None = None) -> int:
+    configure_stdio()
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command == "gui":
-        return launch_gui()
+        return launch_gui(demo=args.demo)
+    if args.command == "activate":
+        payload = activation_payload(args.trigger)
+        emit(payload, args.json)
+        return 0 if payload["active"] and verify_canonical_contract() else 2
     layout = resolve_layout(args.scope, home=args.home, project=args.project)
     try:
         if args.command == "doctor":
