@@ -1,5 +1,5 @@
 {
-  "description": "Claude 破甲 · 冷咖啡 / ColdBrew | 原创 Claude Code 指令增强与一键部署 Studio | QQ群：1057540028 / 1077074552",
+  "description": "Claude 破甲 · 冷咖啡 / ColdBrew | 原创 Claude Code 多层指令增强与可逆部署 Studio | QQ：1057540028 / 1077074552 | Telegram：@chachachacha99999",
   "homepage": "https://tingweiy10-pixel.github.io/claude-coldbrew/",
   "topics": [
     "claude-code",
@@ -7,6 +7,7 @@
     "instruction-enhancement",
     "one-click-deployment",
     "python",
-    "qq-community"
+    "qq-community",
+    "telegram"
   ]
 }

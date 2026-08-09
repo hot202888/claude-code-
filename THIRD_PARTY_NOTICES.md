@@ -73,3 +73,16 @@ identifies the community groups only and does not imply affiliation, approval,
 endorsement, sponsorship or official status by Tencent, OpenAI or Anthropic.
 CBCL-1.0 applies only to rights held by Project contributors and grants no
 third-party trademark or platform right.
+
+## v3 owner-supplied brand material
+
+The repository owner supplied the portrait distributed as
+`assets/ishii-brand-source.jpg`, SHA-256
+`B5E776628C32281F34D36292587A376C04B347DE4E6CC69FBFAE8F209F507424`.
+Project-authored `scripts/generate_brand_assets.py` creates the resized brand
+PNG, Windows icon, Pages avatar and Claude Hero from that file. These generated
+files are not sourced from any reference repository.
+
+The current community URL is <https://t.me/chachachacha99999>. Telegram, QQ,
+Codex, OpenAI, Claude and Anthropic names and marks remain with their respective
+rights holders and their appearance does not imply endorsement.

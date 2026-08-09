@@ -1,5 +1,6 @@
 .claude-pojia/
 .verify-sandbox/
+backup/
 dist/
 build/
 release/

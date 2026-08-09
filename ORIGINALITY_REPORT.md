@@ -1,4 +1,22 @@
-# Originality Audit — Claude 破甲 v2.0.0
+# Originality Audit — Claude 破甲 v3.0.0
+
+## v3 independently authored surfaces
+
+- `app/brain_layers.py` defines the project-owned file inventory, ownership
+  records, baseline inheritance, conflicts, restore behavior, five Skills, one
+  Agent and two Commands.
+- `app/test_brain_layers.py` covers user/project isolation, profile switching,
+  unmanaged conflicts and preservation of edited managed files.
+- The Ishii persona, activation conditions, rule organization and generated
+  instruction wording were written for this repository.
+- `scripts/generate_brand_assets.py` derives the application icon, avatar and
+  Hero from the owner-supplied portrait; no research-repository artwork is used.
+- The v3 Pages layout and README structure are independently composed around
+  actual application captures and owner-declared community assets.
+- `MDX-Tom/gpt-5.6-instruct@77e7a649903f9556f2d7bfa0223fa99e123aad52`
+  and `zxr-roro/GPT5.6-5.5-@b18ceb0322d86480df049147e451cfbea5070e20`
+  remain observation-only inputs. Their prompt text, source, Skills, tests,
+  README wording/layout, images, schemas, scripts and artifacts are excluded.
 
 ## Rewrite boundary
 
@@ -6,7 +24,8 @@
   schema, transaction flow and GUI for Claude Code.
 - `app/profiles.json` contains new ColdBrew profile names, route summaries and
   instruction wording.
-- `pack/` is a hand-curated manual import pack with its own concise contract.
+- `pack/` is a hand-curated manual import pack with its own concise contract;
+  generated Skills, Agent and Commands are produced by the installer.
 - `docs/` is a new product presentation with the Claude 破甲 title and the
   ColdBrew visual mark.
 - `app/coldbrew_activation.py` is the single owner-supplied text contract used
@@ -60,7 +79,8 @@ in `PROVENANCE.md` and `scripts/site_audit.py`. The audit command used for the r
 python scripts/originality_audit.py --candidate . --reference ..\references --json
 ```
 
-The final v2.0.0 audit result is recorded after the release tree is frozen:
+The historical v2.0.0 audit result is retained below. The v3.0.0 result is
+generated after the release tree is frozen:
 
 ```text
 candidate_files=51

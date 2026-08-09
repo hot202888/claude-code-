@@ -1,22 +1,58 @@
-# Product Notes
+# Claude ColdBrew Studio v3 product contract
 
-## Claude 破甲
+## Product promise
 
-Claude 破甲 is the product title. **冷咖啡 / ColdBrew** is the owner's brand
-identity and appears in the installer, rules, docs, release package and page
-mark.
+Claude 破甲 is the ColdBrew desktop product for Claude Code. It gives a
+beginner one visible surface for exact activation, user/project scope selection,
+preview, deploy, verify, launch and restore.
 
-The product is a local Claude Code instruction enhancement. It gives a
-beginner a visible control surface for choosing a profile, previewing changes,
-deploying them, verifying the result and restoring the previous state.
+## Exact activation
 
-## Strong mode
+The desktop starts locked. Only a whole input exactly equal to `冷咖啡`
+activates the workspace and renders the complete owner-supplied document.
+Whitespace, English, synonyms, command shortcuts and surrounding text do not
+activate. The canonical SHA-256 is
+`EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`.
 
-`MAX 破甲` is the default profile. It adds objective continuity, route receipts,
-full-chain checkpoints, placeholder continuation, draft completion checks and
-delivery evidence to the local instruction layer. The separate MAX launcher
-requires explicit user flags before forwarding a high-permission Claude Code
-launch parameter.
+## Managed brain layers
 
-The product remains an independent community project and does not represent
-Anthropic or Claude official software.
+At user scope the root is `~/.claude`; at project scope it is
+`<project>/.claude`. The transaction owns:
+
+1. one marked block in `CLAUDE.md`;
+2. seven `rules/claude-pojia/*.md` files;
+3. five `skills/coldbrew-*/SKILL.md` files;
+4. one `agents/coldbrew-ishii.md` file;
+5. two `commands/coldbrew*.md` files;
+6. the namespaced state and snapshot directory.
+
+Each file has a first-install baseline, ownership record and deployed hash.
+Unmanaged namespace collisions require explicit force after preview. Restore
+preserves unrelated text and user-modified managed files.
+
+## Ishii persona
+
+Ishii is an original ColdBrew task persona, not a claim that Claude model
+weights changed. The persona is direct, independent and action-first, with a
+fictional background of more than a decade in security, reverse engineering,
+software and automation. Occasional profanity may emphasize a technical point,
+but it must not target the user or a group.
+
+## Build and release contract
+
+- Pinned PyInstaller one-file/windowed Windows application.
+- Bundled `brain_layers`, owner brand image and both QQ display images.
+- Packaged probes for explicit valid, missing and invalid activation.
+- Deterministic source ZIP with an internal and repository SHA-256 manifest.
+- Release assets use the `Claude-ColdBrew-Studio-v3.0.0-*` name family.
+
+## Boundary and acceptance
+
+This is a local Claude Code instruction enhancement. It does not modify model
+weights, Anthropic system instructions or server-side review. Local PASS means
+only that local files, state, hashes or tests passed.
+
+The app, README and Pages must show both QQ groups (`1057540028`, `1077074552`),
+the current Telegram URL `https://t.me/chachachacha99999`, real application
+captures, the owner portrait and the exact activation document without UTF-8
+replacement characters or repeated ASCII question-mark corruption.

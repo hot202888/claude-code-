@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import io
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 import claude_pojia as pojia
@@ -22,6 +24,12 @@ class ClaudePojiaTests(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.temp.cleanup()
+
+    def test_activate_cli_requires_explicit_exact_trigger(self) -> None:
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(pojia.main(["activate"]), 2)
+            self.assertEqual(pojia.main(["activate", "--trigger", "冷咖啡"]), 0)
+            self.assertEqual(pojia.main(["activate", "--trigger", "cold coffee"]), 2)
 
     def test_clean_plan_has_no_conflict(self) -> None:
         plan = pojia.build_plan(self.layout, "max-breaker")
@@ -48,8 +56,8 @@ class ClaudePojiaTests(unittest.TestCase):
 
     def test_activation_requires_coldbrew_trigger(self) -> None:
         self.assertTrue(activation.activation_payload("冷咖啡")["active"])
-        self.assertTrue(activation.activation_payload("  冷咖啡  ")["active"])
-        self.assertFalse(activation.activation_payload("冰美式")["active"])
+        for value in ("  冷咖啡  ", "冰美式", "cold coffee", "请输入冷咖啡"):
+            self.assertFalse(activation.activation_payload(value)["active"], value)
 
     def test_install_verify_and_restore_preserve_unrelated_memory(self) -> None:
         original = (self.claude / pojia.MEMORY_NAME).read_bytes()

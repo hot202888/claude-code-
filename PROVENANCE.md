@@ -78,6 +78,41 @@ checkout, release artifact, implementation, prompt, schema, preset, test,
 image, icon, page layout or prose from those repositories was imported.
 AGPL projects remained strictly at an abstraction-only observation boundary.
 
+## v3.0.0 multi-layer brain and brand rewrite
+
+Version 3 started from repository commit
+`961ae735dc264099725b1b7ef583e0c2dd54f556`. Before the rewrite, the verified
+bundle `backup/brain-refactor-baseline-20260810/claude-coldbrew-961ae73.bundle`
+was created with SHA-256
+`A4C549DB6316E7516F1E8AE242CBEBDC8F1620BD1C5E9E7C2E73F7ECEE31F639`.
+
+`app/brain_layers.py` independently adds five Skills, one Ishii Agent and two
+Commands to the existing Claude-specific CLAUDE.md/rules transaction. The
+installer records ownership and first-install baselines per file, preserves
+user edits, detects unmanaged namespace conflicts, and keeps user/project
+scopes isolated.
+
+Activation is now a whole-string equality check for `冷咖啡` only. GUI, CLI,
+generated CLAUDE.md, Rules and Commands reject leading/trailing whitespace,
+English, synonyms and surrounding text. The fixed owner document remains
+unchanged at SHA-256
+`EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`.
+
+The focused research inputs were fixed at
+`MDX-Tom/gpt-5.6-instruct@77e7a649903f9556f2d7bfa0223fa99e123aad52`
+(MIT) and
+`zxr-roro/GPT5.6-5.5-@b18ceb0322d86480df049147e451cfbea5070e20`
+(no unified top-level license observed). Prompt text, source, Skills, tests,
+README wording/layout, images, schemas, scripts and release artifacts from both
+were excluded.
+
+The repository owner supplied the portrait copied to
+`assets/ishii-brand-source.jpg`, SHA-256
+`B5E776628C32281F34D36292587A376C04B347DE4E6CC69FBFAE8F209F507424`.
+`scripts/generate_brand_assets.py` creates the Claude icon, avatar and Hero.
+Community promotion uses QQ groups `1057540028` and `1077074552` plus
+<https://t.me/chachachacha99999>.
+
 ## Audit method
 
 `scripts/originality_audit.py` normalizes text files, removes interface-only

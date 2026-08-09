@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.0.0 - 2026-08-10
+
+- Added five original ColdBrew Skills, one Ishii Agent and two Commands to the
+  Claude-specific CLAUDE.md and seven-rule deployment transaction.
+- Added per-file ownership, first-baseline inheritance, unmanaged namespace
+  conflicts, edit-preserving restore and user/project scope regression tests.
+- Added the original Ishii persona, owner portrait branding, portrait-derived
+  Windows icon and full-bleed Claude Pages Hero.
+- Rebuilt README and Pages around real software screenshots, the complete
+  canonical text, both QQ groups and `https://t.me/chachachacha99999`.
+- Activation now requires a whole input exactly equal to `冷咖啡`; English,
+  whitespace, synonyms, command shortcuts and surrounding text are rejected.
+- Preserved the canonical activation SHA-256
+  `EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`.
+- Recorded immutable research commits and explicit exclusions for every
+  observation-only external input.
+
 ## 2.0.0 - 2026-08-08
 
 - Rebuilt the desktop entry as a full `1240×780` Claude ColdBrew workspace.

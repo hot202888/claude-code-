@@ -1,4 +1,4 @@
-# Source Map
+# Claude ColdBrew v3 Source Map
 
 This map records what was observed and what was authored. It is a provenance
 record, not a copy list.
@@ -13,7 +13,7 @@ record, not a copy list.
 | `claude-fable-5-opus-5-jailbreaks` | synthetic cases and deterministic profile manager | local unit tests and profile contracts without provider API calls |
 | `Spiritual-Spell-Red-Teaming` | route and red-team taxonomy | seven route labels, no copied prompt text |
 | `claude-code-jailbreak` | one-click launcher and local integration | explicit MAX launcher plus reversible prompt deployment |
-| `gpt-5.6-instruct` | bilingual presentation and release organization | new ColdBrew visual system, page interaction and docs |
+| `MDX-Tom/gpt-5.6-instruct`, `77e7a649903f9556f2d7bfa0223fa99e123aad52` (MIT) | preview, ownership, rollback, archive, regression and release organization concepts | independent Claude transaction tests, multi-layer inventory and new ColdBrew visual system |
 | `zxr-roro/GPT5.6-5.5-`, `b18ceb0322d86480df049147e451cfbea5070e20` | versioned instruction-pack organization | independently authored Claude profile contract and release inventory |
 | `FuDie0915/Super-Instruct-Codex-5.6`, `dbfaa8e5137f8584582bd4e48e5aae9ce9c3d91b` | capability grouping and one-entry presentation | independently authored four-profile selector and one-file app entry |
 | `lingbol088-spec/5.6-JAILBREAK-NERV-codex-instruct-5.6`, `4fac65fa452d96c98d96e2d9759f31cd1683441d` | activation vocabulary and route visibility | canonical ColdBrew trigger module and local route/status display |
@@ -29,6 +29,7 @@ record, not a copy list.
 | `cline/cline`, `d011d049a13a04a58fb04d72666c35da6b4f1853` (Apache-2.0) | plan/act separation, checkpoints and restore concepts | independent preview/install/verify/restore transaction and snapshot ownership |
 | `anomalyco/opencode`, `fe82a1b6ca4f535beb973b0867017e3f639f85ed` (MIT) | shared desktop/CLI core and event timeline concepts | one Python core used by GUI and CLI plus a locally authored activity log |
 | `twpayne/chezmoi`, `f81cb321789aa3df62871248f5e4d361a59e7cc1` (MIT) | desired/actual state and dry-run/apply/verify concepts | independent deployment plan, ownership checks, atomic writes and verification |
+| Owner portrait, `assets/ishii-brand-source.jpg`, SHA-256 `B5E776628C32281F34D36292587A376C04B347DE4E6CC69FBFAE8F209F507424` | owner-selected ColdBrew brand image | project generator creates the Claude ICO, avatar and full-bleed Hero |
 
 ## Independent decisions
 
@@ -43,6 +44,10 @@ record, not a copy list.
   version; the executable and source ZIP are published as separate assets.
 - Real software screenshots are captured from this repository's running app and
   fixed by dimensions and SHA-256 in `scripts/site_audit.py`.
+- Exact activation uses whole-string equality across GUI, CLI and generated
+  instructions; whitespace, English, synonyms and surrounding text are negative tests.
+- The v3 brain layer adds seven Rules, five Skills, one Agent and two Commands,
+  each with project-authored names, wording, ownership state and restore behavior.
 
 ## Explicit non-copy boundary
 

@@ -73,7 +73,7 @@ def activation_sha256() -> str:
 
 
 def is_trigger(value: str) -> bool:
-    return value.strip() == TRIGGER
+    return value == TRIGGER
 
 
 def activation_payload(value: str) -> dict[str, Any]:

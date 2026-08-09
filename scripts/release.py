@@ -17,6 +17,8 @@ if not re.fullmatch(r"\d+\.\d+\.\d+", VERSION):
     raise RuntimeError(f"Invalid VERSION: {VERSION!r}")
 ARCHIVE_NAME = f"Claude-ColdBrew-Studio-v{VERSION}-Source.zip"
 ARCHIVE_PATH = ROOT / ARCHIVE_NAME
+ARCHIVE_SIDECAR_NAME = f"{ARCHIVE_NAME}.sha256"
+ARCHIVE_SIDECAR_PATH = ROOT / ARCHIVE_SIDECAR_NAME
 MANIFEST_PATH = ROOT / "SHA256SUMS.txt"
 ZIP_TIME = (2026, 8, 8, 0, 0, 0)
 
@@ -24,7 +26,7 @@ ROOT_FILES = {
     ".gitattributes", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
     "LICENSE", "LICENSE_POLICY.md", "ORIGINALITY_REPORT.md", "PROVENANCE.md",
     "README.md", "README_EN.md", "RELEASE_NOTES_v1.0.1.md",
-    "RELEASE_NOTES_v2.0.0.md", "SECURITY.md", "requirements-build.txt",
+    "RELEASE_NOTES_v2.0.0.md", "RELEASE_NOTES_v3.0.0.md", "SECURITY.md", "requirements-build.txt",
     "THIRD_PARTY_NOTICES.md", "VERSION", "install.ps1", "install.sh",
     "uninstall.ps1", "uninstall.sh", "start-claude-pojia.bat",
     "start-claude-pojia.ps1", "start-claude-pojia.sh", "launch-claude-max.ps1",
@@ -33,24 +35,30 @@ ROOT_FILES = {
 TREE_SUFFIXES = {
     ".github": {".json", ".md", ".yaml", ".yml"},
     "app": {".json", ".py", ".md"},
-    "assets": {".ico"},
+    "assets": {".ico", ".jpg", ".png"},
     "docs": {".css", ".html", ".jpg", ".jpeg", ".js", ".md", ".png", ".svg", ".yml", ".yaml"},
     "pack": {".md", ".json", ".txt"},
     "scripts": {".py", ".md"},
 }
 TREE_NAMES = {"docs/.nojekyll"}
-IGNORED_PARTS = {".git", ".verify-sandbox", "__pycache__", "build", "dist", "release", "work"}
-HISTORICAL_ARCHIVES = {"Claude-Pojia-ColdBrew-v1.0.1.zip"}
+IGNORED_PARTS = {".git", ".verify-sandbox", "__pycache__", "backup", "build", "dist", "release", "work"}
+HISTORICAL_ARCHIVES = {
+    "Claude-Pojia-ColdBrew-v1.0.1.zip",
+    "Claude-ColdBrew-Studio-v2.0.0-Source.zip",
+}
 ALLOWED_DIRS = set(TREE_SUFFIXES)
 REQUIRED = {
-    "app/claude_pojia.py", "app/coldbrew_activation.py", "app/profiles.json",
-    "app/test_claude_pojia.py", "assets/coldbrew.ico",
-    "docs/index.html", "docs/styles.css", "docs/app.js", "docs/images/coldbrew-mark.svg",
+    "app/claude_pojia.py", "app/coldbrew_activation.py", "app/brain_layers.py", "app/profiles.json",
+    "app/test_claude_pojia.py", "app/test_brain_layers.py", "assets/coldbrew.ico",
+    "assets/ishii-brand-source.jpg", "assets/ishii-brand.png",
+    "docs/index.html", "docs/styles.css", "docs/claude.css", "docs/app.js", "docs/images/coldbrew-mark.svg",
     "docs/images/claude-coldbrew-start.png", "docs/images/claude-coldbrew-active.png",
+    "docs/images/claude-brain-hero.png", "docs/images/ishii-coldbrew-avatar.png",
     "docs/images/qq-group-codex.jpg", "docs/images/qq-group-codex-claude.jpg",
+    "docs/images/qq-group-codex.png", "docs/images/qq-group-codex-claude.png",
     "LICENSE", "LICENSE_POLICY.md", "scripts/license_audit.py", "scripts/originality_audit.py",
     "scripts/site_audit.py", "scripts/build_windows.py", "requirements-build.txt",
-    "RELEASE_NOTES_v2.0.0.md", ".github/repository-metadata.json",
+    "scripts/generate_brand_assets.py", "RELEASE_NOTES_v3.0.0.md", ".github/repository-metadata.json",
 }
 
 PACKAGE_README = f"""# Claude 破甲 · 冷咖啡 / ColdBrew Studio v{VERSION}
@@ -75,6 +83,7 @@ Release: https://github.com/tingweiy10-pixel/claude-coldbrew/releases/tag/v{VERS
 ColdBrew community:
     QQ group 1057540028
     QQ group 1077074552
+    Telegram https://t.me/chachachacha99999
 
 License: Claude ColdBrew Community License 1.0 (CBCL-1.0). Source, build,
 documentation and assets remain public; closed, commercial, paid-hosted and
@@ -102,7 +111,7 @@ def discover_files() -> list[Path]:
         if (
             entry.name in IGNORED_PARTS
             or entry.name in HISTORICAL_ARCHIVES
-            or relative in {ARCHIVE_NAME, "SHA256SUMS.txt"}
+            or relative in {ARCHIVE_NAME, ARCHIVE_SIDECAR_NAME, "SHA256SUMS.txt"}
         ):
             continue
         if entry.is_symlink():
@@ -159,9 +168,15 @@ def build_archive(output: Path) -> str:
 
 def write_manifest() -> None:
     lines = []
-    for path in discover_files() + [ARCHIVE_PATH]:
+    for path in discover_files() + [ARCHIVE_PATH, ARCHIVE_SIDECAR_PATH]:
         lines.append(f"{sha256(path.read_bytes())}  {path.relative_to(ROOT).as_posix()}\n")
     MANIFEST_PATH.write_text("".join(sorted(lines, key=lambda line: line.split("  ", 1)[1])), encoding="utf-8", newline="\n")
+
+
+def write_archive_sidecar(archive_hash: str) -> None:
+    ARCHIVE_SIDECAR_PATH.write_text(
+        f"{archive_hash}  {ARCHIVE_NAME}\n", encoding="ascii", newline="\n"
+    )
 
 
 def parse_manifest(text: str) -> dict[str, str]:
@@ -182,12 +197,19 @@ def parse_manifest(text: str) -> dict[str, str]:
 def verify_manifest() -> None:
     expected = {path.relative_to(ROOT).as_posix(): path for path in discover_files()}
     expected[ARCHIVE_NAME] = ARCHIVE_PATH
+    expected[ARCHIVE_SIDECAR_NAME] = ARCHIVE_SIDECAR_PATH
     recorded = parse_manifest(MANIFEST_PATH.read_text(encoding="utf-8"))
     if set(expected) != set(recorded):
         raise RuntimeError("Repository manifest path mismatch")
     for name, path in expected.items():
         if sha256(path.read_bytes()) != recorded[name]:
             raise RuntimeError(f"Repository checksum mismatch: {name}")
+
+
+def verify_archive_sidecar() -> None:
+    expected = f"{sha256(ARCHIVE_PATH.read_bytes())}  {ARCHIVE_NAME}\n"
+    if ARCHIVE_SIDECAR_PATH.read_text(encoding="ascii") != expected:
+        raise RuntimeError("Archive sidecar checksum mismatch")
 
 
 def verify_archive() -> str:
@@ -221,14 +243,18 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "build":
         archive_hash = build_archive(ARCHIVE_PATH)
+        write_archive_sidecar(archive_hash)
         write_manifest()
         print(f"ARCHIVE={ARCHIVE_PATH}")
+        print(f"ARCHIVE_SIDECAR={ARCHIVE_SIDECAR_PATH}")
         print(f"SHA256={archive_hash}")
         print("BUILD_EXIT=0")
         return 0
     verify_manifest()
+    verify_archive_sidecar()
     archive_hash = verify_archive()
     print("REPOSITORY_MANIFEST=PASS")
+    print("ARCHIVE_SIDECAR=PASS")
     print("ARCHIVE_STRUCTURE=PASS")
     print("ARCHIVE_REPRODUCIBLE=PASS")
     print(f"ARCHIVE_SHA256={archive_hash}")

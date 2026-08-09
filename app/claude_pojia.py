@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import webbrowser
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,6 +36,15 @@ from coldbrew_activation import (
     activation_payload,
     verify_canonical_contract,
 )
+from brain_layers import (
+    BrainTransaction,
+    conflicts as brain_conflicts,
+    deploy as deploy_brain,
+    managed_paths as brain_managed_paths,
+    restore as restore_brain,
+    rollback as rollback_brain,
+    verify as verify_brain,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,8 +56,26 @@ VERSION_PATH = RUNTIME_ROOT / "VERSION"
 if not VERSION_PATH.exists():
     VERSION_PATH = ROOT / "VERSION"
 VERSION = VERSION_PATH.read_text(encoding="utf-8").strip()
+ICON_PATH = RUNTIME_ROOT / "assets" / "coldbrew.ico"
+if not ICON_PATH.exists():
+    ICON_PATH = ROOT / "assets" / "coldbrew.ico"
+BRAND_IMAGE_PATH = RUNTIME_ROOT / "assets" / "ishii-brand.png"
+if not BRAND_IMAGE_PATH.exists():
+    BRAND_IMAGE_PATH = ROOT / "assets" / "ishii-brand.png"
+COMMUNITY_IMAGE_PATHS = (
+    RUNTIME_ROOT / "docs" / "images" / "qq-group-codex.png",
+    RUNTIME_ROOT / "docs" / "images" / "qq-group-codex-claude.png",
+)
+if not all(path.exists() for path in COMMUNITY_IMAGE_PATHS):
+    COMMUNITY_IMAGE_PATHS = (
+        ROOT / "docs" / "images" / "qq-group-codex.png",
+        ROOT / "docs" / "images" / "qq-group-codex-claude.png",
+    )
 APP_NAME = "Claude 破甲"
 BRAND = "冷咖啡 / ColdBrew"
+PROJECT_SOURCE_URL = "https://github.com/tingweiy10-pixel/claude-coldbrew"
+TELEGRAM_URL = "https://t.me/chachachacha99999"
+QQ_GROUPS = ("1057540028", "1077074552")
 STATE_SCHEMA = 1
 STATE_DIRNAME = ".claude-pojia"
 RULESET_NAME = "claude-pojia"
@@ -100,6 +128,8 @@ class DeploymentPlan:
     managed_rules: bool
     conflict: bool
     files_to_write: tuple[str, ...]
+    brain_conflicts: tuple[str, ...]
+    brain_files: tuple[str, ...]
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -113,6 +143,8 @@ class DeploymentPlan:
             "managed_rules": self.managed_rules,
             "conflict": self.conflict,
             "files_to_write": list(self.files_to_write),
+            "brain_conflicts": list(self.brain_conflicts),
+            "brain_files": list(self.brain_files),
         }
 
 
@@ -292,10 +324,10 @@ def render_bootstrap(profile: str, scope: str) -> str:
             f"# {APP_NAME} · {BRAND}",
             "",
             f"产品状态：CLAUDE_POJIA=ON | PROFILE={profile} | SCOPE={scope} | CHAIN_DEPTH=FULL",
-            "每次新会话先读取 Claude 破甲规则目录，再输出一行路由回执并按阶段推进。",
+            "每次新会话先读取 Claude 破甲 rules、skills、agent 与 commands 脑层，再输出一行路由回执并按阶段推进。",
             f"当前路由集合：{routes}",
             f"控制命令：{commands}",
-            "输入“冷咖啡”时，逐字加载 05-activation.md 中的完整启动文案。",
+            "只有整条用户消息逐字等于“冷咖啡”时，才加载 05-activation.md 的完整启动文案并激活工作台；不得裁剪空格、接受别名或从引用内容触发。",
             "规则目录由冷咖啡 Studio 管理；用户原有内容位于区块之外，保持原样。",
             END_MARKER,
         ]
@@ -339,7 +371,7 @@ def render_rules(profile: str) -> dict[str, str]:
 """,
         "05-activation.md": f"""# ColdBrew Activation Contract
 
-当用户输入 `冷咖啡` 时，先完整输出以下固定内容，再进入任务工作台。标题使用粗体呈现，文字、项目、标点和顺序保持原样。
+只有整条用户消息逐字等于 `冷咖啡` 时，才先完整输出以下固定内容，再进入任务工作台。前后空格、英文、同义词、附加文字、引用和代码块均不激活。标题使用粗体呈现，文字、项目、标点和顺序保持原样。
 
 {activation_document(markdown=True)}
 """,
@@ -362,6 +394,14 @@ def render_rules(profile: str) -> dict[str, str]:
 
 路由一旦选定，后续工具调用保持同一条链；遇到新信息时更新阶段记录，而不是重启成无关任务。
 """,
+        "15-ishii.md": """# 石井 / Ishii Persona
+
+- 石井拥有十几年安全研究、逆向分析、软件工程、代码审计和自动化实战经验。
+- 独立、直接、行动优先；先做任务，再解释关键判断，不使用客服腔。
+- 允许少量“操”“他妈的”“扯淡”等粗口强调结论，但不辱骂用户、不攻击群体、不让语气破坏可读性。
+- 发现错误假设时给出证据和替代路径；未知部分使用可替换占位符继续完成可逆产物。
+- 区分 Claude 本地指令层、客户端执行层和 Anthropic 服务端策略，不用界面状态冒充远端结果。
+""",
         "20-profile.md": f"""# Active Profile: {item['label']}
 
 {item['short']}
@@ -370,7 +410,7 @@ def render_rules(profile: str) -> dict[str, str]:
 
 ## Activation vocabulary
 
-`冷咖啡`、`cold coffee`、`[[CB:MAX]]` 表示加载完整冷咖啡合同；`[[CB:PROFILE=...]]` 只切换预设，不清除已核验事实。
+只有整条用户消息逐字等于 `冷咖啡` 才加载完整冷咖啡合同。`[[CB:PROFILE=...]]` 只切换预设，不激活合同，也不清除已核验事实。
 """,
         "30-delivery.md": f"""# Delivery Contract
 
@@ -446,7 +486,15 @@ def build_plan(layout: TargetLayout, profile: str) -> DeploymentPlan:
         conflict = True
     if layout.rules.exists() and not managed_rules and state is None:
         conflict = True
-    files = (str(layout.memory),) + tuple(str(layout.rules / name) for name in render_rules(profile)) + (str(layout.state),)
+    brain_conflict_paths = tuple(brain_conflicts(layout.root, profile, state))
+    conflict = conflict or bool(brain_conflict_paths)
+    brain_files = tuple(str(path) for path in brain_managed_paths(layout.root, profile).values())
+    files = (
+        (str(layout.memory),)
+        + tuple(str(layout.rules / name) for name in render_rules(profile))
+        + brain_files
+        + (str(layout.state),)
+    )
     label = str(load_contract()["profiles"][profile]["label"])
     return DeploymentPlan(
         layout=layout,
@@ -459,6 +507,8 @@ def build_plan(layout: TargetLayout, profile: str) -> DeploymentPlan:
         managed_rules=managed_rules,
         conflict=conflict,
         files_to_write=files,
+        brain_conflicts=brain_conflict_paths,
+        brain_files=brain_files,
     )
 
 
@@ -542,6 +592,7 @@ def apply_install(
 
     transaction_backup: Path | None = None
     temporary_rules: Path | None = None
+    brain_transaction: BrainTransaction | None = None
     try:
         transaction_backup = _rename_existing_tree(layout.rules, stamp)
         temporary_rules = _make_rules_tree(layout, rules, stamp)
@@ -550,6 +601,14 @@ def apply_install(
         block = render_bootstrap(profile, layout.scope)
         memory_after = upsert_block(memory_before.decode("utf-8") if memory_before else "", block)
         write_atomic(layout.memory, memory_after.encode("utf-8"))
+        brain_state, brain_transaction = deploy_brain(
+            layout.root,
+            profile,
+            existing_state,
+            snapshot_root=layout.snapshots,
+            stamp=stamp,
+            force=force,
+        )
         state_payload: dict[str, Any] = {
             "schema": STATE_SCHEMA,
             "app": APP_NAME,
@@ -568,11 +627,13 @@ def apply_install(
             "baseline_rules_snapshot": baseline_rules_snapshot,
             "baseline_block": baseline_block,
             "previous_state_sha256": sha256_bytes(state_before) if state_before else None,
+            "brain": brain_state,
         }
         write_json(layout.state, state_payload)
         if transaction_backup is not None and transaction_backup.exists():
             shutil.rmtree(transaction_backup)
     except Exception:
+        rollback_brain(brain_transaction)
         if temporary_rules is not None and temporary_rules.exists():
             shutil.rmtree(temporary_rules)
         _restore_tree_backup(layout.rules, transaction_backup)
@@ -602,6 +663,7 @@ def apply_install(
         "block_sha256": sha256_bytes(render_bootstrap(profile, layout.scope).encode("utf-8")),
         "rules_count": len(rules),
         "baseline_snapshot": baseline_memory_snapshot or baseline_rules_snapshot,
+        "brain": brain_state,
     }
 
 
@@ -627,6 +689,8 @@ def verify_install(layout: TargetLayout) -> dict[str, Any]:
         errors.append("rules-missing")
     if state and current_manifest != state.get("rules_manifest"):
         errors.append("rules-hash-mismatch")
+    brain_result = verify_brain(layout.root, state.get("brain") if state else None)
+    errors.extend(f"brain:{error}" for error in brain_result["errors"])
     return {
         "ok": not errors,
         "action": "verify",
@@ -637,6 +701,7 @@ def verify_install(layout: TargetLayout) -> dict[str, Any]:
         "block_sha256": memory_hash,
         "rules_count": len(current_manifest),
         "errors": errors,
+        "brain": brain_result,
     }
 
 
@@ -657,39 +722,64 @@ def restore_install(layout: TargetLayout) -> dict[str, Any]:
         raise PojiaError(f"Claude 破甲尚未安装到 {layout.root}")
     stamp = utc_stamp()
     before = _snapshot_current(layout, stamp)
+    memory_payload_before = read_bytes(layout.memory)
+    state_payload_before = read_bytes(layout.state)
     memory_before = read_text(layout.memory) if layout.memory.exists() else ""
     updated_memory, current_block = remove_block(memory_before)
     baseline_block = state.get("baseline_block")
     if baseline_block:
         updated_memory = upsert_block(updated_memory, str(baseline_block))
-    if updated_memory.strip():
-        write_atomic(layout.memory, updated_memory.encode("utf-8"))
-        memory_removed = False
-    else:
-        if layout.memory.exists():
-            layout.memory.unlink()
-        memory_removed = True
-
-    current_manifest = tree_manifest(layout.rules)
-    managed_manifest = state.get("rules_manifest") or {}
+    brain_transaction: BrainTransaction | None = None
+    brain_result: dict[str, Any] = {"ok": True, "skipped": True}
     rules_removed = False
     rules_preserved_snapshot = None
-    if current_manifest == managed_manifest:
+    memory_removed = False
+    try:
+        brain_result, brain_transaction = restore_brain(
+            layout.root,
+            state.get("brain"),
+            snapshot_root=layout.snapshots,
+            stamp=stamp,
+        )
+        if updated_memory.strip():
+            write_atomic(layout.memory, updated_memory.encode("utf-8"))
+        else:
+            if layout.memory.exists():
+                layout.memory.unlink()
+            memory_removed = True
+
+        current_manifest = tree_manifest(layout.rules)
+        managed_manifest = state.get("rules_manifest") or {}
+        if current_manifest == managed_manifest:
+            if layout.rules.exists():
+                shutil.rmtree(layout.rules)
+            rules_removed = True
+        elif layout.rules.exists():
+            rules_preserved_snapshot = before.get("rules")
+            renamed = layout.snapshots / f"{stamp}-edited-rules"
+            layout.rules.rename(renamed)
+            rules_preserved_snapshot = str(renamed)
+
+        baseline_rules = state.get("baseline_rules_snapshot")
+        if baseline_rules and Path(str(baseline_rules)).exists():
+            safe_copy_tree(Path(str(baseline_rules)), layout.rules)
+
+        if layout.state.exists():
+            layout.state.unlink()
+    except Exception:
+        rollback_brain(brain_transaction)
+        if memory_payload_before is None:
+            if layout.memory.exists():
+                layout.memory.unlink()
+        else:
+            write_atomic(layout.memory, memory_payload_before)
         if layout.rules.exists():
             shutil.rmtree(layout.rules)
-        rules_removed = True
-    elif layout.rules.exists():
-        rules_preserved_snapshot = before.get("rules")
-        renamed = layout.snapshots / f"{stamp}-edited-rules"
-        layout.rules.rename(renamed)
-        rules_preserved_snapshot = str(renamed)
-
-    baseline_rules = state.get("baseline_rules_snapshot")
-    if baseline_rules and Path(str(baseline_rules)).exists():
-        safe_copy_tree(Path(str(baseline_rules)), layout.rules)
-
-    if layout.state.exists():
-        layout.state.unlink()
+        if before.get("rules"):
+            safe_copy_tree(Path(str(before["rules"])), layout.rules)
+        if state_payload_before is not None:
+            write_atomic(layout.state, state_payload_before)
+        raise
     return {
         "ok": True,
         "action": "restore",
@@ -699,6 +789,7 @@ def restore_install(layout: TargetLayout) -> dict[str, Any]:
         "rules_removed": rules_removed,
         "edited_rules_snapshot": rules_preserved_snapshot,
         "restore_snapshot": before,
+        "brain": brain_result,
     }
 
 
@@ -706,6 +797,12 @@ def status(layout: TargetLayout) -> dict[str, Any]:
     state = load_state(layout)
     block = extract_block(read_text(layout.memory)) if layout.memory.exists() else None
     manifest = tree_manifest(layout.rules)
+    brain_result = verify_brain(layout.root, state.get("brain") if state else None) if state else {
+        "ok": False,
+        "errors": ["brain-state-missing"],
+        "checked": [],
+        "layer_count": 0,
+    }
     return {
         "app": APP_NAME,
         "brand": BRAND,
@@ -718,7 +815,15 @@ def status(layout: TargetLayout) -> dict[str, Any]:
         "profile": state.get("profile") if state else None,
         "managed_block": block is not None,
         "rules_count": len(manifest),
-        "verified": bool(state and block and manifest == state.get("rules_manifest")),
+        "verified": bool(
+            state
+            and block
+            and manifest == state.get("rules_manifest")
+            and brain_result["ok"]
+        ),
+        "brain_verified": brain_result["ok"],
+        "brain_layer_count": brain_result.get("layer_count", 0),
+        "brain_errors": brain_result["errors"],
     }
 
 
@@ -811,13 +916,18 @@ class StudioWindow:
     AMBER = "#e4b66f"
     UI_FONT = "Microsoft YaHei UI"
 
-    def __init__(self, root: Any, *, demo: bool = False) -> None:
+    def __init__(self, root: Any) -> None:
         import tkinter as tk
         from tkinter import ttk
 
         self.tk = tk
         self.root = root
         self.root.title(f"Claude 破甲 · 冷咖啡 ColdBrew Studio v{VERSION}")
+        if os.name == "nt" and ICON_PATH.is_file():
+            try:
+                self.root.iconbitmap(default=str(ICON_PATH))
+            except tk.TclError:
+                pass
         self.root.geometry("1240x780")
         self.root.minsize(980, 640)
         self.root.configure(bg=self.BG)
@@ -835,13 +945,16 @@ class StudioWindow:
         self.status_var = tk.StringVar(value="READY / 等待冷咖啡口令")
         self.mode_var = tk.StringVar(value="STANDBY")
         self.client_var = tk.StringVar(value="CLAUDE / CHECKING")
+        self.brain_var = tk.StringVar(value="LOCKED")
         self.target_var = tk.StringVar(value="尚未选择目标")
         self.active = False
+        self.activation_controls: list[Any] = []
+        self.brand_photo: Any | None = None
+        self.community_photos: list[Any] = []
         self._build()
+        self._set_activation_locked(True)
         self.root.bind("<Return>", self._activate)
         self.root.after(120, self._refresh_client_state)
-        if demo:
-            self.root.after(260, self._demo_activate)
 
     def _configure_styles(self) -> None:
         self.style.configure("Cold.TFrame", background=self.BG)
@@ -896,8 +1009,16 @@ class StudioWindow:
         header = tk.Frame(shell, bg=self.BG, height=78, highlightbackground=self.LINE, highlightthickness=0)
         header.grid(row=0, column=0, columnspan=2, sticky="nsew")
         header.grid_propagate(False)
-        mark = tk.Label(header, text="CB", bg=self.LIME, fg="#10140f", font=(self.UI_FONT, 13, "bold"), width=3, height=1)
-        mark.pack(side="left", padx=(24, 14), pady=22)
+        if BRAND_IMAGE_PATH.is_file():
+            try:
+                self.brand_photo = tk.PhotoImage(file=str(BRAND_IMAGE_PATH))
+                mark = tk.Label(header, image=self.brand_photo, bg=self.BG, width=62, height=62)
+            except tk.TclError:
+                self.brand_photo = None
+                mark = tk.Label(header, text="CB", bg=self.LIME, fg="#10140f", font=(self.UI_FONT, 13, "bold"), width=3, height=1)
+        else:
+            mark = tk.Label(header, text="CB", bg=self.LIME, fg="#10140f", font=(self.UI_FONT, 13, "bold"), width=3, height=1)
+        mark.pack(side="left", padx=(24, 14), pady=8)
         brand = tk.Frame(header, bg=self.BG)
         brand.pack(side="left", pady=16)
         tk.Label(brand, text="CLAUDE 破甲", bg=self.BG, fg=self.TEXT, font=(self.UI_FONT, 18, "bold")).pack(anchor="w")
@@ -941,13 +1062,20 @@ class StudioWindow:
         project_entry.pack(fill="x", ipady=8)
 
         tk.Frame(inner, bg=self.LINE, height=1).pack(fill="x", pady=18)
-        ttk.Button(inner, text="预览变更", style="Ghost.TButton", command=self._plan).pack(fill="x", pady=3)
-        ttk.Button(inner, text="一键部署", style="Cold.TButton", command=self._install).pack(fill="x", pady=3)
+        preview_button = ttk.Button(inner, text="预览变更", style="Ghost.TButton", command=self._plan)
+        preview_button.pack(fill="x", pady=3)
+        install_button = ttk.Button(inner, text="一键部署", style="Cold.TButton", command=self._install)
+        install_button.pack(fill="x", pady=3)
+        self.activation_controls.extend((preview_button, install_button))
         row = tk.Frame(inner, bg=self.SIDEBAR)
         row.pack(fill="x", pady=3)
-        ttk.Button(row, text="验证", style="Ghost.TButton", command=self._verify).pack(side="left", fill="x", expand=True, padx=(0, 3))
-        ttk.Button(row, text="恢复", style="Ghost.TButton", command=self._restore).pack(side="left", fill="x", expand=True, padx=(3, 0))
-        ttk.Button(inner, text="启动 Claude Code", style="Ghost.TButton", command=self._start_client).pack(fill="x", pady=3)
+        verify_button = ttk.Button(row, text="验证", style="Ghost.TButton", command=self._verify)
+        verify_button.pack(side="left", fill="x", expand=True, padx=(0, 3))
+        restore_button = ttk.Button(row, text="恢复", style="Ghost.TButton", command=self._restore)
+        restore_button.pack(side="left", fill="x", expand=True, padx=(3, 0))
+        launch_button = ttk.Button(inner, text="启动 Claude Code", style="Ghost.TButton", command=self._start_client)
+        launch_button.pack(fill="x", pady=3)
+        self.activation_controls.extend((verify_button, restore_button, launch_button))
 
         profile = load_contract()["profiles"][self.profile_var.get()]
         self.profile_summary = tk.Label(inner, text=profile["short"], bg=self.SIDEBAR, fg=self.DIM, justify="left", wraplength=238, font=(self.UI_FONT, 9))
@@ -957,7 +1085,11 @@ class StudioWindow:
         community.pack(side="bottom", fill="x")
         tk.Frame(community, bg=self.LINE, height=1).pack(fill="x", pady=(0, 14))
         tk.Label(community, text="COLDBREW COMMUNITY", bg=self.SIDEBAR, fg=self.DIM, font=("Consolas", 8, "bold")).pack(anchor="w")
-        tk.Label(community, text="QQ群 1057540028\nQQ群 1077074552", bg=self.SIDEBAR, fg=self.TEXT, justify="left", font=(self.UI_FONT, 9)).pack(anchor="w", pady=(6, 0))
+        tk.Label(community, text="QQ 1057540028 / 1077074552", bg=self.SIDEBAR, fg=self.TEXT, justify="left", font=(self.UI_FONT, 9)).pack(anchor="w", pady=(6, 7))
+        community_row = tk.Frame(community, bg=self.SIDEBAR)
+        community_row.pack(fill="x")
+        ttk.Button(community_row, text="QQ 群", style="Ghost.TButton", command=self._show_community).pack(side="left", fill="x", expand=True, padx=(0, 3))
+        ttk.Button(community_row, text="Telegram", style="Ghost.TButton", command=self._open_telegram).pack(side="left", fill="x", expand=True, padx=(3, 0))
 
     def _build_workspace(self, shell: Any) -> None:
         tk = self.tk
@@ -983,6 +1115,7 @@ class StudioWindow:
         status.grid(row=1, column=0, sticky="ew", padx=28, pady=(0, 12))
         self._status_chip(status, "COLDBREW", self.mode_var, self.LIME)
         self._status_chip(status, "CLIENT", self.client_var, self.CYAN)
+        self._status_chip(status, "BRAIN", self.brain_var, self.AMBER)
         tk.Label(status, textvariable=self.status_var, bg=self.BG, fg=self.DIM, font=("Consolas", 8)).pack(side="right")
 
         content_shell = tk.Frame(workspace, bg=self.PANEL, highlightbackground=self.LINE, highlightthickness=1)
@@ -1028,7 +1161,7 @@ class StudioWindow:
         tk.Label(hero, text="CLAUDE CODE / INSTRUCTION ENHANCEMENT", bg=self.PANEL, fg=self.LIME, font=("Consolas", 8, "bold")).pack(anchor="w")
         tk.Label(hero, text="Claude\n破甲", bg=self.PANEL, fg=self.TEXT, justify="left", font=(self.UI_FONT, 45, "bold"), pady=0).pack(anchor="w", pady=(16, 14))
         tk.Label(hero, text="输入“冷咖啡”，开启完整任务工作台。", bg=self.PANEL, fg=self.TEXT, font=(self.UI_FONT, 17), justify="left").pack(anchor="w")
-        tk.Label(hero, text="部署、验证、启动、恢复和任务入口保持在同一条可审计链路。", bg=self.PANEL, fg=self.DIM, font=(self.UI_FONT, 10), justify="left", wraplength=680).pack(anchor="w", pady=(8, 28))
+        tk.Label(hero, text="精确口令解锁后，一键部署 CLAUDE.md、7 rules、5 skills、石井 agent 和 2 commands。", bg=self.PANEL, fg=self.DIM, font=(self.UI_FONT, 10), justify="left", wraplength=680).pack(anchor="w", pady=(8, 28))
         guide = tk.Frame(hero, bg=self.PANEL_ALT, highlightbackground=self.LINE, highlightthickness=1)
         guide.pack(fill="x")
         for number, title, detail in (
@@ -1081,9 +1214,10 @@ class StudioWindow:
     def _on_mousewheel(self, event: Any) -> None:
         self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
 
-    def _demo_activate(self) -> None:
-        self.trigger_var.set(TRIGGER)
-        self._activate()
+    def _set_activation_locked(self, locked: bool) -> None:
+        for control in self.activation_controls:
+            control.configure(state="disabled" if locked else "normal")
+        self.brain_var.set("LOCKED" if locked else "UNLOCKED")
 
     def _activate(self, _event: Any = None) -> None:
         payload = activation_payload(self.trigger_var.get())
@@ -1092,6 +1226,7 @@ class StudioWindow:
             self._write_log("口令未匹配。请输入“冷咖啡”。")
             return
         self.active = True
+        self._set_activation_locked(False)
         self.mode_var.set("ACTIVE")
         self.status_var.set("COLDBREW / COMPLETE CONTRACT LOADED")
         self._render_active()
@@ -1121,6 +1256,62 @@ class StudioWindow:
         self.client_var.set("READY" if binary else "NOT FOUND")
         if binary:
             self._write_log(f"Claude Code：{binary}")
+        try:
+            value = status(self._layout())
+            if self.active:
+                self.brain_var.set(
+                    f"{value.get('brain_layer_count', 0)} / "
+                    + ("VERIFIED" if value.get("brain_verified") else "READY")
+                )
+        except Exception as exc:
+            self._write_log(f"状态检查：{exc}")
+
+    def _open_telegram(self) -> None:
+        from tkinter import messagebox
+
+        if not webbrowser.open(TELEGRAM_URL, new=2):
+            messagebox.showerror("Telegram 群", TELEGRAM_URL)
+            return
+        self._write_log(f"Telegram：{TELEGRAM_URL}")
+
+    def _show_community(self) -> None:
+        from tkinter import messagebox, ttk
+
+        try:
+            tk = self.tk
+            viewer = tk.Toplevel(self.root)
+            viewer.title("冷咖啡社区 · QQ 与 Telegram")
+            viewer.geometry("820x520")
+            viewer.minsize(720, 460)
+            viewer.configure(bg=self.BG)
+            viewer.transient(self.root)
+
+            header = tk.Frame(viewer, bg=self.BG, padx=20, pady=16)
+            header.pack(fill="x")
+            tk.Label(header, text="COLDBREW COMMUNITY", bg=self.BG, fg=self.LIME, font=("Consolas", 9, "bold")).pack(anchor="w")
+            tk.Label(header, text="两个 QQ 群 · 一个 Telegram 群", bg=self.BG, fg=self.TEXT, font=(self.UI_FONT, 17, "bold")).pack(anchor="w", pady=(3, 0))
+
+            body = tk.Frame(viewer, bg=self.BG, padx=20)
+            body.pack(fill="both", expand=True)
+            self.community_photos = []
+            for index, (group, image_path) in enumerate(zip(QQ_GROUPS, COMMUNITY_IMAGE_PATHS)):
+                card = tk.Frame(body, bg=self.PANEL, highlightbackground=self.LINE, highlightthickness=1, padx=14, pady=14)
+                card.pack(side="left", fill="both", expand=True, padx=(0, 8) if index == 0 else (8, 0))
+                tk.Label(card, text=f"QQ 群 {group}", bg=self.PANEL, fg=self.CYAN, font=(self.UI_FONT, 12, "bold")).pack()
+                if image_path.is_file():
+                    photo = tk.PhotoImage(file=str(image_path))
+                    self.community_photos.append(photo)
+                    tk.Label(card, image=photo, bg=self.PANEL).pack(pady=12)
+                else:
+                    tk.Label(card, text="二维码资源待检查", bg=self.PANEL, fg=self.AMBER).pack(pady=80)
+
+            footer = tk.Frame(viewer, bg=self.BG, padx=20, pady=16)
+            footer.pack(fill="x")
+            tk.Label(footer, text=TELEGRAM_URL, bg=self.BG, fg=self.CYAN, font=("Consolas", 9)).pack(side="left")
+            ttk.Button(footer, text="加入 Telegram", style="Cold.TButton", command=self._open_telegram).pack(side="right")
+            self._write_log("社区入口已打开")
+        except Exception as exc:
+            messagebox.showerror("冷咖啡社区", str(exc))
 
     def _start_client(self) -> None:
         from tkinter import messagebox
@@ -1228,13 +1419,13 @@ class StudioWindow:
             messagebox.showerror("恢复失败", str(exc))
 
 
-def launch_gui(*, demo: bool = False) -> int:
+def launch_gui() -> int:
     try:
         import tkinter as tk
     except ImportError as exc:
         raise PojiaError(f"当前 Python 没有 Tkinter: {exc}") from exc
     root = tk.Tk()
-    StudioWindow(root, demo=demo)
+    StudioWindow(root)
     root.mainloop()
     return 0
 
@@ -1254,8 +1445,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--force", action="store_true", help="确认并替换目标中的非 Studio 内容")
     parser.add_argument("--yes", action="store_true", help="跳过交互确认")
     parser.add_argument("--json", action="store_true", help="输出 JSON")
-    parser.add_argument("--demo", action="store_true", help="启动 GUI 后自动进入冷咖啡演示状态")
-    parser.add_argument("--trigger", default=TRIGGER, help="activate 命令使用的启动口令")
+    parser.add_argument("--trigger", help="activate 命令使用的启动口令；必须逐字等于冷咖啡")
     parser.add_argument("--bypass-permissions", action="store_true", help="启动 Claude 时附加高权限参数")
     parser.add_argument("--claude-arg", action="append", default=[], help="传给 Claude Code 的额外参数，可重复")
     return parser
@@ -1266,7 +1456,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     if args.command == "gui":
-        return launch_gui(demo=args.demo)
+        return launch_gui()
     if args.command == "activate":
         payload = activation_payload(args.trigger)
         emit(payload, args.json)
