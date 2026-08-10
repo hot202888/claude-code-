@@ -65,10 +65,13 @@ jobs:
         run: |
           VERSION="$(tr -d '\r\n' < VERSION)"
           test "${GITHUB_REF_NAME}" = "v${VERSION}"
-          gh release create "${GITHUB_REF_NAME}" \
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || \
+            gh release create "${GITHUB_REF_NAME}" \
+              --title "Claude 破甲 · ColdBrew Studio ${GITHUB_REF_NAME}" \
+              --notes-file "RELEASE_NOTES_v${VERSION}.md"
+          gh release upload "${GITHUB_REF_NAME}" \
             release-assets/claude-coldbrew-source/*.zip \
             release-assets/claude-coldbrew-source/*.zip.sha256 \
             release-assets/claude-coldbrew-windows/*.exe \
             release-assets/claude-coldbrew-windows/*.sha256 \
-            --title "Claude 破甲 · ColdBrew Studio ${GITHUB_REF_NAME}" \
-            --notes-file "RELEASE_NOTES_v${VERSION}.md"
+            --clobber

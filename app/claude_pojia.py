@@ -164,6 +164,11 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest().upper()
 
 
+def absolute_path(value: Path) -> Path:
+    """Keep caller spelling for reports while still producing an absolute path."""
+    return Path(os.path.abspath(os.fspath(value.expanduser())))
+
+
 def load_json(path: Path) -> dict[str, Any]:
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -211,8 +216,8 @@ def home_from_env() -> Path:
     for key in ("CLAUDE_POJIA_HOME", "CLAUDE_CONFIG_DIR"):
         value = os.environ.get(key)
         if value:
-            return Path(value).expanduser().resolve()
-    return (Path.home() / ".claude").resolve()
+            return absolute_path(Path(value))
+    return absolute_path(Path.home() / ".claude")
 
 
 def resolve_layout(
@@ -222,11 +227,11 @@ def resolve_layout(
     if scope not in {"user", "project"}:
         raise PojiaError("scope 必须是 user 或 project")
     if scope == "user":
-        root = (home or home_from_env()).expanduser().resolve()
+        root = absolute_path(home or home_from_env())
         memory = root / MEMORY_NAME
         rules = root / "rules" / RULESET_NAME
     else:
-        project_root = (project or Path.cwd()).expanduser().resolve()
+        project_root = absolute_path(project or Path.cwd())
         root = project_root / ".claude"
         memory = root / MEMORY_NAME
         rules = root / "rules" / RULESET_NAME

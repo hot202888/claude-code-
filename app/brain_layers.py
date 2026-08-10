@@ -24,6 +24,17 @@ def sha256_bytes(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
+def absolute_path(value: Path) -> Path:
+    """Normalize a path without Windows' 8.3 short-name conversion.
+
+    ``Path.resolve()`` can turn ``runneradmin`` into ``RUNNER~1`` on hosted
+    Windows runners.  That is harmless for filesystem access but makes the
+    user-facing ownership/conflict ledger disagree with the path supplied by
+    the caller.  Canonical resolution remains reserved for containment checks.
+    """
+    return Path(os.path.abspath(os.fspath(value.expanduser())))
+
+
 def read_bytes(path: Path) -> bytes | None:
     if not path.exists():
         return None
@@ -149,7 +160,7 @@ description: 查看 ColdBrew 多层行为脑状态
 
 
 def managed_paths(root: Path, profile: str) -> dict[str, Path]:
-    root = root.expanduser().resolve()
+    root = absolute_path(root)
     return {relative: root / Path(relative) for relative in render_files(profile)}
 
 
@@ -202,7 +213,7 @@ def deploy(
     stamp: str,
     force: bool = False,
 ) -> tuple[dict[str, Any], BrainTransaction]:
-    root = root.expanduser().resolve()
+    root = absolute_path(root)
     found = conflicts(root, profile, state)
     if found and not force:
         raise BrainLayerError("脑层所有权冲突: " + ", ".join(found))
@@ -256,7 +267,8 @@ def deploy(
 
 
 def verify(root: Path, brain: Mapping[str, Any] | None) -> dict[str, Any]:
-    root = root.expanduser().resolve()
+    root = absolute_path(root)
+    canonical_root = root.resolve()
     if not brain:
         return {"ok": False, "errors": ["brain-state-missing"], "checked": [], "layer_count": 0}
     manifest = brain.get("managed_files")
@@ -269,7 +281,7 @@ def verify(root: Path, brain: Mapping[str, Any] | None) -> dict[str, Any]:
             errors.append("brain-manifest-entry-invalid")
             continue
         path = (root / Path(relative)).resolve()
-        if root not in path.parents:
+        if canonical_root not in path.parents:
             errors.append(f"brain-path-outside-root:{relative}")
             continue
         payload = read_bytes(path)
@@ -309,7 +321,7 @@ def restore(
 ) -> tuple[dict[str, Any], BrainTransaction | None]:
     if not brain:
         return ({"ok": True, "action": "brain-restore", "skipped": True}, None)
-    root = root.expanduser().resolve()
+    root = absolute_path(root)
     manifest = brain.get("managed_files")
     baselines = brain.get("baselines")
     if not isinstance(manifest, Mapping) or not isinstance(baselines, Mapping):
