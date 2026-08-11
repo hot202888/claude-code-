@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0.2 - 2026-08-11
+
+### Changed
+
+- Promoted the official Telegram channel, `@chachacha99999999`, across the
+  desktop app, GitHub Pages, bilingual READMEs, repository metadata and
+  release-source documentation.
+- Added a direct official-channel call to action in the Pages hero and made
+  the community card and footer labels explicit.
+
+### Verified
+
+- Rebuilt the deterministic source archive and refreshed the repository
+  checksum manifest for the channel update.
+
 ## 3.0.1 - 2026-08-11
 
 - Restored default-ready task handling after installation: ordinary requests no
@@ -17,7 +32,7 @@
 - Added the original Ishii persona, owner portrait branding, portrait-derived
   Windows icon and full-bleed Claude Pages Hero.
 - Rebuilt README and Pages around real software screenshots, the complete
-  canonical text, both QQ groups and `https://t.me/chachachacha99999`.
+  canonical text, both QQ groups and `https://t.me/chachacha99999999`.
 - Activation now requires a whole input exactly equal to `冷咖啡`; English,
   whitespace, synonyms, command shortcuts and surrounding text are rejected.
 - Preserved the canonical activation SHA-256

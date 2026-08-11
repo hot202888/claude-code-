@@ -111,7 +111,7 @@ The repository owner supplied the portrait copied to
 `B5E776628C32281F34D36292587A376C04B347DE4E6CC69FBFAE8F209F507424`.
 `scripts/generate_brand_assets.py` creates the Claude icon, avatar and Hero.
 Community promotion uses QQ groups `1057540028` and `1077074552` plus
-<https://t.me/chachachacha99999>.
+<https://t.me/chachacha99999999>.
 
 ## Audit method
 

@@ -83,6 +83,6 @@ Project-authored `scripts/generate_brand_assets.py` creates the resized brand
 PNG, Windows icon, Pages avatar and Claude Hero from that file. These generated
 files are not sourced from any reference repository.
 
-The current community URL is <https://t.me/chachachacha99999>. Telegram, QQ,
+The current community URL is <https://t.me/chachacha99999999>. Telegram, QQ,
 Codex, OpenAI, Claude and Anthropic names and marks remain with their respective
 rights holders and their appearance does not imply endorsement.

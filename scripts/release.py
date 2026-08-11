@@ -83,7 +83,7 @@ Release: https://github.com/tingweiy10-pixel/claude-coldbrew/releases/tag/v{VERS
 ColdBrew community:
     QQ group 1057540028
     QQ group 1077074552
-    Telegram https://t.me/chachachacha99999
+    Telegram https://t.me/chachacha99999999
 
 License: Claude ColdBrew Community License 1.0 (CBCL-1.0). Source, build,
 documentation and assets remain public; closed, commercial, paid-hosted and

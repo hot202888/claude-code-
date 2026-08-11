@@ -74,7 +74,7 @@ if not all(path.exists() for path in COMMUNITY_IMAGE_PATHS):
 APP_NAME = "Claude 破甲"
 BRAND = "冷咖啡 / ColdBrew"
 PROJECT_SOURCE_URL = "https://github.com/tingweiy10-pixel/claude-coldbrew"
-TELEGRAM_URL = "https://t.me/chachachacha99999"
+TELEGRAM_URL = "https://t.me/chachacha99999999"
 QQ_GROUPS = ("1057540028", "1077074552")
 STATE_SCHEMA = 1
 STATE_DIRNAME = ".claude-pojia"

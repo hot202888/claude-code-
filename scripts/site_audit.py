@@ -24,7 +24,7 @@ from coldbrew_activation import (  # noqa: E402
 
 EXPECTED_DESCRIPTION = (
     "Claude 破甲 · 冷咖啡 / ColdBrew | 原创 Claude Code 多层指令增强与可逆部署 Studio | "
-    "QQ：1057540028 / 1077074552 | Telegram：@chachachacha99999"
+    "QQ：1057540028 / 1077074552 | Telegram：@chachacha99999999"
 )
 GROUP_ASSETS = {
     "docs/images/qq-group-codex.jpg": {
@@ -83,40 +83,43 @@ TEXT_REQUIREMENTS = {
         "冷咖啡社区",
         "1057540028",
         "1077074552",
-        "https://t.me/chachachacha99999",
+        "https://t.me/chachacha99999999",
+        "官方 Telegram 频道",
         "docs/images/claude-release-board.png",
         "docs/images/qq-group-codex.png",
         "docs/images/qq-group-codex-claude.png",
         "docs/images/claude-coldbrew-start.png",
         "docs/images/claude-coldbrew-active.png",
-        "v3.0.1",
-        "Claude-ColdBrew-Studio-v3.0.1-Windows.exe",
+        "v3.0.2",
+        "Claude-ColdBrew-Studio-v3.0.2-Windows.exe",
         CANONICAL_SHA256,
     ),
     "README_EN.md": (
         "ColdBrew community",
         "1057540028",
         "1077074552",
-        "https://t.me/chachachacha99999",
+        "https://t.me/chachacha99999999",
+        "Official Telegram Channel",
         "docs/images/qq-group-codex.png",
         "docs/images/qq-group-codex-claude.png",
         "docs/images/claude-coldbrew-start.png",
         "docs/images/claude-coldbrew-active.png",
-        "v3.0.1",
+        "v3.0.2",
     ),
     "docs/index.html": (
         "Claude 破甲",
         'id="community"',
         "1057540028",
         "1077074552",
-        "https://t.me/chachachacha99999",
+        "https://t.me/chachacha99999999",
+        "官方 Telegram 频道",
         "images/claude-release-board.png",
         "images/ishii-coldbrew-avatar.png",
         "images/qq-group-codex.png",
         "images/qq-group-codex-claude.png",
         "images/claude-coldbrew-start.png",
         "images/claude-coldbrew-active.png",
-        "v3.0.1",
+        "v3.0.2",
         "禁止闭源发布、商业售卖、付费托管和收费分发",
     ),
     "THIRD_PARTY_NOTICES.md": (
@@ -124,14 +127,11 @@ TEXT_REQUIREMENTS = {
         GROUP_ASSETS["docs/images/qq-group-codex.jpg"]["sha256"],
         GROUP_ASSETS["docs/images/qq-group-codex-claude.jpg"]["sha256"],
         BRAND_ASSETS["assets/ishii-brand-source.jpg"]["sha256"],
-        "https://t.me/chachachacha99999",
+        "https://t.me/chachacha99999999",
     ),
-    "RELEASE_NOTES_v3.0.0.md": (
-        "1057540028",
-        "1077074552",
-        "https://t.me/chachachacha99999",
-        "Claude-ColdBrew-Studio-v3.0.0-Windows.exe",
-        CANONICAL_SHA256,
+    "RELEASE_NOTES_v3.0.2.md": (
+        "https://t.me/chachacha99999999",
+        "Official Telegram channel",
     ),
     "scripts/release.py": (
         "docs/images/qq-group-codex.png",
@@ -212,7 +212,7 @@ def audit(root: Path) -> list[dict[str, str]]:
     except (OSError, UnicodeError) as exc:
         record(False, "VERSION", f"utf8-read:{exc.__class__.__name__}")
     else:
-        record(version == "3.0.1", "VERSION", f"release:{version}")
+        record(version == "3.0.2", "VERSION", f"release:{version}")
 
     record(verify_canonical_contract(), "activation contract", "fixed canonical hash")
     record(activation_sha256() == CANONICAL_SHA256, "activation contract", f"sha256:{activation_sha256()}")

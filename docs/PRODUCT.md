@@ -43,7 +43,7 @@ but it must not target the user or a group.
 - Bundled `brain_layers`, owner brand image and both QQ display images.
 - Packaged probes for explicit valid, missing and invalid activation.
 - Deterministic source ZIP with an internal and repository SHA-256 manifest.
-- Release assets use the `Claude-ColdBrew-Studio-v3.0.1-*` name family.
+- Release assets use the `Claude-ColdBrew-Studio-v3.0.2-*` name family.
 
 ## Boundary and acceptance
 
@@ -52,6 +52,6 @@ weights, Anthropic system instructions or server-side review. Local PASS means
 only that local files, state, hashes or tests passed.
 
 The app, README and Pages must show both QQ groups (`1057540028`, `1077074552`),
-the current Telegram URL `https://t.me/chachachacha99999`, real application
+the current Telegram URL `https://t.me/chachacha99999999`, real application
 captures, the owner portrait and the exact activation document without UTF-8
 replacement characters or repeated ASCII question-mark corruption.
