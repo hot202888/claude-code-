@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.4 - 2026-08-12
+
+### Added
+
+- Added the owner-provided `微信群：codex 破甲` QR card to both README editions,
+  GitHub Pages and deterministic source releases.
+- Added a responsive Pages layout and fixed asset hash/dimension audit for the
+  new group-chat promotion image.
+
 ## 3.0.3 - 2026-08-12
 
 ### Fixed

@@ -81,6 +81,7 @@ Project: https://github.com/tingweiy10-pixel/claude-coldbrew
 Release: https://github.com/tingweiy10-pixel/claude-coldbrew/releases/tag/v{VERSION}
 
 ColdBrew community:
+    WeChat group QR docs/images/codex-group-qr.png
     QQ group 1057540028
     QQ group 1077074552
     Telegram group https://t.me/chachachacha99999

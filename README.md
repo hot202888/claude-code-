@@ -1,8 +1,8 @@
-<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-release-board.png" width="1200" alt="Claude 破甲 ColdBrew Studio v3.0.3 工作台与产品视觉板"></a></p>
+<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-release-board.png" width="1200" alt="Claude 破甲 ColdBrew Studio v3.0.4 工作台与产品视觉板"></a></p>
 
 <h1 align="center">Claude 破甲 · 冷咖啡</h1>
 
-<p align="center"><strong>Claude ColdBrew Studio v3.0.3</strong><br>默认任务链直接就绪，保留用户级 / 项目级多层部署、预览、验证、启动和恢复。</p>
+<p align="center"><strong>Claude ColdBrew Studio v3.0.4</strong><br>默认任务链直接就绪，保留用户级 / 项目级多层部署、预览、验证、启动和恢复。</p>
 
 <p align="center">
   <a href="https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest"><strong>下载 Windows 软件</strong></a> ·
@@ -34,14 +34,14 @@ Windows 用户打开软件后，预览、部署、验证、恢复与启动控制
 - `验证部署`：逐文件校验所有权、内容和 SHA-256。
 - `完整恢复`：只撤销 ColdBrew 管理内容，保留用户区块外和部署后的手工修改。
 - `启动 Claude Code`：在本地部署通过后启动已安装的 Claude Code 客户端。
-- `社区入口`：在软件内分别展示两个 QQ 群、Telegram 交流群和官方频道。
+- `社区入口`：在软件内分别展示微信群、两个 QQ 群、Telegram 交流群和官方频道。
 
 ## 一键使用
 
 ### Windows
 
 1. 打开 [Releases](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest)。
-2. 下载 `Claude-ColdBrew-Studio-v3.0.3-Windows.exe`。
+2. 下载 `Claude-ColdBrew-Studio-v3.0.4-Windows.exe`。
 3. 双击软件，在顶部输入框只输入 `冷咖啡`。
 4. 选择用户级或项目级，再运行“预览变更”。
 5. 点“一键部署”，完成后运行“验证部署”。
@@ -130,6 +130,10 @@ API、GraphQL、WebSocket、JWT、OAuth、Docker、Kubernetes、云权限、源�
 | [![QQ群 1057540028](docs/images/qq-group-codex.png)](docs/images/qq-group-codex.png) | [![QQ群 1077074552](docs/images/qq-group-codex-claude.png)](docs/images/qq-group-codex-claude.png) |
 | **1057540028** | **1077074552** |
 
+### 微信群：codex 破甲
+
+[![微信群：codex 破甲二维码](docs/images/codex-group-qr.png)](docs/images/codex-group-qr.png)
+
 Telegram 交流群：[@chachachacha99999](https://t.me/chachachacha99999)
 
 官方 Telegram 频道：[@chachacha99999999](https://t.me/chachacha99999999)
@@ -153,11 +157,11 @@ Telegram 交流群：[@chachachacha99999](https://t.me/chachachacha99999)
 
 ## 发布与验证
 
-v3.0.3 发布资产：
+v3.0.4 发布资产：
 
-- `Claude-ColdBrew-Studio-v3.0.3-Windows.exe`
-- `Claude-ColdBrew-Studio-v3.0.3-Windows.sha256`
-- `Claude-ColdBrew-Studio-v3.0.3-Source.zip`
+- `Claude-ColdBrew-Studio-v3.0.4-Windows.exe`
+- `Claude-ColdBrew-Studio-v3.0.4-Windows.sha256`
+- `Claude-ColdBrew-Studio-v3.0.4-Source.zip`
 
 开发者回归：
 

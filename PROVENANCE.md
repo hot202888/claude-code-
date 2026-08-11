@@ -112,7 +112,8 @@ The repository owner supplied the portrait copied to
 `scripts/generate_brand_assets.py` creates the Claude icon, avatar and Hero.
 Community promotion uses QQ groups `1057540028` and `1077074552`, the Telegram
 group <https://t.me/chachachacha99999> and official channel
-<https://t.me/chachacha99999999>.
+<https://t.me/chachacha99999999>. The owner-provided `codex-group-qr.png`
+is the WeChat group QR source used only for the community entry.
 
 ## Audit method
 

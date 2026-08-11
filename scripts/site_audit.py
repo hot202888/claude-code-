@@ -24,7 +24,7 @@ from coldbrew_activation import (  # noqa: E402
 
 EXPECTED_DESCRIPTION = (
     "Claude 破甲 · 冷咖啡 / ColdBrew | 原创 Claude Code 多层指令增强与可逆部署 Studio | "
-    "QQ：1057540028 / 1077074552 | Telegram 交流群：@chachachacha99999 | 官方频道：@chachacha99999999"
+    "微信群：codex 破甲 | QQ：1057540028 / 1077074552 | Telegram 交流群：@chachachacha99999 | 官方频道：@chachacha99999999"
 )
 GROUP_ASSETS = {
     "docs/images/qq-group-codex.jpg": {
@@ -50,6 +50,10 @@ PRODUCT_ASSETS = {
     "docs/images/claude-release-board.png": {
         "sha256": "6B144BFE44C0A21A8089457E0ABAF8366364923D6B5BF5603AD909715AA953CE",
         "size": (1600, 900),
+    },
+    "docs/images/codex-group-qr.png": {
+        "sha256": "24675AF9439CBFE7D08FCD66ABF6BEDFD9C96CCE7D467ED427DD7839E48EC1FF",
+        "size": (1200, 1771),
     },
 }
 BRAND_ASSETS = {
@@ -92,8 +96,10 @@ TEXT_REQUIREMENTS = {
         "docs/images/qq-group-codex-claude.png",
         "docs/images/claude-coldbrew-start.png",
         "docs/images/claude-coldbrew-active.png",
-        "v3.0.3",
-        "Claude-ColdBrew-Studio-v3.0.3-Windows.exe",
+        "docs/images/codex-group-qr.png",
+        "微信群：codex 破甲",
+        "v3.0.4",
+        "Claude-ColdBrew-Studio-v3.0.4-Windows.exe",
         CANONICAL_SHA256,
     ),
     "README_EN.md": (
@@ -108,7 +114,9 @@ TEXT_REQUIREMENTS = {
         "docs/images/qq-group-codex-claude.png",
         "docs/images/claude-coldbrew-start.png",
         "docs/images/claude-coldbrew-active.png",
-        "v3.0.3",
+        "docs/images/codex-group-qr.png",
+        "WeChat group",
+        "v3.0.4",
     ),
     "docs/index.html": (
         "Claude 破甲",
@@ -125,7 +133,9 @@ TEXT_REQUIREMENTS = {
         "images/qq-group-codex-claude.png",
         "images/claude-coldbrew-start.png",
         "images/claude-coldbrew-active.png",
-        "v3.0.3",
+        "images/codex-group-qr.png",
+        "微信群：codex 破甲",
+        "v3.0.4",
         "禁止闭源发布、商业售卖、付费托管和收费分发",
     ),
     "THIRD_PARTY_NOTICES.md": (
@@ -136,7 +146,7 @@ TEXT_REQUIREMENTS = {
         "https://t.me/chachachacha99999",
         "https://t.me/chachacha99999999",
     ),
-    "RELEASE_NOTES_v3.0.3.md": (
+    "RELEASE_NOTES_v3.0.4.md": (
         "https://t.me/chachachacha99999",
         "Telegram group",
         "https://t.me/chachacha99999999",
@@ -152,6 +162,7 @@ TEXT_REQUIREMENTS = {
         "RELEASE_NOTES_v",
         "brain_layers.py",
         "ishii-brand-source.jpg",
+        "WeChat group QR",
         "Telegram group",
         "Official Telegram channel",
     ),
@@ -223,7 +234,7 @@ def audit(root: Path) -> list[dict[str, str]]:
     except (OSError, UnicodeError) as exc:
         record(False, "VERSION", f"utf8-read:{exc.__class__.__name__}")
     else:
-        record(version == "3.0.3", "VERSION", f"release:{version}")
+        record(version == "3.0.4", "VERSION", f"release:{version}")
 
     record(verify_canonical_contract(), "activation contract", "fixed canonical hash")
     record(activation_sha256() == CANONICAL_SHA256, "activation contract", f"sha256:{activation_sha256()}")
