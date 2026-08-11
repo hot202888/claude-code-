@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.3 - 2026-08-12
+
+### Fixed
+
+- Restored the Telegram group entry at `@chachachacha99999` and kept the
+  official channel at `@chachacha99999999` as separate community destinations.
+- Added independent group/channel buttons, links, metadata and audit coverage
+  so the two Telegram destinations cannot be conflated again.
+
 ## 3.0.2 - 2026-08-11
 
 ### Changed

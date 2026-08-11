@@ -1,10 +1,10 @@
-<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-release-board.png" width="1200" alt="Claude Armor Break ColdBrew Studio v3.0.2 product board"></a></p>
+<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-release-board.png" width="1200" alt="Claude Armor Break ColdBrew Studio v3.0.3 product board"></a></p>
 
 # Claude Armor Break · ColdBrew Studio
 
-**v3.0.2** is a Windows desktop application with a default-ready task chain, reversible user/project deployment, verification, launch, and restore for Claude Code.
+**v3.0.3** is a Windows desktop application with a default-ready task chain, reversible user/project deployment, verification, launch, and restore for Claude Code.
 
-[Download the latest Windows app](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest) · [Product page](https://tingweiy10-pixel.github.io/claude-coldbrew/) · [中文](README.md) · [Official Telegram Channel @chachacha99999999](https://t.me/chachacha99999999)
+[Download the latest Windows app](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest) · [Product page](https://tingweiy10-pixel.github.io/claude-coldbrew/) · [中文](README.md) · [Telegram group @chachachacha99999](https://t.me/chachachacha99999) · [Official Telegram Channel @chachacha99999999](https://t.me/chachacha99999999)
 
 ## Product boundary
 
@@ -18,7 +18,7 @@ The desktop opens ready for normal work. `冷咖啡` displays the complete start
 
 ## One-click workflow
 
-1. Download `Claude-ColdBrew-Studio-v3.0.2-Windows.exe` from [Releases](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest).
+1. Download `Claude-ColdBrew-Studio-v3.0.3-Windows.exe` from [Releases](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest).
 2. Launch it and enter only `冷咖啡`.
 3. Select user scope (`~/.claude`) or project scope (`<project>/.claude`).
 4. Preview the exact file plan and any ownership conflict.
@@ -88,6 +88,8 @@ ColdBrew keeps the first-install baseline across profile switches, writes atomic
 | QQ group 1057540028 | QQ group 1077074552 |
 |---|---|
 | [![QQ 1057540028](docs/images/qq-group-codex.png)](docs/images/qq-group-codex.png) | [![QQ 1077074552](docs/images/qq-group-codex-claude.png)](docs/images/qq-group-codex-claude.png) |
+
+Telegram group: [@chachachacha99999](https://t.me/chachachacha99999)
 
 Official Telegram Channel: [@chachacha99999999](https://t.me/chachacha99999999)
 

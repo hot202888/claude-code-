@@ -74,7 +74,9 @@ if not all(path.exists() for path in COMMUNITY_IMAGE_PATHS):
 APP_NAME = "Claude 破甲"
 BRAND = "冷咖啡 / ColdBrew"
 PROJECT_SOURCE_URL = "https://github.com/tingweiy10-pixel/claude-coldbrew"
-TELEGRAM_URL = "https://t.me/chachacha99999999"
+TELEGRAM_GROUP_URL = "https://t.me/chachachacha99999"
+TELEGRAM_CHANNEL_URL = "https://t.me/chachacha99999999"
+TELEGRAM_URL = TELEGRAM_CHANNEL_URL
 QQ_GROUPS = ("1057540028", "1077074552")
 STATE_SCHEMA = 1
 STATE_DIRNAME = ".claude-pojia"
@@ -1094,7 +1096,8 @@ class StudioWindow:
         community_row = tk.Frame(community, bg=self.SIDEBAR)
         community_row.pack(fill="x")
         ttk.Button(community_row, text="QQ 群", style="Ghost.TButton", command=self._show_community).pack(side="left", fill="x", expand=True, padx=(0, 3))
-        ttk.Button(community_row, text="Telegram", style="Ghost.TButton", command=self._open_telegram).pack(side="left", fill="x", expand=True, padx=(3, 0))
+        ttk.Button(community_row, text="Telegram 群", style="Ghost.TButton", command=self._open_telegram_group).pack(side="left", fill="x", expand=True, padx=(3, 2))
+        ttk.Button(community_row, text="Telegram 频道", style="Ghost.TButton", command=self._open_telegram_channel).pack(side="left", fill="x", expand=True, padx=(2, 0))
 
     def _build_workspace(self, shell: Any) -> None:
         tk = self.tk
@@ -1272,12 +1275,21 @@ class StudioWindow:
             self._write_log(f"状态检查：{exc}")
 
     def _open_telegram(self) -> None:
+        self._open_telegram_channel()
+
+    def _open_telegram_group(self) -> None:
+        self._open_telegram_url(TELEGRAM_GROUP_URL, "Telegram 交流群")
+
+    def _open_telegram_channel(self) -> None:
+        self._open_telegram_url(TELEGRAM_CHANNEL_URL, "官方 Telegram 频道")
+
+    def _open_telegram_url(self, url: str, label: str) -> None:
         from tkinter import messagebox
 
-        if not webbrowser.open(TELEGRAM_URL, new=2):
-            messagebox.showerror("Telegram 群", TELEGRAM_URL)
+        if not webbrowser.open(url, new=2):
+            messagebox.showerror(label, url)
             return
-        self._write_log(f"Telegram：{TELEGRAM_URL}")
+        self._write_log(f"{label}：{url}")
 
     def _show_community(self) -> None:
         from tkinter import messagebox, ttk
@@ -1312,8 +1324,12 @@ class StudioWindow:
 
             footer = tk.Frame(viewer, bg=self.BG, padx=20, pady=16)
             footer.pack(fill="x")
-            tk.Label(footer, text=TELEGRAM_URL, bg=self.BG, fg=self.CYAN, font=("Consolas", 9)).pack(side="left")
-            ttk.Button(footer, text="加入 Telegram", style="Cold.TButton", command=self._open_telegram).pack(side="right")
+            tk.Label(footer, text=f"交流群：{TELEGRAM_GROUP_URL}", bg=self.BG, fg=self.CYAN, font=("Consolas", 9)).pack(side="left", padx=(0, 14))
+            tk.Label(footer, text=f"频道：{TELEGRAM_CHANNEL_URL}", bg=self.BG, fg=self.LIME, font=("Consolas", 9)).pack(side="left")
+            actions = tk.Frame(footer, bg=self.BG)
+            actions.pack(side="right")
+            ttk.Button(actions, text="加入交流群", style="Ghost.TButton", command=self._open_telegram_group).pack(side="left", padx=(0, 4))
+            ttk.Button(actions, text="加入官方频道", style="Cold.TButton", command=self._open_telegram_channel).pack(side="left")
             self._write_log("社区入口已打开")
         except Exception as exc:
             messagebox.showerror("冷咖啡社区", str(exc))

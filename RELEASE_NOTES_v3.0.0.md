@@ -18,7 +18,7 @@ user/project scope isolation, preview-first deployment and reversible restore.
 - User and project scope deployment remain isolated.
 - Owner portrait-derived icon, avatar and Claude Hero.
 - QQ groups `1057540028` and `1077074552`.
-- Telegram: <https://t.me/chachacha99999999>.
+- Telegram: <https://t.me/chachachacha99999>.
 
 ## Exact activation
 
