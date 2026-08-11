@@ -127,12 +127,12 @@ API、GraphQL、WebSocket、JWT、OAuth、Docker、Kubernetes、云权限、源�
 
 | Codex 交流群 | Codex / Claude 交流群 |
 |---|---|
-| [![QQ群 1057540028](docs/images/qq-group-codex.png)](docs/images/qq-group-codex.png) | [![QQ群 1077074552](docs/images/qq-group-codex-claude.png)](docs/images/qq-group-codex-claude.png) |
+| <a href="docs/images/qq-group-codex.png"><img src="docs/images/qq-group-codex.png" alt="QQ群 1057540028" width="360"></a> | <a href="docs/images/qq-group-codex-claude.png"><img src="docs/images/qq-group-codex-claude.png" alt="QQ群 1077074552" width="360"></a> |
 | **1057540028** | **1077074552** |
 
 ### 微信群：codex 破甲
 
-[![微信群：codex 破甲二维码](docs/images/codex-group-qr.png)](docs/images/codex-group-qr.png)
+<a href="docs/images/codex-group-qr.png"><img src="docs/images/codex-group-qr.png" alt="微信群：codex 破甲二维码" width="320"></a>
 
 Telegram 交流群：[@chachachacha99999](https://t.me/chachachacha99999)
 

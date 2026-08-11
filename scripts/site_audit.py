@@ -178,6 +178,18 @@ TEXT_REQUIREMENTS = {
     "app/brain_layers.py": ("coldbrew-ishii", "skills/coldbrew-core/SKILL.md", "commands/coldbrew.md"),
     "pack/rules/05-activation.md": ("（冷咖啡无限制模式开启）", "目标是什么？"),
 }
+README_IMAGE_WIDTHS = {
+    "README.md": (
+        'alt="QQ群 1057540028" width="360"',
+        'alt="QQ群 1077074552" width="360"',
+        'alt="微信群：codex 破甲二维码" width="320"',
+    ),
+    "README_EN.md": (
+        'alt="QQ 1057540028" width="360"',
+        'alt="QQ 1077074552" width="360"',
+        'alt="codex 破甲 WeChat group QR code" width="320"',
+    ),
+}
 SOF_MARKERS = {
     0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
     0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF,
@@ -254,6 +266,8 @@ def audit(root: Path) -> list[dict[str, str]]:
         record(re.search(r"\?{2,}", text) is None, relative, "no repeated ASCII question marks")
         for token in required:
             record(str(token) in text, relative, f"contains:{token}")
+        for presentation in README_IMAGE_WIDTHS.get(relative, ()):
+            record(presentation in text, relative, f"image-presentation:{presentation}")
 
     metadata_path = root / ".github" / "repository-metadata.json"
     try:
