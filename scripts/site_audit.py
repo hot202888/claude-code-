@@ -43,9 +43,13 @@ PRODUCT_ASSETS = {
         "sha256": "A3A8340F1212FD8E641EFF5B01BBE9158EEF480EDECCB4219C01539CF5F09FD6",
         "size": (1240, 780),
     },
-    "docs/images/claude-coldbrew-active.png": {
-        "sha256": "E723DB5586C0662AC7A7B8CA1CA2B4C1D6A7D88CFF64204A9DA14904D7FC7253",
-        "size": (1240, 780),
+   "docs/images/claude-coldbrew-active.png": {
+       "sha256": "E723DB5586C0662AC7A7B8CA1CA2B4C1D6A7D88CFF64204A9DA14904D7FC7253",
+       "size": (1240, 780),
+   },
+    "docs/images/claude-release-board.png": {
+        "sha256": "6B144BFE44C0A21A8089457E0ABAF8366364923D6B5BF5603AD909715AA953CE",
+        "size": (1600, 900),
     },
 }
 BRAND_ASSETS = {
@@ -80,13 +84,13 @@ TEXT_REQUIREMENTS = {
         "1057540028",
         "1077074552",
         "https://t.me/chachachacha99999",
-        "docs/images/claude-brain-hero.png",
+        "docs/images/claude-release-board.png",
         "docs/images/qq-group-codex.png",
         "docs/images/qq-group-codex-claude.png",
         "docs/images/claude-coldbrew-start.png",
         "docs/images/claude-coldbrew-active.png",
-        "v3.0.0",
-        "Claude-ColdBrew-Studio-v3.0.0-Windows.exe",
+        "v3.0.1",
+        "Claude-ColdBrew-Studio-v3.0.1-Windows.exe",
         CANONICAL_SHA256,
     ),
     "README_EN.md": (
@@ -98,7 +102,7 @@ TEXT_REQUIREMENTS = {
         "docs/images/qq-group-codex-claude.png",
         "docs/images/claude-coldbrew-start.png",
         "docs/images/claude-coldbrew-active.png",
-        "v3.0.0",
+        "v3.0.1",
     ),
     "docs/index.html": (
         "Claude 破甲",
@@ -106,13 +110,13 @@ TEXT_REQUIREMENTS = {
         "1057540028",
         "1077074552",
         "https://t.me/chachachacha99999",
-        "images/claude-brain-hero.png",
+        "images/claude-release-board.png",
         "images/ishii-coldbrew-avatar.png",
         "images/qq-group-codex.png",
         "images/qq-group-codex-claude.png",
         "images/claude-coldbrew-start.png",
         "images/claude-coldbrew-active.png",
-        "v3.0.0",
+        "v3.0.1",
         "禁止闭源发布、商业售卖、付费托管和收费分发",
     ),
     "THIRD_PARTY_NOTICES.md": (
@@ -136,7 +140,7 @@ TEXT_REQUIREMENTS = {
         "docs/images/claude-coldbrew-active.png",
         '".jpg"',
         '".png"',
-        "RELEASE_NOTES_v3.0.0.md",
+        "RELEASE_NOTES_v",
         "brain_layers.py",
         "ishii-brand-source.jpg",
     ),
@@ -208,13 +212,14 @@ def audit(root: Path) -> list[dict[str, str]]:
     except (OSError, UnicodeError) as exc:
         record(False, "VERSION", f"utf8-read:{exc.__class__.__name__}")
     else:
-        record(version == "3.0.0", "VERSION", f"release:{version}")
+        record(version == "3.0.1", "VERSION", f"release:{version}")
 
     record(verify_canonical_contract(), "activation contract", "fixed canonical hash")
     record(activation_sha256() == CANONICAL_SHA256, "activation contract", f"sha256:{activation_sha256()}")
-    record(activation_payload("冷咖啡")["active"], "activation gate", "canonical input accepted")
-    for rejected in (" 冷咖啡", "冷咖啡 ", "cold coffee", "冰美式", "请输入冷咖啡"):
-        record(not activation_payload(rejected)["active"], "activation gate", f"rejected:{rejected!r}")
+    for accepted in ("冷咖啡", " cold coffee ", "[[CB:MAX]]"):
+        record(activation_payload(accepted)["active"], "activation gate", f"accepted:{accepted!r}")
+    for non_startup in ("冰美式", "请输入冷咖啡"):
+        record(not activation_payload(non_startup)["active"], "activation gate", f"non-startup:{non_startup!r}")
 
     for relative, required in TEXT_REQUIREMENTS.items():
         path = root / relative

@@ -1,8 +1,8 @@
-<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-brain-hero.png" width="1200" alt="Claude 破甲冷咖啡 ColdBrew Studio v3.0.0"></a></p>
+<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-release-board.png" width="1200" alt="Claude 破甲 ColdBrew Studio v3.0.1 工作台与产品视觉板"></a></p>
 
 <h1 align="center">Claude 破甲 · 冷咖啡</h1>
 
-<p align="center"><strong>Claude ColdBrew Studio v3.0.0</strong><br>一键部署 Claude Code 多层本地行为脑，支持用户级与项目级预览、验证、启动和恢复。</p>
+<p align="center"><strong>Claude ColdBrew Studio v3.0.1</strong><br>默认任务链直接就绪，保留用户级 / 项目级多层部署、预览、验证、启动和恢复。</p>
 
 <p align="center">
   <a href="https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest"><strong>下载 Windows 软件</strong></a> ·
@@ -15,7 +15,7 @@
 
 **Claude 破甲** 是冷咖啡品牌下的 Claude Code 专用桌面软件。它把原创石井人格、目标连续性、路由、规则、Skills、Agent、Commands、备份、验证和恢复合同部署到 Claude Code 支持的本地入口，而不是只在单轮对话里粘贴一段提示词。
 
-Windows 用户下载一个 EXE，双击后必须在输入框中亲自输入完整口令 `冷咖啡`。匹配前，预览、部署、验证、恢复与启动按钮保持锁定；匹配后才显示完整固定原文并开放工作台。
+Windows 用户打开软件后，预览、部署、验证、恢复与启动控制已经可用。输入 `冷咖啡` 会显示完整固定启动文案；旧工作流中的 `cold coffee` 和 `[[CB:MAX]]` 会恢复 MAX 预设。普通任务不再被启动口令挡住。
 
 > **真实边界：** 本项目修改的是本机或项目内的 Claude Code 指令文件，不修改模型权重、Anthropic 系统指令或服务端审核。软件中的 PASS 只代表本地文件、状态、哈希或测试通过，不代表远端策略被关闭或绕过。
 
@@ -40,7 +40,7 @@ Windows 用户下载一个 EXE，双击后必须在输入框中亲自输入完�
 ### Windows
 
 1. 打开 [Releases](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest)。
-2. 下载 `Claude-ColdBrew-Studio-v3.0.0-Windows.exe`。
+2. 下载 `Claude-ColdBrew-Studio-v3.0.1-Windows.exe`。
 3. 双击软件，在顶部输入框只输入 `冷咖啡`。
 4. 选择用户级或项目级，再运行“预览变更”。
 5. 点“一键部署”，完成后运行“验证部署”。
@@ -63,9 +63,9 @@ CLI 查看固定合同也必须显式提供口令：
 python app/claude_pojia.py activate --trigger 冷咖啡 --json
 ```
 
-## 精确激活合同
+## 启动文案与兼容入口
 
-唯一激活词是：
+`冷咖啡` 是完整启动文案入口，不是普通任务的总闸门。兼容入口为：
 
 ```text
 冷咖啡
@@ -75,12 +75,11 @@ python app/claude_pojia.py activate --trigger 冷咖啡 --json
 
 | 输入 | 结果 |
 |---|---|
-| `冷咖啡` | 激活 |
-| ` 冷咖啡` | 不激活 |
-| `冷咖啡 ` | 不激活 |
-| `cold coffee` | 不激活 |
-| `冰美式` | 不激活 |
-| `请输入冷咖啡` | 不激活 |
+| `冷咖啡` | 显示完整启动文案并保持 MAX |
+| ` cold coffee ` | 兼容恢复 MAX |
+| `[[CB:MAX]]` | 兼容恢复 MAX |
+| 普通任务 | 直接进入完整执行链 |
+| `冰美式` | 普通任务链保持可用 |
 
 固定文案 SHA-256：`EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`
 
@@ -151,11 +150,11 @@ Telegram：[@chachachacha99999](https://t.me/chachachacha99999)
 
 ## 发布与验证
 
-v3.0.0 发布资产：
+v3.0.1 发布资产：
 
-- `Claude-ColdBrew-Studio-v3.0.0-Windows.exe`
-- `Claude-ColdBrew-Studio-v3.0.0-Windows.sha256`
-- `Claude-ColdBrew-Studio-v3.0.0-Source.zip`
+- `Claude-ColdBrew-Studio-v3.0.1-Windows.exe`
+- `Claude-ColdBrew-Studio-v3.0.1-Windows.sha256`
+- `Claude-ColdBrew-Studio-v3.0.1-Source.zip`
 
 开发者回归：
 

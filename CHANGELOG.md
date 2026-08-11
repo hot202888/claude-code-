@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.1 - 2026-08-11
+
+- Restored default-ready task handling after installation: ordinary requests no
+  longer wait behind the activation screen.
+- Restored `cold coffee` and `[[CB:MAX]]` as legacy compatibility entries.
+- Kept `冷咖啡` as the complete startup-document command and added regression
+  coverage for the compatibility contract.
+
 ## 3.0.0 - 2026-08-10
 
 - Added five original ColdBrew Skills, one Ishii Agent and two Commands to the

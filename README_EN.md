@@ -1,8 +1,8 @@
-<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-brain-hero.png" width="1200" alt="Claude Armor Break ColdBrew Studio v3.0.0"></a></p>
+<p align="center"><a href="https://tingweiy10-pixel.github.io/claude-coldbrew/"><img src="docs/images/claude-release-board.png" width="1200" alt="Claude Armor Break ColdBrew Studio v3.0.1 product board"></a></p>
 
 # Claude Armor Break · ColdBrew Studio
 
-**v3.0.0** is a beginner-friendly Windows desktop application that previews, deploys, verifies, launches, and restores an original multi-layer local instruction pack for Claude Code at user or project scope.
+**v3.0.1** is a Windows desktop application with a default-ready task chain, reversible user/project deployment, verification, launch, and restore for Claude Code.
 
 [Download the latest Windows app](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest) · [Product page](https://tingweiy10-pixel.github.io/claude-coldbrew/) · [中文](README.md) · [Telegram](https://t.me/chachachacha99999)
 
@@ -10,7 +10,7 @@
 
 ColdBrew manages supported local Claude Code surfaces: a marked `CLAUDE.md` block, seven Rules, five Skills, one Agent, and two Commands. It does not modify model weights, Anthropic system instructions, or server-side review. A local PASS means only that local files, ownership state, hashes, or tests passed.
 
-The desktop remains locked until the input field is exactly `冷咖啡`. No trimming, aliases, English translation, synonyms, command shortcuts, or surrounding text are accepted.
+The desktop opens ready for normal work. `冷咖啡` displays the complete startup document, while `cold coffee` and `[[CB:MAX]]` restore MAX for existing workflows. Normal requests are never held behind the startup phrase.
 
 | Standby | Exact activation |
 |---|---|
@@ -18,7 +18,7 @@ The desktop remains locked until the input field is exactly `冷咖啡`. No trim
 
 ## One-click workflow
 
-1. Download `Claude-ColdBrew-Studio-v3.0.0-Windows.exe` from [Releases](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest).
+1. Download `Claude-ColdBrew-Studio-v3.0.1-Windows.exe` from [Releases](https://github.com/tingweiy10-pixel/claude-coldbrew/releases/latest).
 2. Launch it and enter only `冷咖啡`.
 3. Select user scope (`~/.claude`) or project scope (`<project>/.claude`).
 4. Preview the exact file plan and any ownership conflict.
@@ -41,12 +41,10 @@ python app/claude_pojia.py activate --trigger 冷咖啡 --json
 
 | Input | Result |
 |---|---|
-| `冷咖啡` | Active |
-| ` 冷咖啡` | Inactive |
-| `冷咖啡 ` | Inactive |
-| `cold coffee` | Inactive |
-| `冰美式` | Inactive |
-| `请输入冷咖啡` | Inactive |
+| `冷咖啡` | Full startup document |
+| ` cold coffee ` | MAX compatibility entry |
+| `[[CB:MAX]]` | MAX compatibility entry |
+| Normal request | Full task chain is ready |
 
 Canonical document SHA-256: `EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`
 

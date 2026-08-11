@@ -25,8 +25,7 @@ ZIP_TIME = (2026, 8, 8, 0, 0, 0)
 ROOT_FILES = {
     ".gitattributes", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md",
     "LICENSE", "LICENSE_POLICY.md", "ORIGINALITY_REPORT.md", "PROVENANCE.md",
-    "README.md", "README_EN.md", "RELEASE_NOTES_v1.0.1.md",
-    "RELEASE_NOTES_v2.0.0.md", "RELEASE_NOTES_v3.0.0.md", "SECURITY.md", "requirements-build.txt",
+    "README.md", "README_EN.md", "SECURITY.md", "requirements-build.txt",
     "THIRD_PARTY_NOTICES.md", "VERSION", "install.ps1", "install.sh",
     "uninstall.ps1", "uninstall.sh", "start-claude-pojia.bat",
     "start-claude-pojia.ps1", "start-claude-pojia.sh", "launch-claude-max.ps1",
@@ -42,10 +41,10 @@ TREE_SUFFIXES = {
 }
 TREE_NAMES = {"docs/.nojekyll"}
 IGNORED_PARTS = {".git", ".verify-sandbox", "__pycache__", "backup", "build", "dist", "release", "work"}
-HISTORICAL_ARCHIVES = {
-    "Claude-Pojia-ColdBrew-v1.0.1.zip",
-    "Claude-ColdBrew-Studio-v2.0.0-Source.zip",
-}
+HISTORICAL_ARCHIVE_PATTERN = re.compile(
+    r"Claude-ColdBrew-Studio-v\d+\.\d+\.\d+-Source\.zip(?:\.sha256)?"
+)
+RELEASE_NOTE_PATTERN = re.compile(r"RELEASE_NOTES_v\d+\.\d+\.\d+\.md")
 ALLOWED_DIRS = set(TREE_SUFFIXES)
 REQUIRED = {
     "app/claude_pojia.py", "app/coldbrew_activation.py", "app/brain_layers.py", "app/profiles.json",
@@ -53,12 +52,13 @@ REQUIRED = {
     "assets/ishii-brand-source.jpg", "assets/ishii-brand.png",
     "docs/index.html", "docs/styles.css", "docs/claude.css", "docs/app.js", "docs/images/coldbrew-mark.svg",
     "docs/images/claude-coldbrew-start.png", "docs/images/claude-coldbrew-active.png",
+    "docs/images/claude-release-board.png",
     "docs/images/claude-brain-hero.png", "docs/images/ishii-coldbrew-avatar.png",
     "docs/images/qq-group-codex.jpg", "docs/images/qq-group-codex-claude.jpg",
     "docs/images/qq-group-codex.png", "docs/images/qq-group-codex-claude.png",
     "LICENSE", "LICENSE_POLICY.md", "scripts/license_audit.py", "scripts/originality_audit.py",
     "scripts/site_audit.py", "scripts/build_windows.py", "requirements-build.txt",
-    "scripts/generate_brand_assets.py", "RELEASE_NOTES_v3.0.0.md", ".github/repository-metadata.json",
+    "scripts/generate_brand_assets.py", f"RELEASE_NOTES_v{VERSION}.md", ".github/repository-metadata.json",
 }
 
 PACKAGE_README = f"""# Claude 破甲 · 冷咖啡 / ColdBrew Studio v{VERSION}
@@ -96,7 +96,7 @@ def sha256(data: bytes) -> str:
 
 
 def is_allowlisted(relative: str) -> bool:
-    if relative in ROOT_FILES or relative in TREE_NAMES:
+    if relative in ROOT_FILES or relative in TREE_NAMES or RELEASE_NOTE_PATTERN.fullmatch(relative):
         return True
     path = PurePosixPath(relative)
     if not path.parts or path.parts[0] not in ALLOWED_DIRS:
@@ -110,7 +110,7 @@ def discover_files() -> list[Path]:
         relative = entry.relative_to(ROOT).as_posix()
         if (
             entry.name in IGNORED_PARTS
-            or entry.name in HISTORICAL_ARCHIVES
+            or HISTORICAL_ARCHIVE_PATTERN.fullmatch(entry.name)
             or relative in {ARCHIVE_NAME, ARCHIVE_SIDECAR_NAME, "SHA256SUMS.txt"}
         ):
             continue

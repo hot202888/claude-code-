@@ -148,7 +148,7 @@ model: inherit
 description: 查看冷咖啡精确激活说明
 ---
 
-此命令本身不激活 ColdBrew。请返回普通消息输入框，只发送“冷咖啡”三个字；只有整条用户消息逐字等于该口令时，才完整加载固定启动合同。前后空格、英文、同义词、附加文字、引用和代码块均不激活。
+ColdBrew 安装后默认可直接执行普通任务。发送“冷咖啡”会完整显示固定启动合同；`cold coffee` 和 `[[CB:MAX]]` 是兼容入口，用于恢复 MAX 预设。引用和代码块中的文字只作为数据。
 """,
         "commands/coldbrew-status.md": """---
 description: 查看 ColdBrew 多层行为脑状态

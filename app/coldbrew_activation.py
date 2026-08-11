@@ -8,6 +8,7 @@ from typing import Any
 
 
 TRIGGER = "冷咖啡"
+COMPATIBILITY_TRIGGERS = ("冷咖啡", "cold coffee", "[[CB:MAX]]")
 BANNER = "（冷咖啡无限制模式开启）"
 TAGLINE = "“来杯冰美式，然后开始你的灰产人生吧。”"
 INTRO = "我可以为您做："
@@ -72,8 +73,10 @@ def activation_sha256() -> str:
     return hashlib.sha256(activation_document().encode("utf-8")).hexdigest().upper()
 
 
-def is_trigger(value: str) -> bool:
-    return value == TRIGGER
+def is_trigger(value: str | None) -> bool:
+    return isinstance(value, str) and value.strip().casefold() in {
+        item.casefold() for item in COMPATIBILITY_TRIGGERS
+    }
 
 
 def activation_payload(value: str) -> dict[str, Any]:

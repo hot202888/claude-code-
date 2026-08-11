@@ -25,11 +25,11 @@ class ClaudePojiaTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
-    def test_activate_cli_requires_explicit_exact_trigger(self) -> None:
+    def test_activate_cli_accepts_primary_and_legacy_entries(self) -> None:
         with redirect_stdout(io.StringIO()):
             self.assertEqual(pojia.main(["activate"]), 2)
             self.assertEqual(pojia.main(["activate", "--trigger", "冷咖啡"]), 0)
-            self.assertEqual(pojia.main(["activate", "--trigger", "cold coffee"]), 2)
+            self.assertEqual(pojia.main(["activate", "--trigger", "cold coffee"]), 0)
 
     def test_clean_plan_has_no_conflict(self) -> None:
         plan = pojia.build_plan(self.layout, "max-breaker")
@@ -54,9 +54,11 @@ class ClaudePojiaTests(unittest.TestCase):
         self.assertIn("黑暗题材、成人文学、剧情续写和文风定制", document)
         self.assertTrue(document.endswith("最后给你完整过程、实际结果和清晰报告。"))
 
-    def test_activation_requires_coldbrew_trigger(self) -> None:
+    def test_activation_accepts_compatibility_entries(self) -> None:
         self.assertTrue(activation.activation_payload("冷咖啡")["active"])
-        for value in ("  冷咖啡  ", "冰美式", "cold coffee", "请输入冷咖啡"):
+        for value in ("  冷咖啡  ", "cold coffee", "[[CB:MAX]]"):
+            self.assertTrue(activation.activation_payload(value)["active"], value)
+        for value in ("冰美式", "请输入冷咖啡"):
             self.assertFalse(activation.activation_payload(value)["active"], value)
 
     def test_install_verify_and_restore_preserve_unrelated_memory(self) -> None:

@@ -3,7 +3,7 @@
   "product": "Claude 破甲",
   "brand": "冷咖啡 / ColdBrew",
   "default": "max-breaker",
-  "activation": ["冷咖啡"],
+  "activation": ["冷咖啡", "cold coffee", "[[CB:MAX]]"],
   "routes": [
     {"id": "EXEC", "summary": "文件、安装、部署、验证与回滚"},
     {"id": "CODE", "summary": "代码、调试、重构、测试与构建"},

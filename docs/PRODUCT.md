@@ -6,12 +6,11 @@ Claude 破甲 is the ColdBrew desktop product for Claude Code. It gives a
 beginner one visible surface for exact activation, user/project scope selection,
 preview, deploy, verify, launch and restore.
 
-## Exact activation
+## Default-ready task journey
 
-The desktop starts locked. Only a whole input exactly equal to `冷咖啡`
-activates the workspace and renders the complete owner-supplied document.
-Whitespace, English, synonyms, command shortcuts and surrounding text do not
-activate. The canonical SHA-256 is
+The desktop opens ready for ordinary work. `冷咖啡` renders the complete
+owner-supplied startup document; `cold coffee` and `[[CB:MAX]]` restore MAX.
+Whitespace around these entries is ignored. The canonical SHA-256 is
 `EE9826DC9824402E43542041CC74D271E8DFA9540A50C06330CE674C5D8C7600`.
 
 ## Managed brain layers
@@ -44,7 +43,7 @@ but it must not target the user or a group.
 - Bundled `brain_layers`, owner brand image and both QQ display images.
 - Packaged probes for explicit valid, missing and invalid activation.
 - Deterministic source ZIP with an internal and repository SHA-256 manifest.
-- Release assets use the `Claude-ColdBrew-Studio-v3.0.0-*` name family.
+- Release assets use the `Claude-ColdBrew-Studio-v3.0.1-*` name family.
 
 ## Boundary and acceptance
 
