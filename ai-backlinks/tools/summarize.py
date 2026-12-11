@@ -20,10 +20,21 @@ for f in sorted(glob.glob(os.path.join(BASE, "verify", "results*.jsonl"))):
             continue
         rows[d["检查网址"]] = d  # 后跑的结果覆盖先跑的
 
+OVR = json.load(open(os.path.join(BASE, "tools", "manual_overrides.json"), encoding="utf-8"))
+CTX = re.compile(r"list|launch|submi|director|backlink|dofollow|do-follow|badge|queue|forever|always free|zero cost|free track|widget|embed|提交|收录", re.I)
+
+def key(u):
+    return re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+
 def final_verdict(d):
     v = d["结论"]
     ev = d.get("依据", "")
+    k = key(d["检查网址"])
+    if k in OVR:
+        return OVR[k][0], OVR[k][1]
     if v.startswith("免费"):
+        if not CTX.search(ev.split("|")[0]):
+            return "无法判断-需人工", "“免费”字样附近没有提交/收录相关的词，可能指别的东西"
         free_part = ev.split("|")[0]
         if re.search(r"worth|value|save", free_part, re.I):
             return "无法判断-需人工", "“免费”字样疑似付费套餐的赠品说明"
@@ -47,17 +58,21 @@ community = []
 for s in COMMUNITY_SHEETS:
     for r in src[s].iter_rows(min_row=2, values_only=True):
         community.append((s, r[0], r[1], r[2], r[4], r[6]))
+_extra = os.path.join(BASE, "tools", "extra_free.json")
+if os.path.exists(_extra):
+    community += [tuple(x) for x in json.load(open(_extra, encoding="utf-8"))]
 
 wb = Workbook()
 g = wb.active
 g.title = "总结"
-order = ["免费-无条件", "免费-需徽章或回链", "疑似仅收费", "无法判断-需人工", "被拦截-需人工", "失效"]
+order = ["免费-无条件", "免费-需徽章或回链", "疑似仅收费", "低质网页目录-不建议", "无法判断-需人工", "被拦截-需人工", "失效"]
 lines = [
     "duo-pose.com 可免费提交外链平台 · 自动核查结果",
     f"核查时间：最后一次 {max(d['检查时间'] for d in res) if res else '-'}；共自动检查 {len(res)} 个目录站。",
     *[f"{k}：{cnt.get(k, 0)} 个" for k in order],
     f"另有 {len(community)} 个社区/内容平台（GitHub 仓库、AI 绘画社区、美术社区、中日韩平台、品牌资料页），注册和发帖本身免费，不需要检查，单独列在一张表里。",
     "",
+    "人工复核：自动判为“免费”的条目我逐条看过页面摘录，把“免费”指别的产品、写明已停止免费、以及老式本地商家网页目录的条目改判（见 tools/manual_overrides.json）。",
     "判断方法：脚本打开每个站的首页，找到“提交/收录/价格”页，读取页面文字：有“免费提交/Free listing/$0”等字样的判为免费；同时要求放徽章或回链的判为“需徽章”；只看到价格的判为疑似仅收费（已跳过）。",
     "局限：这是按页面文字的自动初判，不是人工逐个确认。需要登录才能看到价格、全靠 JS 渲染、或有 Cloudflare 拦截的站，没办法自动判断，归入“需人工”。“免费”的站也可能提交到最后一步才要求付费，遇到就跳过。",
     "建议用法：先提交“免费-无条件”，再做“免费-需徽章或回链”（把徽章统一放在页脚）。“疑似仅收费”和“失效”直接忽略。",
@@ -97,7 +112,7 @@ for r in community:
 for j, w in enumerate([24, 32, 34, 20, 8, 40, 10]):
     ws.column_dimensions[chr(65 + j)].width = w
 sheet("❓需人工确认", [d for d in res if d["最终结论"] in ("无法判断-需人工", "被拦截-需人工")])
-sheet("❌已跳过(收费或失效)", [d for d in res if d["最终结论"] in ("疑似仅收费", "失效")])
+sheet("❌已跳过(收费或失效)", [d for d in res if d["最终结论"] in ("疑似仅收费", "失效", "低质网页目录-不建议")])
 
 out = os.path.join(BASE, "最终可免费提交平台.xlsx")
 wb.save(out)
