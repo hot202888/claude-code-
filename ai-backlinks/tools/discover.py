@@ -29,7 +29,7 @@ for repo in sys.argv[1:]:
             if not d or '.' not in d or d in EXC or d in have or any(d.endswith('.'+e) for e in EXC): continue
             if re.search(r'\.(png|jpg|svg|gif|webp)$',u): continue
             if d not in found: found[d]=(name or d, u, repo)
-w=csv.writer(open('/home/user/claude-code-/ai-backlinks/verify/'+(os.environ.get('OUT','candidates_new.csv'))+',newline='',encoding='utf-8-sig'))
+w=csv.writer(open('/home/user/claude-code-/ai-backlinks/verify/'+os.environ.get('OUT','candidates_new.csv'),'w',newline='',encoding='utf-8-sig'))
 w.writerow(['分类','平台','网址'])
 for d,(n,u,repo) in found.items(): w.writerow(['新发现:'+repo,n,u])
 print(len(found))
