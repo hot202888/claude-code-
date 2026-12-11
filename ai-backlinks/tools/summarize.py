@@ -5,6 +5,8 @@ from collections import Counter
 import openpyxl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
+clean = lambda v: ILLEGAL_CHARACTERS_RE.sub('', v) if isinstance(v, str) else v
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUBMIT_PATH = re.compile(r"submit|/add|add-|list-your|get-listed|/new|launch|suggest|提交|收录", re.I)
@@ -77,7 +79,7 @@ def sheet(name, items):
         c.font = Font(bold=True, color="FFFFFF")
         c.fill = fill
     for d in items:
-        ws.append([d["平台"], d["检查网址"], d["分类"], d["最终结论"], d.get("依据", ""), d.get("提交页", ""), d["复核说明"], d["检查时间"], "待提交"])
+        ws.append([clean(x) for x in [d["平台"], d["检查网址"], d["分类"], d["最终结论"], d.get("依据", ""), d.get("提交页", ""), d["复核说明"], d["检查时间"], "待提交"]])
     for j, w in enumerate([28, 34, 26, 16, 60, 40, 30, 16, 10]):
         ws.column_dimensions[chr(65 + j)].width = w
     ws.freeze_panes = "B2"
