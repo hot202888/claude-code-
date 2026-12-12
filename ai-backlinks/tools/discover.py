@@ -8,7 +8,8 @@ def dom(u):
     d=urlparse(u).netloc.lower().split(':')[0]
     return d[4:] if d.startswith('www.') else d
 have=set()
-for r in csv.DictReader(open('/home/user/claude-code-/ai-backlinks/verify/candidates.csv',encoding='utf-8-sig')):
+for cf in glob.glob('/home/user/claude-code-/ai-backlinks/verify/candidates*.csv'):
+  for r in csv.DictReader(open(cf,encoding='utf-8-sig')):
     u=r['网址']; have.add(dom(u if u.startswith('http') else 'http://'+u))
 # 也排除第一张表里的社区平台
 import openpyxl
