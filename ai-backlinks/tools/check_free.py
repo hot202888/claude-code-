@@ -34,7 +34,11 @@ S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "en,zh;q=0.8"})
 
 
+DELAY = float(os.environ.get("DELAY", "0"))
+
+
 def fetch(url):
+    time.sleep(DELAY)
     try:
         r = S.get(url, timeout=TIMEOUT, verify=VERIFY, allow_redirects=True)
         return r.status_code, r.url, r.text[:600_000]
@@ -138,6 +142,14 @@ def main(inp, outp, workers=12):
             except Exception:
                 pass
     rows = [r for r in csv.DictReader(open(inp, encoding="utf-8-sig")) if norm(r["网址"]) not in done]
+    if os.environ.get("ONLY_BLOCKED"):  # 复查：只挑之前被拦截的
+        import glob as _g
+        prev = {}
+        for f in sorted(_g.glob(os.path.join(os.path.dirname(outp), "results*.jsonl"))):
+            if f == outp: continue
+            for l in open(f, encoding="utf-8"):
+                d = json.loads(l); prev[d["检查网址"]] = d["结论"]
+        rows = [r for r in rows if prev.get(norm(r["网址"])) == "被拦截-需人工"]
     print(f"待检查 {len(rows)} 个, 已完成 {len(done)} 个", flush=True)
     with open(outp, "a", encoding="utf-8") as f, ThreadPoolExecutor(workers) as ex:
         futs = [ex.submit(check, r) for r in rows]
