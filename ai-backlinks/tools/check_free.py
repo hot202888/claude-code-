@@ -22,7 +22,7 @@ TIMEOUT = 20
 SUBMIT_HINT = re.compile(r"submit|add[-_ ]?(your[-_ ]?)?(tool|product|site|startup|app|listing)|list[-_ ]?your|get[-_ ]?listed|launch|suggest|pricing|advertis|提交|收录|投稿|自荐", re.I)
 FREE = re.compile(
     r"free (submission|listing|launch|tier|basic|forever)|(submit|list|launch)[^.]{0,30}\bfor free|submission is free"
-    r"|\bfree\b\s*(\$\s?0|forever|/ ?forever)|\$\s?0(\.00)?\b|100% free|at no cost|"
+    r"|\bfree\b\s*(\$\s?0|forever|/ ?forever)|\$\s?0(\.00)?(?![.,]?\d)|100% free|at no cost|"
     r"免费(提交|收录|发布)|무료", re.I)
 PRICE = re.compile(r"(\$|€|£|USD|¥|￥)\s?\d{1,4}(\.\d{2})?|\d{1,4}\s?(USD|美元|元)\b|one[- ]time (payment|fee)|per month|/\s?mo(nth)?\b|checkout|buy now|paypal|stripe\.com|lemonsqueezy|gumroad", re.I)
 BADGE = re.compile(r"(add|place|display|embed|put)[^.]{0,30}badge|badge (on|to) your|backlink (to|verification)|backlink to (us|our)|link (back )?to (us|our site)|embed (our|the) (badge|widget)|reciprocal|徽章|回链", re.I)

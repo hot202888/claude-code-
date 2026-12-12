@@ -16,10 +16,29 @@ form = {}
 if os.path.exists(os.path.join(V, "form_results.jsonl")):
     for l in open(os.path.join(V, "form_results.jsonl"), encoding="utf-8"):
         r = json.loads(l); form[r["检查网址"]] = r
+bv = {}
+_bp = os.path.join(V, "browser_verdicts.json")
+if os.path.exists(_bp):
+    for x in json.load(open(_bp, encoding="utf-8")).values():
+        bv.setdefault(x["url"], x)
+OVR = json.load(open(os.path.join(BASE, "tools", "manual_overrides.json"), encoding="utf-8"))
+key = lambda u: re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
 t1, t2, t3 = [], [], []
 for u, _, _ in short:
     d = rows[u]
     f = form.get(u)
+    b = bv.get(u)
+    if key(u) in OVR and OVR[key(u)][0] != "无法判断-需人工":
+        continue
+    if b:
+        if b["结论"] in ("疑似仅收费", "打不开"):
+            continue
+        if b["结论"] == "有表单无价格":
+            t1.append((d, b["page"], "普通浏览器渲染后看到提交表单，没有价格或付款按钮")); continue
+        if b["结论"].startswith("免费"):
+            t1.append((d, b["page"], "普通浏览器看到免费提交说明：" + b["依据"][:80])); continue
+        if d["结论"] == "被拦截-需人工":
+            t3.append((d, b["page"], "普通浏览器打开后仍停在人机验证页" if b["结论"] == "被拦截-需人工" else "普通浏览器能打开，但页面没写清楚是否免费，需要你看一眼")); continue
     if f and f["表单"] == "有提交表单" and not f.get("付款迹象"):
         t1.append((d, f["提交页"], "提交页有可填写的表单（网址/邮箱等），页面上没有价格或付款按钮"))
     elif f and f["表单"] == "需登录后提交" and not f.get("付款迹象"):
@@ -33,7 +52,7 @@ for line in [
     f"第2档 需登录提交：{len(t2)} 个。注册后看提交流程里有没有付费步骤。",
     f"第3档 被拦截：{len(t3)} 个。脚本被 Cloudflare 等人机验证挡住，用浏览器打开就能看。",
     "筛选条件：只保留与 AI/提示词/设计/工具相关的站；已确认收费、失效、低质的都已排除。",
-    "关于“IP 访问太频繁”：我对被拦截的站做了单线程、每次间隔 6 秒的慢速重查。被拦截的主要原因是 HTTP 403 人机验证（Cloudflare 一类），放慢速度也过不去，所以需要用真人浏览器打开确认。",
+    "关于“IP 访问太频繁”：我对 231 个被拦截的站做了单线程、每次间隔 6 秒的慢速重查，224 个仍被拦截（大多是 HTTP 403 人机验证），放慢速度没用。之后又用普通浏览器（不伪装、不破解验证）打开了一遍，第3档里一部分能打开了，仍停在验证页的需要你用自己的浏览器确认。",
     "用法：在“你的确认结果”列选 免费可提交 / 收费 / 打不开 / 不相关，确认为免费的就可以直接提交。",
 ]:
     g.append([line])

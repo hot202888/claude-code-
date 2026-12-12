@@ -33,6 +33,9 @@ def final_verdict(d):
     if k in OVR:
         return OVR[k][0], OVR[k][1]
     if v.startswith("免费"):
+        import sys as _s; _s.path.insert(0, os.path.join(BASE, "tools")); import check_free as _cf
+        if not _cf.FREE.search(ev.split("|")[0].replace("免费:", "", 1)):
+            return "无法判断-需人工", "按修正后的规则复核，“$0.xx”之类不是免费"
         if not CTX.search(ev.split("|")[0]):
             return "无法判断-需人工", "“免费”字样附近没有提交/收录相关的词，可能指别的东西"
         free_part = ev.split("|")[0]

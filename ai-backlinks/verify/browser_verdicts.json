@@ -1,0 +1,1220 @@
+{
+ "https://toolnavs.com/submitter/tools|动态页面": {
+  "url": "https://toolnavs.com/submitter/tools",
+  "src": "动态页面",
+  "page": "https://toolnavs.com/submitter/login?lang=en&returnTo=%2Fsubmitter%2Ftools%3Flang%3Dzh",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://supertools.therundown.ai/submit|动态页面": {
+  "url": "https://supertools.therundown.ai/submit",
+  "src": "动态页面",
+  "page": "https://www.therundown.ai/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://bestofai.io|动态页面": {
+  "url": "https://bestofai.io",
+  "src": "动态页面",
+  "page": "https://bestofai.io/submit/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://bestofweb.site|动态页面": {
+  "url": "https://bestofweb.site",
+  "src": "动态页面",
+  "page": "https://www.bestofweb.site/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://havnai.com|动态页面": {
+  "url": "https://havnai.com",
+  "src": "动态页面",
+  "page": "https://havnai.com/signin",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://flowtools.co|动态页面": {
+  "url": "https://flowtools.co",
+  "src": "动态页面",
+  "page": "https://www.flowtools.co/auth/login?next=/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://submitaitools.org|动态页面": {
+  "url": "https://submitaitools.org",
+  "src": "动态页面",
+  "page": "https://submitaitools.org/verify/submit/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://financesonline.com/add-product|动态页面": {
+  "url": "https://financesonline.com/add-product",
+  "src": "动态页面",
+  "page": "https://financesonline.com/add-product",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "https://sidebar.io/submit|动态页面": {
+  "url": "https://sidebar.io/submit",
+  "src": "动态页面",
+  "page": "https://sidebar.io/log-in?redirect=/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://mailchi.mp/caea48b0c7ac/saasworthy-product-listing|动态页面": {
+  "url": "https://mailchi.mp/caea48b0c7ac/saasworthy-product-listing",
+  "src": "动态页面",
+  "page": "https://mailchi.mp/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.gptshunter.com/submit-gpt|动态页面": {
+  "url": "https://www.gptshunter.com/submit-gpt",
+  "src": "动态页面",
+  "page": "https://www.gptshunter.com/submit-gpt",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.sideprojectors.com|动态页面": {
+  "url": "https://www.sideprojectors.com",
+  "src": "动态页面",
+  "page": "https://www.sideprojectors.com/auth/login",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.joinly.xyz/submit-startup|动态页面": {
+  "url": "https://www.joinly.xyz/submit-startup",
+  "src": "动态页面",
+  "page": "https://www.joinly.xyz/startup-launchsites",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aistartups.net|动态页面": {
+  "url": "https://aistartups.net",
+  "src": "动态页面",
+  "page": "http://ww547.aistartups.net/?tkn=19vnMT3S",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://tools.robingood.com|动态页面": {
+  "url": "https://tools.robingood.com",
+  "src": "动态页面",
+  "page": "https://tools.robingood.com/auth/login?siteId=387",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://synoptica.com/submit-an-ai-tool|动态页面": {
+  "url": "https://synoptica.com/submit-an-ai-tool",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/synoptica.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://whattheai.tech/submit-a-tool/|动态页面": {
+  "url": "https://whattheai.tech/submit-a-tool/",
+  "src": "动态页面",
+  "page": "https://whattheai.tech/login",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aidude.info/submit-your-tool|动态页面": {
+  "url": "https://aidude.info/submit-your-tool",
+  "src": "动态页面",
+  "page": "https://submit.aidude.info/",
+  "结论": "疑似仅收费",
+  "依据": "价格:$20+ Submit Your AI Tool to Ai Dude Listing"
+ },
+ "https://free-ai-tools-directory.com/submit-request|动态页面": {
+  "url": "https://free-ai-tools-directory.com/submit-request",
+  "src": "动态页面",
+  "page": "https://free-ai-tools-directory.com/submit-request/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://faind.ai/submit-a-tool|动态页面": {
+  "url": "https://faind.ai/submit-a-tool",
+  "src": "动态页面",
+  "page": "https://faind.ai/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aitogrow.com/#send-your-tool|动态页面": {
+  "url": "https://aitogrow.com/#send-your-tool",
+  "src": "动态页面",
+  "page": "https://aitogrow.com/submit-your-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.onehubai.com/|动态页面": {
+  "url": "https://www.onehubai.com/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/www.onehubai.com?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://toolscout.ai/submit|动态页面": {
+  "url": "https://toolscout.ai/submit",
+  "src": "动态页面",
+  "page": "https://toolscout.ai/signin?returnTo=%2Fsubmit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ailib.ru/|动态页面": {
+  "url": "https://ailib.ru/",
+  "src": "动态页面",
+  "page": "https://ailib.ru/add-ai/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://instantai.io/submit-listing/|动态页面": {
+  "url": "https://instantai.io/submit-listing/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/instantai.io?utm_source=TDFS_BINNS&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns_base&traffic_type=TDFS_BINNS&traffic_id=binns&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ai-tools.directory/|动态页面": {
+  "url": "https://ai-tools.directory/",
+  "src": "动态页面",
+  "page": "https://ai-tools.directory/submit-agent/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://freeaitool.ai/|动态页面": {
+  "url": "https://freeaitool.ai/",
+  "src": "动态页面",
+  "page": "https://freeaitool.ai/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://toolshubai.com/|动态页面": {
+  "url": "https://toolshubai.com/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/toolshubai.com?utm_source=TDFS_BINNS&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns_base&traffic_type=TDFS_BINNS&traffic_id=binns&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://priceof.ai/|动态页面": {
+  "url": "https://priceof.ai/",
+  "src": "动态页面",
+  "page": "https://priceof.ai/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ai-sites.net/|动态页面": {
+  "url": "https://ai-sites.net/",
+  "src": "动态页面",
+  "page": "https://ai-sites.net/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://stratup.ai/|动态页面": {
+  "url": "https://stratup.ai/",
+  "src": "动态页面",
+  "page": "https://stratup.ai/en/submit-tool",
+  "结论": "疑似仅收费",
+  "依据": "价格:eurs to your app Purchase Tool Listing ($30) One-time payment. Tool details collect"
+ },
+ "https://toptools.ai/|动态页面": {
+  "url": "https://toptools.ai/",
+  "src": "动态页面",
+  "page": "https://toptools.ai/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://chatdevelopers.com|动态页面": {
+  "url": "https://chatdevelopers.com",
+  "src": "动态页面",
+  "page": "https://chatdevelopers.com/auth",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "https://seeaifirst.com|动态页面": {
+  "url": "https://seeaifirst.com",
+  "src": "动态页面",
+  "page": "https://seeaifirst.com/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://trylaunch.ai|动态页面": {
+  "url": "https://trylaunch.ai",
+  "src": "动态页面",
+  "page": "https://trylaunch.ai/auth?mode=signup",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "https://toolsformakers.com|动态页面": {
+  "url": "https://toolsformakers.com",
+  "src": "动态页面",
+  "page": "https://toolsformakers.com/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.hot100.ai|动态页面": {
+  "url": "https://www.hot100.ai",
+  "src": "动态页面",
+  "page": "https://www.hot100.ai/",
+  "结论": "疑似仅收费",
+  "依据": "价格:rtual staging for real estate agents at $0.02/image—99% cheaper than traditional stag"
+ },
+ "https://airepo.io|动态页面": {
+  "url": "https://airepo.io",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/airepo.io?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aeotools.space/|动态页面": {
+  "url": "https://aeotools.space/",
+  "src": "动态页面",
+  "page": "https://ww17.aeotools.space/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aiex.me/|动态页面": {
+  "url": "https://aiex.me/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/aiex.me?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aitoollist.org/|动态页面": {
+  "url": "https://aitoollist.org/",
+  "src": "动态页面",
+  "page": "https://www.aitoollist.org/submit-a-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aitoolsaver.com/|动态页面": {
+  "url": "https://aitoolsaver.com/",
+  "src": "动态页面",
+  "page": "https://www.aitoolsaver.com/submit-ai-tool",
+  "结论": "疑似仅收费",
+  "依据": "价格:your site) What’s Included ? Fast Track $50 $25 (one-time fee) What’s Included ? Mo"
+ },
+ "https://bestaibrands.com/|动态页面": {
+  "url": "https://bestaibrands.com/",
+  "src": "动态页面",
+  "page": "https://bestaibrands.com/submit",
+  "结论": "免费-无条件",
+  "依据": "免费:team will review it for publication. No FREE Submission. Import from Product Hunt (Optional) Sa | 价格:fferings effectively. Pricing starts at $10. Buy Suresh a coffee and enter the deta"
+ },
+ "https://toolwave.io/|动态页面": {
+  "url": "https://toolwave.io/",
+  "src": "动态页面",
+  "page": "https://ww17.toolwave.io/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "http://youngupstarts.com|动态页面": {
+  "url": "http://youngupstarts.com",
+  "src": "动态页面",
+  "page": "https://www.youngupstarts.com/2018/11/14/add-some-green-to-your-startup/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.startups-list.com|动态页面": {
+  "url": "https://www.startups-list.com",
+  "src": "动态页面",
+  "page": "https://startups-list.com/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://openstartup.tm|动态页面": {
+  "url": "https://openstartup.tm",
+  "src": "动态页面",
+  "page": "https://openstartup.tm/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.startupcosts.co/signup|动态页面": {
+  "url": "https://www.startupcosts.co/signup",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/www.startupcosts.co?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "http://feedmystartup.com/submit-your-st|动态页面": {
+  "url": "http://feedmystartup.com/submit-your-st",
+  "src": "动态页面",
+  "page": "https://feedmystartup.com/submit/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://unboxingstartups.com/contact|动态页面": {
+  "url": "https://unboxingstartups.com/contact",
+  "src": "动态页面",
+  "page": "https://unboxingstartups.com/submit-a-startup/",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "https://startupname.com/|动态页面": {
+  "url": "https://startupname.com/",
+  "src": "动态页面",
+  "page": "https://startupname.com/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://manytools.ai/submit-tool/|动态页面": {
+  "url": "https://manytools.ai/submit-tool/",
+  "src": "动态页面",
+  "page": "https://manytools.ai/submit-tool/",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "https://hlw.ai/submitwebsite|动态页面": {
+  "url": "https://hlw.ai/submitwebsite",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/hlw.ai?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://forit.ai/|动态页面": {
+  "url": "https://forit.ai/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/forit.ai?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "http://aitoolmall.com/|动态页面": {
+  "url": "http://aitoolmall.com/",
+  "src": "动态页面",
+  "page": "https://aitoolmall.com/submit/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.insanelycooltools.com/|动态页面": {
+  "url": "https://www.insanelycooltools.com/",
+  "src": "动态页面",
+  "page": "https://www.insanelycooltools.com/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://crazyaboutstartups.com|动态页面": {
+  "url": "https://crazyaboutstartups.com",
+  "src": "动态页面",
+  "page": "https://crazyaboutstartups.com/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.thewarehouse.ai/|动态页面": {
+  "url": "https://www.thewarehouse.ai/",
+  "src": "动态页面",
+  "page": "https://www.thewarehouse.ai/submit",
+  "结论": "打不开",
+  "依据": "Error: page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.thewarehouse."
+ },
+ "https://creatortools.co/|动态页面": {
+  "url": "https://creatortools.co/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/creatortools.co?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.boostaitraffic.com/directory|动态页面": {
+  "url": "https://www.boostaitraffic.com/directory",
+  "src": "动态页面",
+  "page": "https://www.boostaitraffic.com/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://toolscout.com/|动态页面": {
+  "url": "https://toolscout.com/",
+  "src": "动态页面",
+  "page": "https://toolscout.com/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aiworthy.org/|动态页面": {
+  "url": "https://aiworthy.org/",
+  "src": "动态页面",
+  "page": "https://aiworthy.org/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://growstartup.co/directory-list/|动态页面": {
+  "url": "https://growstartup.co/directory-list/",
+  "src": "动态页面",
+  "page": "https://ww17.growstartup.co/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://chatgate.ai/submit-your-tool/|动态页面": {
+  "url": "https://chatgate.ai/submit-your-tool/",
+  "src": "动态页面",
+  "page": "https://chatgate.ai/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://intersys.ai/submit|动态页面": {
+  "url": "https://intersys.ai/submit",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/intersys.ai?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://seos.ai/|动态页面": {
+  "url": "https://seos.ai/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/seos.ai?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aifinder.net/add|动态页面": {
+  "url": "https://aifinder.net/add",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/aifinder.net?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aihunter.io/submitaitool/|动态页面": {
+  "url": "https://aihunter.io/submitaitool/",
+  "src": "动态页面",
+  "page": "https://aihunter.io/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aisearch.io/submit|动态页面": {
+  "url": "https://aisearch.io/submit",
+  "src": "动态页面",
+  "page": "https://aisearch.io/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://toolfame.com/submit?utm_source=launchdb.vercel.app&via=launchdb|动态页面": {
+  "url": "https://toolfame.com/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "动态页面",
+  "page": "https://toolfame.com/auth/login?callbackUrl=%2Fsubmit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.publicprompts.art/submit?utm_source=launchdb.vercel.app&via=launchdb|动态页面": {
+  "url": "https://www.publicprompts.art/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "动态页面",
+  "page": "https://www.publicprompts.art/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://app.aibase.com/submission?utm_source=launchdb.vercel.app&via=launchdb|动态页面": {
+  "url": "https://app.aibase.com/submission?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "动态页面",
+  "page": "https://app.aibase.com/zh/submission?utm_source=launchdb.vercel.app&via=launchdb",
+  "结论": "疑似仅收费",
+  "依据": "价格:让产品在豆包、腾讯元宝、DeepSeek等AI引擎中获得更好曝光 详情 总计： $39 支付 $39 我们注意到您可能来自中国大陆。为了让您更便捷地完成支付，我们为您"
+ },
+ "https://launched.tools/submit?utm_source=launchdb.vercel.app&via=launchdb|动态页面": {
+  "url": "https://launched.tools/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "动态页面",
+  "page": "https://launched.tools/submit",
+  "结论": "免费-无条件",
+  "依据": "免费:0. Free to list No fee, no pay-to-rank. Submit and get reviewed for free. The best tools rise on merit. Instant "
+ },
+ "https://competitor-domain.com/blog|动态页面": {
+  "url": "https://competitor-domain.com/blog",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/competitor-domain.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://toolradar.com/company/submit?utm_source=launchdb.vercel.app&via=launchdb|动态页面": {
+  "url": "https://toolradar.com/company/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "动态页面",
+  "page": "https://toolradar.com/login?callbackUrl=%2Fcompany%2Fsubmit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aiagentsmarketplace.com/|动态页面": {
+  "url": "https://aiagentsmarketplace.com/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/aiagentsmarketplace.com?utm_source=TDFS_BINNS&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns_base&traffic_type=TDFS_BINNS&traffic_id=binns&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aipulse.com/|动态页面": {
+  "url": "https://aipulse.com/",
+  "src": "动态页面",
+  "page": "https://aipulse.com/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aidirs.com/|动态页面": {
+  "url": "https://aidirs.com/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/aidirs.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aimatchpro.com/|动态页面": {
+  "url": "https://aimatchpro.com/",
+  "src": "动态页面",
+  "page": "https://aimatchpro.com/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aixyz.com/|动态页面": {
+  "url": "https://aixyz.com/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/aixyz.com?utm_source=TDFS_BINNS&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns_base&traffic_type=TDFS_BINNS&traffic_id=binns&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://bestaitools.org/|动态页面": {
+  "url": "https://bestaitools.org/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/bestaitools.org?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://dynamiteai.com/|动态页面": {
+  "url": "https://dynamiteai.com/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/dynamiteai.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://salestools.ai/|动态页面": {
+  "url": "https://salestools.ai/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/salestools.ai?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "http://toolsdar.mikecrm.com/nix44in|动态页面": {
+  "url": "http://toolsdar.mikecrm.com/nix44in",
+  "src": "动态页面",
+  "page": "https://toolsdar.mikecrm.com/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ai.hao.360.com/|动态页面": {
+  "url": "https://ai.hao.360.com/",
+  "src": "动态页面",
+  "page": "https://ai.hao.360.com/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://maimai.cn/|动态页面": {
+  "url": "https://maimai.cn/",
+  "src": "动态页面",
+  "page": "https://maimai.cn/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://indietools.co/|动态页面": {
+  "url": "https://indietools.co/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/indietools.co?utm_source=TDFS_BINNS&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns_base&traffic_type=TDFS_BINNS&traffic_id=binns&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aitoolforbusiness.com/submit-ai-tool/|动态页面": {
+  "url": "https://aitoolforbusiness.com/submit-ai-tool/",
+  "src": "动态页面",
+  "page": "http://ww547.aitoolforbusiness.com/?tkn=19vnMT3S",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.spottheai.com/submit|动态页面": {
+  "url": "https://www.spottheai.com/submit",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/www.spottheai.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://paxi.ai/submit|动态页面": {
+  "url": "https://paxi.ai/submit",
+  "src": "动态页面",
+  "page": "https://paxi.ai/submit-tool",
+  "结论": "打不开",
+  "依据": "页面无内容"
+ },
+ "https://aidude.pro/submit-your-tool|动态页面": {
+  "url": "https://aidude.pro/submit-your-tool",
+  "src": "动态页面",
+  "page": "https://aidude.pro/submit-your-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "http://thetechpanda.com/submit-a-startup|动态页面": {
+  "url": "http://thetechpanda.com/submit-a-startup",
+  "src": "动态页面",
+  "page": "https://thetechpanda.com/submit-a-startup/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://spotstartups.com|动态页面": {
+  "url": "https://spotstartups.com",
+  "src": "动态页面",
+  "page": "https://spotstartups.com/login.php?redirect=/submit.php",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://topstartups.io|动态页面": {
+  "url": "https://topstartups.io",
+  "src": "动态页面",
+  "page": "https://topstartups.io/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://startupanz.com|动态页面": {
+  "url": "https://startupanz.com",
+  "src": "动态页面",
+  "page": "https://startupanz.com/submit-my-startup-profile/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://startupranked.com|动态页面": {
+  "url": "https://startupranked.com",
+  "src": "动态页面",
+  "page": "https://startupranked.com/auth",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://coolstartups.com|动态页面": {
+  "url": "https://coolstartups.com",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/coolstartups.com?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://toolbit.ai|动态页面": {
+  "url": "https://toolbit.ai",
+  "src": "动态页面",
+  "page": "https://www.toolbit.ai/login?redirect=%2Fsubmit%2Ftool%3Fplan%3Dpaid",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.featuredgpts.com|动态页面": {
+  "url": "https://www.featuredgpts.com",
+  "src": "动态页面",
+  "page": "https://featuredgpts.com/submit-new-gpts/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aigcsoft.site|动态页面": {
+  "url": "https://aigcsoft.site",
+  "src": "动态页面",
+  "page": "https://aigcsoft.site/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aitoolz.com|动态页面": {
+  "url": "https://aitoolz.com",
+  "src": "动态页面",
+  "page": "https://aitoolz.com/lander",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://exploreai.tools|动态页面": {
+  "url": "https://exploreai.tools",
+  "src": "动态页面",
+  "page": "https://exploreai.tools/submit-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.aiblip.com|动态页面": {
+  "url": "https://www.aiblip.com",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/www.aiblip.com?utm_source=TDFS_DASLNC&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-daslnc_base&traffic_type=TDFS_DASLNC&traffic_id=daslnc&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ai-toolsdirectory.com|动态页面": {
+  "url": "https://ai-toolsdirectory.com",
+  "src": "动态页面",
+  "page": "https://ai-toolsdirectory.com/submit-new-listing/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://agentsgathering.ai|动态页面": {
+  "url": "https://agentsgathering.ai",
+  "src": "动态页面",
+  "page": "https://agentsgathering.ai/submit",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "https://www.aidir.cc|动态页面": {
+  "url": "https://www.aidir.cc",
+  "src": "动态页面",
+  "page": "https://www.aidir.cc/submit-your-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://topspotai.com|动态页面": {
+  "url": "https://topspotai.com",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/topspotai.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aitoolshub.com|动态页面": {
+  "url": "https://aitoolshub.com",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/aitoolshub.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://listaitools.com|动态页面": {
+  "url": "https://listaitools.com",
+  "src": "动态页面",
+  "page": "https://listaitools.com/submit/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ai-saas.org|动态页面": {
+  "url": "https://ai-saas.org",
+  "src": "动态页面",
+  "page": "https://ai-saas.org/sign-in?redirect=/projects/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://freeaitools.us|动态页面": {
+  "url": "https://freeaitools.us",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/freeaitools.us?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://topappsai.com|动态页面": {
+  "url": "https://topappsai.com",
+  "src": "动态页面",
+  "page": "http://ww547.topappsai.com/?tkn=19vnMT3S",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://aifind.ru|动态页面": {
+  "url": "https://aifind.ru",
+  "src": "动态页面",
+  "page": "https://aifind.ru/add",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://devtoolset.net|动态页面": {
+  "url": "https://devtoolset.net",
+  "src": "动态页面",
+  "page": "https://devtoolset.net/article/add-new-developer-tools",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.bestsaastools.com|动态页面": {
+  "url": "https://www.bestsaastools.com",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/www.bestsaastools.com?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://newtools.co|动态页面": {
+  "url": "https://newtools.co",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/newtools.co?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://apptooltester.com|动态页面": {
+  "url": "https://apptooltester.com",
+  "src": "动态页面",
+  "page": "https://apptooltester.com/best-app-maker/features/adding-html-code/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ogimage.gallery|动态页面": {
+  "url": "https://ogimage.gallery",
+  "src": "动态页面",
+  "page": "https://www.ogimage.gallery/libary/open-graph-images-for-launches",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.billionai.co/|动态页面": {
+  "url": "https://www.billionai.co/",
+  "src": "动态页面",
+  "page": "https://forsale.godaddy.com/forsale/www.billionai.co?utm_source=TDFS_BINNS2&utm_medium=parkedpages&utm_campaign=x_corp_tdfs-binns2_base&traffic_type=TDFS_BINNS2&traffic_id=binns2&",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://heyaiworld.com|被拦截": {
+  "url": "https://heyaiworld.com",
+  "src": "被拦截",
+  "page": "https://heyaiworld.com/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://showmebest.ai/submit|被拦截": {
+  "url": "https://showmebest.ai/submit",
+  "src": "被拦截",
+  "page": "https://showmebest.ai/submit",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://everydev.ai|被拦截": {
+  "url": "https://everydev.ai",
+  "src": "被拦截",
+  "page": "https://everydev.ai/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://sourceforge.net/create|被拦截": {
+  "url": "https://sourceforge.net/create",
+  "src": "被拦截",
+  "page": "https://sourceforge.net/create",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://stackshare.io/submit|被拦截": {
+  "url": "https://stackshare.io/submit",
+  "src": "被拦截",
+  "page": "https://stackshare.io/submit",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.startupranking.com/startup/create/url-validation|被拦截": {
+  "url": "https://www.startupranking.com/startup/create/url-validation",
+  "src": "被拦截",
+  "page": "https://www.startupranking.com/startup/create/url-validation",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://softwareworld.co/get-listed/|被拦截": {
+  "url": "https://softwareworld.co/get-listed/",
+  "src": "被拦截",
+  "page": "https://www.softwareworld.co/get-listed/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://appscribed.com/product-list|被拦截": {
+  "url": "https://appscribed.com/product-list",
+  "src": "被拦截",
+  "page": "https://appscribed.com/product-list",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://topapps.ai/submit|被拦截": {
+  "url": "https://topapps.ai/submit",
+  "src": "被拦截",
+  "page": "https://topapps.ai/submit",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.saaspo.com/submit|被拦截": {
+  "url": "https://www.saaspo.com/submit",
+  "src": "被拦截",
+  "page": "https://www.saaspo.com/submit",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://ai-search.io/submit|被拦截": {
+  "url": "https://ai-search.io/submit",
+  "src": "被拦截",
+  "page": "https://ai-search.io/submit",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://aitoolsguide.com/contact/|被拦截": {
+  "url": "https://aitoolsguide.com/contact/",
+  "src": "被拦截",
+  "page": "https://aitoolsguide.com/contact/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://gopickhost.com/tools|被拦截": {
+  "url": "https://gopickhost.com/tools",
+  "src": "被拦截",
+  "page": "https://gopickhost.com/tools",
+  "结论": "打不开",
+  "依据": "页面无内容"
+ },
+ "https://webdesignernews.com|被拦截": {
+  "url": "https://webdesignernews.com",
+  "src": "被拦截",
+  "page": "https://webdesignernews.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://aiagentsverse.com/|被拦截": {
+  "url": "https://aiagentsverse.com/",
+  "src": "被拦截",
+  "page": "https://aiagentsverse.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://aitoolz.net/|被拦截": {
+  "url": "https://aitoolz.net/",
+  "src": "被拦截",
+  "page": "https://aitoolz.net/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://listyourtool.com/|被拦截": {
+  "url": "https://listyourtool.com/",
+  "src": "被拦截",
+  "page": "https://listyourtool.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://intelligenttools.co/|被拦截": {
+  "url": "https://intelligenttools.co/",
+  "src": "被拦截",
+  "page": "https://intelligenttools.co/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://startupfa.me/|被拦截": {
+  "url": "https://startupfa.me/",
+  "src": "被拦截",
+  "page": "https://startupfa.me/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "http://www.killerstartups.com|被拦截": {
+  "url": "http://www.killerstartups.com",
+  "src": "被拦截",
+  "page": "http://www.killerstartups.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.startuptabs.com|被拦截": {
+  "url": "https://www.startuptabs.com",
+  "src": "被拦截",
+  "page": "https://www.startuptabs.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://startupwonders.com/submit/star|被拦截": {
+  "url": "https://startupwonders.com/submit/star",
+  "src": "被拦截",
+  "page": "https://startupwonders.com/submit/star",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://findaitools.co/|被拦截": {
+  "url": "https://findaitools.co/",
+  "src": "被拦截",
+  "page": "https://findaitools.co/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://webofai.com/submit-a-tool/|被拦截": {
+  "url": "https://webofai.com/submit-a-tool/",
+  "src": "被拦截",
+  "page": "https://webofai.com/submit-a-tool/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.meoai.net/|被拦截": {
+  "url": "https://www.meoai.net/",
+  "src": "被拦截",
+  "page": "https://www.meoai.net/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.funfun.tools/submit-tool|被拦截": {
+  "url": "https://www.funfun.tools/submit-tool",
+  "src": "被拦截",
+  "page": "https://www.funfun.tools/submit-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://ai-finder.net/|被拦截": {
+  "url": "https://ai-finder.net/",
+  "src": "被拦截",
+  "page": "https://www.hugedomains.com/domain_profile.cfm?d=ai-finder.net",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.startup.sx/submit?utm_source=launchdb.vercel.app&via=launchdb|被拦截": {
+  "url": "https://www.startup.sx/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "被拦截",
+  "page": "https://www.startup.sx/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.dailytech.ai/|被拦截": {
+  "url": "https://www.dailytech.ai/",
+  "src": "被拦截",
+  "page": "https://dailytech.ai/",
+  "结论": "疑似仅收费",
+  "依据": "价格:earch access with paid API pricing from $0.0336 to $0.3402 per output. Dec 9, 2026 5 "
+ },
+ "https://aitoolsexplorer.com/submit-ai-tool/?utm_source=launchdb.vercel.app&via=launchdb|被拦截": {
+  "url": "https://aitoolsexplorer.com/submit-ai-tool/?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "被拦截",
+  "page": "https://aitoolsexplorer.com/submit-ai-tool/?utm_source=launchdb.vercel.app&via=launchdb",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://aijustbetter.com/submit?utm_source=launchdb.vercel.app&via=launchdb|被拦截": {
+  "url": "https://aijustbetter.com/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "src": "被拦截",
+  "page": "https://aijustbetter.com/submit?utm_source=launchdb.vercel.app&via=launchdb",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://startuplist.africa|被拦截": {
+  "url": "https://startuplist.africa",
+  "src": "被拦截",
+  "page": "https://startuplist.africa/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://aitoolsguru.com/|被拦截": {
+  "url": "https://aitoolsguru.com/",
+  "src": "被拦截",
+  "page": "https://www.hugedomains.com/domain_profile.cfm?d=aitoolsguru.com",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://aidir.com/|被拦截": {
+  "url": "https://aidir.com/",
+  "src": "被拦截",
+  "page": "https://www.atom.com/name/AiDir",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://cybersectools.com/|被拦截": {
+  "url": "https://cybersectools.com/",
+  "src": "被拦截",
+  "page": "https://cybersectools.com/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.51aiyz.com/about|被拦截": {
+  "url": "https://www.51aiyz.com/about",
+  "src": "被拦截",
+  "page": "https://www.51aiyz.com/about",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.toolbase.ai/toolbase/submit-tool|被拦截": {
+  "url": "https://www.toolbase.ai/toolbase/submit-tool",
+  "src": "被拦截",
+  "page": "https://www.toolbase.ai/toolbase/submit-tool",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.designrush.com/submit/agency|被拦截": {
+  "url": "https://www.designrush.com/submit/agency",
+  "src": "被拦截",
+  "page": "https://www.designrush.com/submit/agency",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.startuphub.ai|被拦截": {
+  "url": "https://www.startuphub.ai",
+  "src": "被拦截",
+  "page": "https://www.startuphub.ai/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.aitoolgo.com|被拦截": {
+  "url": "https://www.aitoolgo.com",
+  "src": "被拦截",
+  "page": "https://www.aitoolgo.com/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.aitechsuite.com/submit|被拦截": {
+  "url": "https://www.aitechsuite.com/submit",
+  "src": "被拦截",
+  "page": "https://www.aitechsuite.com/submit",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.dir2ai.com|被拦截": {
+  "url": "https://www.dir2ai.com",
+  "src": "被拦截",
+  "page": "https://www.dir2ai.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://allyourtech.ai|被拦截": {
+  "url": "https://allyourtech.ai",
+  "src": "被拦截",
+  "page": "https://allyourtech.ai/",
+  "结论": "打不开",
+  "依据": "页面无内容"
+ },
+ "https://www.aibasket.me|被拦截": {
+  "url": "https://www.aibasket.me",
+  "src": "被拦截",
+  "page": "http://ww547.aibasket.me/?tkn=19vnMT3S",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://besttool.ai|被拦截": {
+  "url": "https://besttool.ai",
+  "src": "被拦截",
+  "page": "https://domains.atom.com/lpd/name/besttool.ai",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://toptool.app|被拦截": {
+  "url": "https://toptool.app",
+  "src": "被拦截",
+  "page": "https://toptool.app/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://findthe.tools|被拦截": {
+  "url": "https://findthe.tools",
+  "src": "被拦截",
+  "page": "https://findthe.tools/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://saashunt.ai|被拦截": {
+  "url": "https://saashunt.ai",
+  "src": "被拦截",
+  "page": "https://www.saashunt.ai/",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://creativetribes.co|被拦截": {
+  "url": "https://creativetribes.co",
+  "src": "被拦截",
+  "page": "https://creativetribes.co/",
+  "结论": "有表单无价格",
+  "依据": "浏览器渲染后看到提交表单，没有价格"
+ },
+ "http://siliconprairietech.com/invite|被拦截": {
+  "url": "http://siliconprairietech.com/invite",
+  "src": "被拦截",
+  "page": "http://siliconprairietech.com/invite",
+  "结论": "无法判断-需人工",
+  "依据": "渲染后仍未见免费说明或表单"
+ },
+ "https://www.designspells.com|被拦截": {
+  "url": "https://www.designspells.com",
+  "src": "被拦截",
+  "page": "https://www.designspells.com/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://adfolio.design|被拦截": {
+  "url": "https://adfolio.design",
+  "src": "被拦截",
+  "page": "https://adfolio.design/",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://javascript.plainenglish.io/https-medium-com-javascript-in-plain-english-join-our-team-b0854ead7d14|被拦截": {
+  "url": "https://javascript.plainenglish.io/https-medium-com-javascript-in-plain-english-join-our-team-b0854ead7d14",
+  "src": "被拦截",
+  "page": "https://javascript.plainenglish.io/https-medium-com-javascript-in-plain-english-join-our-team-b0854ead7d14",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://www.startups.com/community|被拦截": {
+  "url": "https://www.startups.com/community",
+  "src": "被拦截",
+  "page": "https://www.startups.com/community",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ },
+ "https://disboard.org/search?keyword=startup|被拦截": {
+  "url": "https://disboard.org/search?keyword=startup",
+  "src": "被拦截",
+  "page": "https://disboard.org/search?keyword=startup",
+  "结论": "被拦截-需人工",
+  "依据": "浏览器打开后仍停在人机验证页"
+ }
+}
